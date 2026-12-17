@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden | Bildwerk Studio</title>
+<meta name="description" content="Diese Seite gibt es leider nicht. Hier geht es zurück zur Startseite von Bildwerk Studio.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://bildwerkstudio.com/404">
+<meta name="theme-color" content="#f3efe7">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Bildwerk Studio">
+<meta property="og:title" content="Seite nicht gefunden | Bildwerk Studio">
+<meta property="og:description" content="Diese Seite gibt es leider nicht. Hier geht es zurück zur Startseite von Bildwerk Studio.">
+<meta property="og:url" content="https://bildwerkstudio.com/404">
+<meta property="og:image" content="https://bildwerkstudio.com/assets/neu/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bildwerk Studio: Websites für Firmen in Dresden und Umgebung, zum Festpreis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seite nicht gefunden | Bildwerk Studio">
+<meta name="twitter:description" content="Diese Seite gibt es leider nicht. Hier geht es zurück zur Startseite von Bildwerk Studio.">
+<meta name="twitter:image" content="https://bildwerkstudio.com/assets/neu/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Seite nicht gefunden","isPartOf":{"@id":"https://bildwerkstudio.com/#website"}}
+</script>
+<link rel="preload" href="/assets/neu/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/neu/neu.css">
+<noscript><style>.zeig{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<header><div class="kopfzeile">
+  <a class="logo" href="/"><img src="/assets/neu/img/logo.svg" alt="" width="34" height="34">Bildwerk<em>Studio</em></a>
+  <nav id="nav"><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/ueber-mich">Über mich</a></nav>
+  <div class="rechts"><button class="menue" id="menue" aria-expanded="false" aria-controls="nav">Menü</button><a class="pille voll" href="/erstgespraech">Anfragen</a></div>
+</div></header>
+<main>
+<section class="kopfbereich" style="min-height:70vh"><div class="inner"><h1>Diese Seite gibt es leider nicht.</h1><p class="lead">Vielleicht hat sich die Adresse geändert. Über das Menü oben finden Sie alle Seiten.</p><div class="knoepfe"><a class="pille voll" href="/">Zur Startseite <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div></section>
+</main>
+<footer><div class="inner"><span>© 2026 Bildwerk Studio · Hannes Ehrentraut · Stolpen · <a href="mailto:hannes@bildwerkstudio.com">hannes@bildwerkstudio.com</a></span>
+  <nav><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/ueber-mich">Über mich</a><a href="/webdesign-dresden">Webdesign Dresden</a><a href="/webdesign-stolpen-pirna">Stolpen &amp; Pirna</a><a href="/website-handwerker">Für Handwerker</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+<script>{
+  const m=document.getElementById('menue'),n=document.getElementById('nav');
+  m.addEventListener('click',()=>{const o=n.classList.toggle('offen');m.setAttribute('aria-expanded',o);m.textContent=o?'Schließen':'Menü'});
+  const els=document.querySelectorAll('.zeig');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+  setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('da')}),300);
+}</script>
+</body>
+</html>
