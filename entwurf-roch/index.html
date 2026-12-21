@@ -34,9 +34,9 @@ nav a:hover{background:var(--grund)}
 .rot{background:var(--rot);color:#fff}
 .leer{background:#fff}
 .hero{padding:40px 0 70px}
-.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;align-items:center}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center}
 .kick{display:inline-block;font-size:14px;font-weight:600;color:var(--rot);background:#fff;border-radius:999px;padding:6px 14px;margin-bottom:22px}
-h1{font-size:clamp(44px,6.4vw,92px);line-height:1;letter-spacing:-.035em;font-weight:600}
+h1{font-size:clamp(36px,4.3vw,66px);line-height:1;letter-spacing:-.035em;font-weight:600}
 h1 em{font-style:normal;color:var(--rot)}
 .hero p{font-size:19px;color:var(--mute);max-width:520px;margin-top:22px}
 .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
@@ -87,6 +87,26 @@ h2{font-size:clamp(34px,4.4vw,58px);line-height:1.05;letter-spacing:-.03em;font-
 .wege .wa:hover{background:#25a55b}
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.hero{padding:24px 0 70px}
+.hero .w{min-height:calc(100vh - 140px)}
+.panel{position:relative;background:var(--tief);border-radius:32px;height:min(76vh,680px);padding:28px;overflow:hidden}
+.dias{position:absolute;inset:28px 28px 90px 28px;border-radius:22px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(36,28,21,.7)}
+.dias img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:dia 16s infinite}
+.dias img:nth-child(1){animation-delay:0s}.dias img:nth-child(2){animation-delay:4s}.dias img:nth-child(3){animation-delay:8s}.dias img:nth-child(4){animation-delay:12s}
+@keyframes dia{0%{opacity:0;transform:scale(1.1)}5%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.dias img:nth-child(1){opacity:1}
+.karte-vk{position:absolute;right:22px;bottom:22px;width:min(380px,86%);background:#fffdf8;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 30px 50px -24px rgba(36,28,21,.55);transform:rotate(-3deg);animation:vk 1s .5s var(--ease) both}
+@keyframes vk{from{opacity:0;transform:translateY(40px) rotate(-8deg)}to{opacity:1;transform:rotate(-3deg)}}
+.karte-vk img{height:56px;width:auto}
+.karte-vk b{display:block;color:var(--rot);font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+.karte-vk span{display:block;font-size:13px;color:var(--mute)}
+.punkte{position:absolute;left:44px;bottom:42px;display:flex;gap:8px}
+.punkte i{width:8px;height:8px;border-radius:50%;background:rgba(36,28,21,.25);animation:pk 16s infinite}
+.punkte i:nth-child(2){animation-delay:4s}.punkte i:nth-child(3){animation-delay:8s}.punkte i:nth-child(4){animation-delay:12s}
+@keyframes pk{0%,25%{background:var(--ink);width:22px;border-radius:4px}31%,100%{background:rgba(36,28,21,.25);width:8px}}
+@media (max-width:900px){.hero .w{min-height:0}.panel{height:auto;aspect-ratio:4/4.4}}
+
 .zeig{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .zeig.da{opacity:1;transform:none}
 .leiste{display:none}
@@ -124,7 +144,15 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <div class="zahlen"><div><b>1896</b><span>gegründet</span></div><div><b>Meister</b><span>Steffen Roch</span></div><div><b>Innung</b><span>Sächsische Schweiz</span></div></div>
   </div>
-  <div class="bild"><img src="img/start.jpg" alt="Tischler bei der Arbeit in der Werkstatt"><div class="siegel"><img src="img/logo.png" alt="" style="height:44px;width:auto"><div><b>seit 1896</b>Familienbetrieb</div></div></div>
+  <div class="panel"><div class="dias">
+      <img src="img/start.jpg" alt="Werkstatt der Tischlerei">
+      <img src="img/tuer.jpg" alt="Haustür aus Holz">
+      <img src="img/moebel.jpg" alt="Möbel nach Maß">
+      <img src="img/fenster.jpg" alt="Holzfenster">
+    </div>
+    <div class="karte-vk"><img src="img/logo.png" alt=""><div><b>Tischlerei Roch</b><span>Tischlermeister Steffen Roch</span><span>Langenwolmsdorf · seit 1896</span></div></div>
+    <div class="punkte" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
 </div></section>
 
 <section class="sek weiss" id="leistungen"><div class="w">
