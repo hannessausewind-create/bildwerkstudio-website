@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tischlerei Roch – Entwurf von Bildwerk Studio</title>
+<link rel="preload" href="/assets/neu/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:IS;src:url(/assets/neu/fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:IS;src:url(/assets/neu/fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--grund:#f3efe7;--tief:#e7dfd1;--ink:#241c15;--mute:#6f6253;--rot:#8f2a1f;--holz:#a8763e;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--grund);color:var(--ink);font:400 17px/1.55 IS,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.entwurf{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.entwurf b{color:#f0c27a}
+header{position:sticky;top:0;z-index:20;background:rgba(243,239,231,.92);backdrop-filter:blur(10px)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:58px;width:auto}
+.logo b{font-weight:600;font-size:19px;letter-spacing:-.01em;display:block;line-height:1.1}
+.logo small{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px}
+nav a{padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600}
+nav a:hover{background:var(--grund)}
+.pille{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 22px;font-weight:600;font-size:16px;min-height:48px;transition:transform .3s var(--ease)}
+.pille:hover{transform:translateY(-2px)}
+.pille svg{width:16px;height:16px}
+.voll{background:var(--ink);color:#fff}
+.rot{background:var(--rot);color:#fff}
+.leer{background:#fff}
+.hero{padding:40px 0 70px}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:5vw;align-items:center}
+.kick{display:inline-block;font-size:14px;font-weight:600;color:var(--rot);background:#fff;border-radius:999px;padding:6px 14px;margin-bottom:22px}
+h1{font-size:clamp(44px,6.4vw,92px);line-height:1;letter-spacing:-.035em;font-weight:600}
+h1 em{font-style:normal;color:var(--rot)}
+.hero p{font-size:19px;color:var(--mute);max-width:520px;margin-top:22px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.bild{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -50px rgba(36,28,21,.6)}
+.bild img{width:100%;height:100%;object-fit:cover;animation:zoom 14s var(--ease) both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.siegel{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);animation:hoch .9s .6s var(--ease) both}
+.siegel b{display:block;font-size:22px;color:var(--ink);line-height:1}
+@keyframes hoch{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.zahlen{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.zahlen b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em}
+.zahlen span{font-size:14px;color:var(--mute)}
+.sek{padding:90px 0}
+.weiss{background:#fff}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.05;letter-spacing:-.03em;font-weight:600;max-width:16ch}
+.kopf{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.kopf p{color:var(--mute);max-width:420px}
+.leist{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.karte{background:var(--grund);border-radius:22px;overflow:hidden}
+.karte .f{aspect-ratio:4/5;overflow:hidden}
+.karte img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.karte:hover img{transform:scale(1.06)}
+.karte div.t{padding:18px 20px 22px}
+.karte h3{font-size:20px;font-weight:600}
+.karte p{color:var(--mute);font-size:15px;margin-top:4px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.text p{color:var(--mute);margin-top:16px;font-size:18px}
+.zollstock{display:flex;margin-top:30px;border-radius:6px;overflow:hidden;height:46px;box-shadow:0 10px 30px -18px rgba(36,28,21,.6)}
+.zollstock span{flex:1;background:#e8c46a;border-right:2px solid #c9a24a;font-size:12px;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:#5b4413}
+.zollstock span:nth-child(odd){background:#f0cf7a}
+.schritte{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.schritt{background:var(--grund);border-radius:22px;padding:26px 24px}
+.schritt::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;margin-bottom:18px}
+.schritt h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.schritt p{color:var(--mute);font-size:15px}
+.orte{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.orte span{background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.gebiet{border-radius:28px;overflow:hidden;aspect-ratio:5/4}
+.gebiet img{width:100%;height:100%;object-fit:cover}
+.kontakt{background:var(--ink);color:#fff;border-radius:36px;padding:70px max(5vw,24px);display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center}
+.kontakt h2{color:#fff}
+.kontakt p{color:#cfc4b4;margin-top:18px;font-size:18px}
+.wege{display:grid;gap:12px}
+.wege a{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border-radius:18px;padding:18px 22px;font-weight:600;font-size:18px;transition:background .3s}
+.wege a:hover{background:rgba(255,255,255,.16)}
+.wege small{display:block;font-weight:400;font-size:14px;color:#cfc4b4}
+.wege .wa{background:#1f8f4e}
+.wege .wa:hover{background:#25a55b}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.zeig{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.zeig.da{opacity:1;transform:none}
+.leiste{display:none}
+@media (max-width:900px){
+  nav{display:none}
+  .hero .w,.zwei,.kontakt{grid-template-columns:1fr}
+  .leist,.schritte{grid-template-columns:1fr 1fr}
+  .bild{aspect-ratio:4/3.4}
+  .sek{padding:64px 0}
+  .leiste{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;gap:8px}
+  .leiste a{flex:1;justify-content:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+  footer{padding-bottom:110px}
+}
+@media (max-width:520px){.leist,.schritte{grid-template-columns:1fr}.logo small{display:none}.logo img{height:48px}.kopf-anruf{display:none}}
+</style>
+<noscript><style>.zeig{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div class="entwurf"><b>Entwurf</b> von Bildwerk Studio für die Tischlerei Roch · nicht veröffentlicht · Fotos sind Beispielbilder</div>
+<header><div class="w">
+  <a class="logo" href="#top"><img src="img/logo.png" alt="Logo Tischlerei Roch"><span><b>Tischlerei Roch</b><small>Alles rund um's Holz</small></span></a>
+  <nav><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#ablauf">Ablauf</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="pille voll kopf-anruf" href="tel:+4935973 26228">035973 26228</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+  <div>
+    <span class="kick">Tischlermeister seit 1896</span>
+    <h1>Holz nach Maß. Aus <em>Langenwolmsdorf.</em></h1>
+    <p>Möbel, Türen, Fenster und Innenausbau vom Tischlermeister bei Stolpen. Geplant mit Ihnen, gebaut in unserer eigenen Werkstatt.</p>
+    <div class="knoepfe">
+      <a class="pille rot" href="#kontakt">Anfrage stellen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="pille leer" href="#leistungen">Was wir bauen</a>
+    </div>
+    <div class="zahlen"><div><b>1896</b><span>gegründet</span></div><div><b>Meister</b><span>Steffen Roch</span></div><div><b>Innung</b><span>Sächsische Schweiz</span></div></div>
+  </div>
+  <div class="bild"><img src="img/start.jpg" alt="Tischler bei der Arbeit in der Werkstatt"><div class="siegel"><img src="img/logo.png" alt="" style="height:44px;width:auto"><div><b>seit 1896</b>Familienbetrieb</div></div></div>
+</div></section>
+
+<section class="sek weiss" id="leistungen"><div class="w">
+  <div class="kopf zeig"><h2>Was wir für Sie bauen.</h2><p>Vom einzelnen Möbelstück bis zum kompletten Innenausbau. Alles aus einer Hand, mit Montage bei Ihnen.</p></div>
+  <div class="leist zeig">
+    <div class="karte"><div class="f"><img src="img/moebel.jpg" alt="Möbel nach Maß" loading="lazy"></div><div class="t"><h3>Möbel nach Maß</h3><p>Passend für Ihren Raum geplant und gebaut.</p></div></div>
+    <div class="karte"><div class="f"><img src="img/tuer.jpg" alt="Haustür aus Holz" loading="lazy"></div><div class="t"><h3>Türen</h3><p>Innentüren und Haustüren, mit Einbau.</p></div></div>
+    <div class="karte"><div class="f"><img src="img/fenster.jpg" alt="Holzfenster" loading="lazy"></div><div class="t"><h3>Fenster</h3><p>Holzfenster nach Maß, auch für ältere Häuser.</p></div></div>
+    <div class="karte"><div class="f"><img src="img/innenausbau.jpg" alt="Innenausbau mit Holz" loading="lazy"></div><div class="t"><h3>Innenausbau</h3><p>Einbauschränke, Treppen, Regale, Verkleidungen.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sek" id="ueber"><div class="w zwei">
+  <div class="zeig"><span class="kick">Seit 1896</span><h2>Alles rund um's Holz.</h2>
+    <div class="text"><p>Die Tischlerei Roch arbeitet seit über 125 Jahren in Langenwolmsdorf bei Stolpen. Heute führt Tischlermeister Steffen Roch den Betrieb.</p>
+    <p>Ob einzelnes Möbelstück oder ganzer Innenausbau: Wir planen mit Ihnen, bauen in unserer Werkstatt und montieren bei Ihnen vor Ort.</p></div>
+    <div class="zollstock" aria-hidden="true"><span>1896</span><span>1920</span><span>1950</span><span>1980</span><span>2000</span><span>heute</span></div>
+  </div>
+  <div class="zeig"><div class="bild" style="aspect-ratio:1/1"><img src="img/innenausbau.jpg" alt="Werkstatt der Tischlerei" loading="lazy"></div></div>
+</div></section>
+
+<section class="sek weiss" id="ablauf"><div class="w">
+  <div class="kopf zeig"><h2>Von der Idee bis zur Montage.</h2><p>So läuft Ihr Auftrag bei uns ab, ohne Überraschungen.</p></div>
+  <div class="schritte zeig">
+    <div class="schritt"><h3>Gespräch & Aufmaß</h3><p>Wir sprechen über Ihre Idee und messen bei Ihnen aus.</p></div>
+    <div class="schritt"><h3>Planung</h3><p>Wir planen passend zu Ihrem Raum und stimmen alles ab.</p></div>
+    <div class="schritt"><h3>Fertigung</h3><p>Gebaut wird in unserer Werkstatt in Langenwolmsdorf.</p></div>
+    <div class="schritt"><h3>Montage</h3><p>Wir liefern und bauen bei Ihnen ein.</p></div>
+  </div>
+</div></section>
+
+<section class="sek"><div class="w zwei">
+  <div class="zeig"><h2>Für Stolpen und Umgebung.</h2>
+    <div class="text"><p>Wir sind in der Sächsischen Schweiz und rund um Dresden für Sie unterwegs.</p></div>
+    <div class="orte"><span>Stolpen</span><span>Langenwolmsdorf</span><span>Pirna</span><span>Neustadt i. Sa.</span><span>Sebnitz</span><span>Dürrröhrsdorf-Dittersbach</span><span>Lohmen</span></div>
+  </div>
+  <div class="gebiet zeig"><img src="img/gebiet.jpg" alt="Landschaft der Sächsischen Schweiz" loading="lazy"></div>
+</div></section>
+
+<section class="sek" id="kontakt" style="padding-top:0"><div class="w">
+  <div class="kontakt zeig">
+    <div><h2>Erzählen Sie uns von Ihrem Vorhaben.</h2><p>Rufen Sie an oder schreiben Sie uns per WhatsApp, gern mit einem Foto. Wir melden uns schnell zurück.</p></div>
+    <div class="wege">
+      <a class="wa" href="https://wa.me/491703139455">Per WhatsApp schreiben <small>0170 3139455</small></a>
+      <a href="tel:+493597326228">Anrufen <small>035973 26228</small></a>
+      <a href="mailto:tischlerei.roch@gmx.de">E-Mail schreiben <small>tischlerei.roch@gmx.de</small></a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© Tischlerei Roch · Tischlermeister Steffen Roch · Bahnhofsweg 20 · 01833 Stolpen OT Langenwolmsdorf</span><span>Impressum · Datenschutz (folgen nach Freigabe)</span></div></footer>
+<div class="leiste"><a class="pille rot" href="https://wa.me/491703139455">WhatsApp</a><a class="pille voll" href="tel:+493597326228">Anrufen</a></div>
+<script>{const els=document.querySelectorAll('.zeig');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.1});els.forEach(e=>io.observe(e));setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('da')}),300)}</script>
+</body>
+</html>
