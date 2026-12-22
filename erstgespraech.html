@@ -93,7 +93,14 @@
     else if(!f['email'].value.trim()||!f['email'].checkValidity())t='Bitte geben Sie eine gültige E-Mail-Adresse an.';
     else if(!f['nachricht'].value.trim())t='Bitte schreiben Sie kurz, worum es geht.';
     else if(!document.getElementById('f-ds').checked)t='Bitte bestätigen Sie die Datenschutzerklärung.';
-    if(t){e.preventDefault();m.textContent=t;m.scrollIntoView({block:'center',behavior:'smooth'})}else{m.textContent=''}});
+    if(t){e.preventDefault();m.textContent=t;m.scrollIntoView({block:'center',behavior:'smooth'})}else{m.textContent='';
+      // Solange kein Web3Forms-Schlüssel eingetragen ist: Anfrage im Mailprogramm öffnen statt ins Leere senden
+      if(f['access_key'].value==='WEB3FORMS_KEY'){e.preventDefault();
+        const z=[['Name','name'],['Firma','firma'],['E-Mail','email'],['Telefon','telefon'],['Interesse','paket']].map(([l,n])=>[l,f[n].value.trim()]).filter(x=>x[1]).map(x=>x.join(': '));
+        const text=z.join('\n')+'\n\n'+f['nachricht'].value.trim();
+        const link='mailto:hannes@bildwerkstudio.com?subject='+encodeURIComponent('Anfrage über die Website')+'&body='+encodeURIComponent(text);
+        m.textContent='Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Bitte dort auf Senden tippen. Falls sich nichts öffnet, schreiben Sie bitte direkt an hannes@bildwerkstudio.com.';
+        m.dataset.link=link;m.scrollIntoView({block:'center',behavior:'smooth'});location.href=link}}});
 }</script>
 </body>
 </html>
