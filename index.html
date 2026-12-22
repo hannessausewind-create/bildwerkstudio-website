@@ -31,14 +31,7 @@
 {"@type":"WebSite","@id":"https://bildwerkstudio.com/#website","url":"https://bildwerkstudio.com/","name":"Bildwerk Studio","inLanguage":"de-DE","publisher":{"@id":"https://bildwerkstudio.com/#business"}}
 ]}
 </script>
-<style>
-/* VOICE work-occasion – Startbild eines kleinen Webdesign-Studios
-   IDEA Produktfoto wie bei einer edlen Produktseite: das Produkt (eine Website) groß auf dem Handy
-   PICTURE Handy, auf dem eine echte Beispiel-Website von selbst scrollt
-   COLOUR heller Steinton, fast schwarze Schrift, ein dunkler Knopf
-   TYPE Instrument Sans in zwei Stärken
-   LAYOUT Laptop: Text links, Handy rechts; Handy: Text oben, Handy darunter */
-@font-face{font-family:IS;src:url(/assets/neu/fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+<style>@font-face{font-family:IS;src:url(/assets/neu/fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:IS;src:url(/assets/neu/fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--grund:#f3efe7;--tief:#e7dfd1;--ink:#2a2118;--mute:#6f6253;--blau:#2a2118;--navy:#2a2118;--holz:#8a5a2e;--sand:#d8c7a8;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -240,81 +233,96 @@ footer a:hover{color:#fff}
   footer nav{display:flex}
 }
 @media (max-width:520px){.schritte{grid-template-columns:1fr}}
+
+/* ===== NEU ===== */
+:root{color-scheme:light}[hidden]{display:none!important}
+.zeig{opacity:1;transform:none}
+.wort{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .07em .14em 0;margin:0 -.07em -.14em 0}.wort>i{display:inline-block;font-style:normal;transform:translateY(112%);transition:transform .8s var(--ease)}.da .wort>i{transform:none}
+/* Startbild nimmt die Farbe der gezeigten Website an */
+.start{--g:#f6e8dd;--a:#8a5a2e;background:var(--g);transition:background 1s var(--ease)}
+.start[data-n="1"]{--g:#eadcc6;--a:#8a5a2e}.start[data-n="2"]{--g:#f3d09a;--a:#5c330d}
+.start header nav a:hover{background:rgba(0,0,0,.05)}.start .satz,.start .fakten{color:#4b4237}
+.hero{padding-top:104px;padding-bottom:44px;grid-template-columns:.8fr 1.2fr;gap:3.4vw}
+.logo em{transition:color 1s;color:var(--a,var(--holz))}
+.deckel{animation:none;transform:none}.panel{opacity:1;transform:none;animation:none}.handy{animation:rein .6s var(--ease) both}
+@keyframes rein{from{opacity:0;transform:translate(30%,8%) rotate(5deg)}to{opacity:1;transform:none}}
+.laptop{animation:hebt .55s var(--ease) both;top:0}@keyframes hebt{from{transform:translateY(46px)}to{transform:none}}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--g);transform:translateX(100%);will-change:transform;pointer-events:none}.film.an{transform:none}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}.film video{opacity:0}.film.laeuft video{opacity:1}
+/* Startbild baut sich zügig auf */
+h1 span{animation-duration:.5s}.start{transition-duration:.55s}
+.wahl{display:flex;gap:8px;margin-top:clamp(18px,3.4vh,34px);position:relative;z-index:3}
+.wahl button{flex:1;min-width:0;text-align:left;background:none;border:0;border-top:2px solid rgba(42,33,24,.2);padding:14px 0 12px;font:600 18px IS,sans-serif;color:var(--ink);cursor:pointer;position:relative}
+.wahl button small{display:block;font-weight:400;font-size:14px;color:#4b4237}
+.wahl button{transition:border-color .2s}.wahl button:hover{border-top-color:rgba(42,33,24,.55)}.wahl button[aria-pressed=false]{color:#6b5f50}
+.wahl button::before{content:"";position:absolute;left:0;top:-2px;height:4px;border-radius:4px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.wahl button.an::before{animation:voll var(--d,5s) linear both}@keyframes voll{to{transform:none}}.wahl.fest button.an::before{animation:none;transform:none}
+.buehne{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}.buehne.zieht{cursor:grabbing}
+:focus-visible{outline:3px solid #2a6fdb;outline-offset:3px}
+.handy{aspect-ratio:auto;padding:1.5%}.screen{height:auto;aspect-ratio:390/820}.insel{display:none}
+/* Drei Pakete als Stapel */
+.stapelkopf{padding-top:clamp(72px,9vw,130px);padding-bottom:clamp(30px,4vw,56px)}.stapelkopf h2{max-width:900px;font-size:clamp(38px,5.4vw,80px);line-height:1;letter-spacing:-.04em}.stapelkopf .kopf{margin:0}
+.stapel{padding:0 max(1.6vw,8px) clamp(60px,7vw,110px);background:#fbf9f5}
+.karte{position:sticky;top:calc(12px + var(--i)*14px);height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;max-height:860px;margin-bottom:clamp(18px,3vw,40px);border-radius:32px;overflow:hidden;background:var(--k);color:var(--t);display:grid;grid-template-columns:minmax(300px,.72fr) 1.28fr;transform-origin:50% 0;will-change:transform}
+
+.karte::after{content:"";position:absolute;inset:0;background:#120b04;opacity:var(--dk,0);pointer-events:none;z-index:5}
+.karte .in{padding:clamp(26px,3.4vw,56px);display:flex;flex-direction:column;min-width:0}
+.karte .wo{font-weight:600;font-size:16px;opacity:.85}
+.karte h3{font-weight:600;font-size:clamp(44px,6vw,96px);line-height:.95;letter-spacing:-.05em;margin:8px 0 14px}
+.karte .pr{font-weight:600;font-size:clamp(24px,2.3vw,34px);letter-spacing:-.03em;white-space:nowrap}.karte .pr small{font-size:16px;font-weight:400;letter-spacing:0;margin-right:5px}
+.karte ul{list-style:none;margin:auto 0 clamp(18px,3vh,30px);padding-top:18px;font-size:17px;line-height:1.4}.karte li{padding:9px 0;border-top:1px solid color-mix(in srgb,var(--t) 24%,transparent)}
+.karte .kn{display:flex;flex-wrap:wrap;gap:10px}.karte .pille.voll{background:var(--t);color:var(--k)}.karte .pille.leer{border-color:color-mix(in srgb,var(--t) 45%,transparent)}
+.karte .zeigt{position:relative;min-width:0}
+.fenster{position:absolute;left:0;top:clamp(26px,3.4vw,56px);width:112%;aspect-ratio:1280/806;border-radius:18px 0 0 18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,10,0,.5),0 0 0 1px rgba(20,10,0,.08);background:var(--k)}
+.fenster video,.tel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tel{position:absolute;right:clamp(20px,3.6vw,60px);bottom:clamp(20px,3vw,46px);width:clamp(120px,14.5vw,216px);aspect-ratio:390/820;border-radius:clamp(20px,2.4vw,36px);background:#111;padding:7px;box-shadow:0 34px 60px -18px rgba(20,10,0,.55)}.tel div{position:relative;height:100%;border-radius:clamp(14px,1.9vw,29px);overflow:hidden;background:var(--k)}
+/* Dazu */
+.dazu{background:#fbf9f5;padding-top:0}.zeile3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}.zeile3 div{border-top:2px solid var(--ink);padding-top:18px}.zeile3 h3{font-size:21px;font-weight:600;letter-spacing:-.02em}.zeile3 .preis{margin:6px 0 8px;font-size:36px}.zeile3 p{color:var(--mute);font-size:16px}
+.dabei{font-size:clamp(22px,2.5vw,36px);line-height:1.32;letter-spacing:-.025em;font-weight:600;max-width:26em;margin-bottom:clamp(44px,5vw,76px)}.dabei span{color:#877459}
+/* Ablauf als große Zeilen */
+.gang{list-style:none;counter-reset:none}.gang li{display:grid;grid-template-columns:1.25fr 1fr;gap:8px 5vw;align-items:baseline;padding:clamp(20px,2.6vw,36px) 0;border-top:1px solid rgba(42,33,24,.18);opacity:.32;transition:opacity .5s}.gang li:last-child{border-bottom:1px solid rgba(42,33,24,.18)}.gang li.an{opacity:1}
+.gang h3{font-weight:600;font-size:clamp(28px,4vw,58px);line-height:1.04;letter-spacing:-.04em}.gang p{color:var(--ink);font-size:18px;max-width:27em}.gang em{display:block;font-style:normal;color:var(--holz);font-weight:600;font-size:16px;margin-top:6px}
+.schluss h2{font-size:clamp(44px,8vw,128px);line-height:.95;letter-spacing:-.05em;max-width:none}.schluss p{font-size:19px}
+.vn{aspect-ratio:1280/806}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:88px;padding-bottom:34px;gap:30px}.hero h1{margin-bottom:14px}.knoepfe{margin-top:22px}.hero .fakten{margin-top:24px;gap:10px 28px}.hero .fakten b{font-size:22px}.buehne{aspect-ratio:1.36}
+.wahl button{font-size:15px}.wahl button small{font-size:13px}
+.karte{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:calc(100svh - 40px);min-height:620px;max-height:820px;border-radius:26px;top:calc(8px + var(--i)*10px)}.karte .in{padding:22px 20px 0}.karte h3{font-size:50px;margin:2px 0 4px}.karte .wo{font-size:15px}.karte ul{margin:10px 0 14px;padding-top:0;font-size:15.5px}.karte li{padding:6px 0}.karte .pille{height:42px;padding:0 18px;font-size:14.5px}
+.fenster{display:none}.tel{left:50%;right:auto;margin-left:-105px;top:24px;bottom:auto;width:210px;border-radius:34px}.tel div{border-radius:27px}
+.zeile3,.gang li{grid-template-columns:minmax(0,1fr)}.zeile3{gap:30px}}
 </style>
 </head>
 <body>
-<header><div class="kopfzeile">
-  <a class="logo" href="/"><img src="/assets/neu/img/logo.svg" alt="" width="34" height="34">Bildwerk<em>Studio</em></a>
-  <nav id="nav"><a href="/leistungen">Leistungen</a><a href="#beispiele">Beispiele</a><a href="#ablauf">Ablauf</a><a href="#ueber-mich">Über mich</a><a href="#fragen">Fragen</a></nav>
-  <div class="rechts"><button class="menue" id="menue" aria-expanded="false" aria-controls="nav">Menü</button><a class="pille voll" href="/erstgespraech">Anfragen</a></div>
-</div></header>
-
-<main class="hero">
-  <div class="text">
-        <h1><span style="animation-delay:.2s">Websites,</span> <span style="animation-delay:.3s">die</span> <span style="animation-delay:.4s">Kunden</span> <span style="animation-delay:.5s">bringen.</span></h1>
-    <p class="satz rein" style="animation-delay:.7s">Für Handwerk und kleine Betriebe in Dresden und Umgebung. Ein fester Ansprechpartner, von der Idee bis online.</p>
-    <div class="knoepfe rein" style="animation-delay:.85s">
-      <a class="pille voll" href="/erstgespraech">Kostenloses Erstgespräch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      <a class="pille leer" href="#beispiele">Beispiele ansehen</a>
-    </div>
-    <div class="fakten rein" style="animation-delay:1s">
-      <div><b>ab 490&nbsp;€</b>Festpreis</div>
-      <div><b>ab 19&nbsp;€ im Monat</b>Betreuung</div>
-    </div>
-  </div>
-  <div class="panel"><div class="buehne">
-    <div class="laptop">
-      <div class="deckel"><span class="cam"></span><div class="bild"><div class="bau"><i style="top:0%;left:0%;width:100%;height:8%;background:#f1f0ec;border-radius:0;animation-delay:1.90s"></i><i style="top:2%;left:5%;width:3.2%;height:4%;background:#c8c5bd;border-radius:4px;animation-delay:1.99s"></i><i style="top:2.6%;left:9.5%;width:13%;height:2.8%;background:#c8c5bd;border-radius:3px;animation-delay:2.08s"></i><i style="top:3.4%;left:43%;width:5%;height:1.4%;background:#d2cfc8;border-radius:2px;animation-delay:2.17s"></i><i style="top:3.4%;left:50%;width:5%;height:1.4%;background:#d2cfc8;border-radius:2px;animation-delay:2.26s"></i><i style="top:3.4%;left:57%;width:5%;height:1.4%;background:#d2cfc8;border-radius:2px;animation-delay:2.35s"></i><i style="top:3.4%;left:64%;width:5%;height:1.4%;background:#d2cfc8;border-radius:2px;animation-delay:2.44s"></i><i style="top:3.2%;left:83%;width:9%;height:1.8%;background:#c8c5bd;border-radius:2px;animation-delay:2.53s"></i><i style="top:8%;left:0%;width:100%;height:92%;background:#dddbd5;border-radius:0;animation-delay:2.62s"></i><i style="top:50%;left:8%;width:26%;height:7%;background:#c8c5bd;border-radius:4px;animation-delay:2.71s"></i><i style="top:60%;left:8%;width:31%;height:7%;background:#c8c5bd;border-radius:4px;animation-delay:2.80s"></i><i style="top:72%;left:8%;width:38%;height:2%;background:#d2cfc8;border-radius:2px;animation-delay:2.89s"></i><i style="top:76%;left:8%;width:33%;height:2%;background:#d2cfc8;border-radius:2px;animation-delay:2.98s"></i><i style="top:84%;left:8%;width:13%;height:5%;background:#c8c5bd;border-radius:20px;animation-delay:3.07s"></i><i style="top:84%;left:23%;width:12%;height:5%;background:#d2cfc8;border-radius:20px;animation-delay:3.16s"></i></div><div class="fuell"><img class="dia" style="animation-delay:1.4s" src="/assets/img/hero/tischlerei.jpg" alt="Beispiel-Website einer Tischlerei am Laptop"><img class="dia" style="animation-delay:5.4s" src="/assets/img/hero/dachdecker.jpg" alt=""><img class="dia" style="animation-delay:9.4s" src="/assets/img/hero/elektro.jpg" alt=""><img class="dia" style="animation-delay:13.4s" src="/assets/img/hero/maler.jpg" alt=""></div></div></div>
-      <div class="basis"></div>
-    </div>
-    <div class="handy"><div class="insel"></div><div class="screen"><div class="bau"><i style="top:0%;left:0%;width:100%;height:7%;background:#f1f0ec;border-radius:0;animation-delay:2.40s"></i><i style="top:2%;left:6%;width:9%;height:3.5%;background:#c8c5bd;border-radius:4px;animation-delay:2.49s"></i><i style="top:2.4%;left:18%;width:36%;height:2.6%;background:#c8c5bd;border-radius:3px;animation-delay:2.58s"></i><i style="top:7%;left:0%;width:100%;height:72%;background:#dddbd5;border-radius:0;animation-delay:2.67s"></i><i style="top:42%;left:6%;width:58%;height:5%;background:#c8c5bd;border-radius:4px;animation-delay:2.76s"></i><i style="top:49%;left:6%;width:52%;height:5%;background:#c8c5bd;border-radius:4px;animation-delay:2.85s"></i><i style="top:57%;left:6%;width:80%;height:1.6%;background:#d2cfc8;border-radius:2px;animation-delay:2.94s"></i><i style="top:60%;left:6%;width:70%;height:1.6%;background:#d2cfc8;border-radius:2px;animation-delay:3.03s"></i><i style="top:67%;left:6%;width:40%;height:4.4%;background:#c8c5bd;border-radius:20px;animation-delay:3.12s"></i><i style="top:67%;left:50%;width:38%;height:4.4%;background:#d2cfc8;border-radius:20px;animation-delay:3.21s"></i><i style="top:82%;left:6%;width:80%;height:2%;background:#d2cfc8;border-radius:2px;animation-delay:3.30s"></i><i style="top:86%;left:6%;width:70%;height:2%;background:#d2cfc8;border-radius:2px;animation-delay:3.39s"></i></div><div class="fuell f2"><img class="h-scroll" src="/assets/neu/img/screen.jpg" alt="Dieselbe Website auf dem Handy"></div></div></div>
-  </div></div>
-</main>
-
-<section class="sek weiss" id="beispiele">
-  <div class="inner">
-    <div class="kopf zeig"><h2>So kann Ihre Website aussehen.</h2><p>Jeder Betrieb bekommt ein eigenes Design. Vier Beispiele zum Ausprobieren, am besten am Handy.</p></div>
-    <div class="bsp zeig"><a href="/demo-dachdecker/"><div class="f"><img src="/assets/img/hero/dachdecker.jpg" alt="Beispiel-Website Firstwerk Dachdeckerei" loading="lazy"></div><div class="t"><span><b>Firstwerk Dachdeckerei</b><small>Dachaufbau zum Antippen</small></span><span class="pfeil"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a href="/demo-tischlerei/"><div class="f"><img src="/assets/img/hero/tischlerei.jpg" alt="Beispiel-Website Astwerk Tischlerei" loading="lazy"></div><div class="t"><span><b>Astwerk Tischlerei</b><small>Holzarten zum Antippen</small></span><span class="pfeil"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a href="/demo-elektro/"><div class="f"><img src="/assets/img/hero/elektro.jpg" alt="Beispiel-Website Leitwerk Elektrotechnik" loading="lazy"></div><div class="t"><span><b>Leitwerk Elektrotechnik</b><small>Sicherungskasten zum Antippen</small></span><span class="pfeil"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a><a href="/demo-maler/"><div class="f"><img src="/assets/img/hero/maler.jpg" alt="Beispiel-Website Farbklang Malerbetrieb" loading="lazy"></div><div class="t"><span><b>Farbklang Malerbetrieb</b><small>Fassadenfarbe ausprobieren</small></span><span class="pfeil"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></a></div>
-    <p class="notiz">Beispiel-Designs, die Firmen sind erfunden. Ihre Branche ist nicht dabei? Jede Website entsteht neu für Ihren Betrieb.</p>
-  </div>
+<div class="start" data-n="0">
+<header><div class="kopfzeile"><a class="logo" href="#oben"><img src="/assets/neu/img/logo.svg" alt="" width="34" height="34">Bildwerk<em>Studio</em></a>
+<nav id="nav"><a href="#pakete">Beispiele &amp; Preise</a><a href="#ablauf">Ablauf</a><a href="#ueber-mich">Über mich</a><a href="#fragen">Fragen</a></nav>
+<div class="rechts"><button class="menue" id="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button><a class="pille voll" href="/erstgespraech">Anfragen</a></div></div></header>
+<main class="hero" id="oben"><div class="text">
+<h1><span style="animation-delay:0.00s">Websites,</span> <span style="animation-delay:0.04s">die</span> <span style="animation-delay:0.08s">Kunden</span> <span style="animation-delay:0.12s">bringen.</span></h1>
+<p class="satz">Für Handwerk und kleine Betriebe in Dresden und Umgebung. Ein fester Ansprechpartner, von der Idee bis online.</p>
+<div class="knoepfe"><a class="pille voll" href="/erstgespraech">Kostenloses Erstgespräch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pille leer" href="#pakete">Beispiele &amp; Preise</a></div>
+<div class="fakten"><div><b>ab 490&nbsp;€</b>Festpreis</div><div><b>ab 19&nbsp;€ im Monat</b>Betreuung</div></div></div>
+<div class="panel"><div class="buehne" aria-label="Beispiel-Websites, zum Wechseln wischen"><div class="laptop"><div class="deckel"><span class="cam"></span><div class="bild"><div class="film an"><img src="/pakete/film/start-pc-a.jpg" data-fertig="/pakete/film/start-pc.jpg" alt="" draggable="false"><video muted playsinline preload="auto" src="/pakete/film/start-pc.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="film"><img src="/pakete/film/business-pc-a.jpg" data-fertig="/pakete/film/business-pc.jpg" alt="" draggable="false"><video muted playsinline preload="metadata" src="/pakete/film/business-pc.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="film"><img src="/pakete/film/premium-pc-a.jpg" data-fertig="/pakete/film/premium-pc.jpg" alt="" draggable="false"><video muted playsinline preload="metadata" src="/pakete/film/premium-pc.mp4" aria-hidden="true" tabindex="-1"></video></div></div></div><div class="basis"></div></div><div class="handy"><div class="screen"><div class="film an"><img src="/pakete/film/start-h-a.jpg" data-fertig="/pakete/film/start-h.jpg" alt="" draggable="false"><video muted playsinline preload="auto" src="/pakete/film/start-h.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="film"><img src="/pakete/film/business-h-a.jpg" data-fertig="/pakete/film/business-h.jpg" alt="" draggable="false"><video muted playsinline preload="metadata" src="/pakete/film/business-h.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="film"><img src="/pakete/film/premium-h-a.jpg" data-fertig="/pakete/film/premium-h.jpg" alt="" draggable="false"><video muted playsinline preload="metadata" src="/pakete/film/premium-h.mp4" aria-hidden="true" tabindex="-1"></video></div></div></div></div>
+<div class="wahl" role="group" aria-label="Beispiel wählen"><button type="button" aria-pressed="false">Start<small>Malerbetrieb</small></button><button type="button" aria-pressed="false">Business<small>Zimmerei</small></button><button type="button" aria-pressed="false">Premium<small>Tischlerei</small></button></div></div></main></div>
+<section class="weiss stapelkopf sek" id="pakete"><span id="beispiele"></span><div class="inner"><div class="kopf zeig"><h2><span class="wort"><i style="transition-delay:0.00s">Drei</i></span> <span class="wort"><i style="transition-delay:0.05s">Pakete,</i></span> <span class="wort"><i style="transition-delay:0.10s">drei</i></span> <span class="wort"><i style="transition-delay:0.15s">ganz</i></span> <span class="wort"><i style="transition-delay:0.20s">verschiedene</i></span> <span class="wort"><i style="transition-delay:0.25s">Websites.</i></span></h2><p>Den genauen Preis bekommen Sie schriftlich, bevor es losgeht.</p></div></div></section>
+<section class="stapel">
+<article class="karte" style="--i:0;--k:#e9c9b4;--t:#3c170b"><div class="in"><p class="wo">Beispiel: Malerbetrieb</p><h3>Start</h3><p class="pr"><small>ab</small>490&nbsp;€</p><ul><li>Drei Seiten: Start, Leistungen, Kontakt</li><li>Design nach Ihren Wünschen</li><li>Kontaktformular, Anfragen per E-Mail</li><li>Eine Korrekturrunde</li></ul><div class="kn"><a class="pille voll" href="/pakete/start">Beispiel öffnen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pille leer" href="/erstgespraech">Anfragen</a></div></div><div class="zeigt"><div class="fenster"><video muted playsinline preload="none" poster="/pakete/film/start-pc.jpg" src="/pakete/film/start-pc.mp4" aria-label="Kurzer Film der Beispiel-Website: Malerbetrieb"></video></div><div class="tel"><div><video muted playsinline preload="none" poster="/pakete/film/start-h.jpg" src="/pakete/film/start-h.mp4" aria-hidden="true" tabindex="-1"></video></div></div></div></article>
+<article class="karte" style="--i:1;--k:#2a2118;--t:#f7f1e6"><div class="in"><p class="wo">Beispiel: Zimmerei · meine Empfehlung</p><h3>Business</h3><p class="pr"><small>ab</small>1.290&nbsp;€</p><ul><li>Eigene Seite für jede Leistung, Galerie und Über uns</li><li>Texte schreibe ich für Sie</li><li>Google-Eintrag (Maps) eingerichtet</li><li>Zwei Korrekturrunden</li></ul><div class="kn"><a class="pille voll" href="/pakete/business">Beispiel öffnen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pille leer" href="/erstgespraech">Anfragen</a></div></div><div class="zeigt"><div class="fenster"><video muted playsinline preload="none" poster="/pakete/film/business-pc.jpg" src="/pakete/film/business-pc.mp4" aria-label="Kurzer Film der Beispiel-Website: Zimmerei"></video></div><div class="tel"><div><video muted playsinline preload="none" poster="/pakete/film/business-h.jpg" src="/pakete/film/business-h.mp4" aria-hidden="true" tabindex="-1"></video></div></div></div></article>
+<article class="karte" style="--i:2;--k:#eebb72;--t:#2f1c08"><div class="in"><p class="wo">Beispiel: Tischlerei</p><h3>Premium</h3><p class="pr"><small>ab</small>2.490&nbsp;€</p><ul><li>Alles aus Business</li><li>Etwas zum Ausprobieren, hier der Stuhl in drei Hölzern</li><li>Besondere Animationen</li><li>Ein Werbeclip aus Ihren Fotos für Instagram und Co.</li></ul><div class="kn"><a class="pille voll" href="/pakete/premium">Beispiel öffnen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pille leer" href="/erstgespraech">Anfragen</a></div></div><div class="zeigt"><div class="fenster"><video muted playsinline preload="none" poster="/pakete/film/premium-pc.jpg" src="/pakete/film/premium-pc.mp4" aria-label="Kurzer Film der Beispiel-Website: Tischlerei"></video></div><div class="tel"><div><video muted playsinline preload="none" poster="/pakete/film/premium-h.jpg" src="/pakete/film/premium-h.mp4" aria-hidden="true" tabindex="-1"></video></div></div></div></article>
 </section>
-
-<section class="sek" id="pakete">
-  <div class="inner">
-    <div class="kopf zeig"><h2>Klare Pakete. Feste Preise.</h2><p>Sie wissen vorher genau, was Sie bekommen und was es kostet. Den genauen Preis bekommen Sie schriftlich, bevor es losgeht.</p></div>
-    <div class="pakete zeig">
-      <div class="paket"><h3>Start</h3><p class="wer">Die kleine Website mit allem Wichtigen.</p><div class="preis"><small>ab</small>490 €</div>
-        <ul><li>Drei Seiten: Start, Leistungen, Kontakt</li><li>Design nach Ihren Wünschen</li><li>Kontaktformular, Anfragen per E-Mail</li><li>Eine Korrekturrunde</li></ul>
-        <a class="pille leer" href="/erstgespraech">Anfragen</a></div>
-      <div class="paket dunkel"><p class="marke2">Meine Empfehlung</p><h3>Business</h3><p class="wer">Die komplette Website für Betriebe, die mehr zeigen wollen.</p><div class="preis"><small>ab</small>1.290 €</div>
-        <ul><li>Eigene Seite für jede Leistung, Galerie und Über uns</li><li>Texte schreibe ich für Sie</li><li>Google-Eintrag (Maps) eingerichtet</li><li>Zwei Korrekturrunden</li></ul>
-        <a class="pille voll" href="/erstgespraech">Anfragen</a></div>
-      <div class="paket"><h3>Premium</h3><p class="wer">Für Betriebe, die auffallen wollen.</p><div class="preis"><small>ab</small>2.490 €</div>
-        <ul><li>Alles aus Business</li><li>Ein Mitmach-Element, zum Beispiel Dachaufbau zum Antippen</li><li>Besondere Animationen</li><li>Ein Werbeclip aus Ihren Fotos für Instagram und Co.</li></ul>
-        <a class="pille leer" href="/erstgespraech">Anfragen</a></div>
-    </div>
-    <div class="immer zeig"><b>In jedem Paket:</b><span>Fürs Handy gemacht</span><span>Schnell geladen</span><span>WhatsApp-Knopf auf Wunsch</span><span>Vorlagen für Impressum und Datenschutz</span><span>Die Website gehört Ihnen</span></div>
-    <div class="extras zeig">
-      <div class="extra"><h3>Betreuung</h3><div class="preis klein"><small>ab</small>19 €<small style="margin-left:6px">im Monat</small></div><p>Änderungen bis 30 Minuten im Monat, regelmäßige Prüfung der Seite. Monatlich kündbar.</p></div>
-      <div class="extra"><h3>Umzug Ihrer alten Website</h3><div class="preis klein"><small>ab</small>200 €</div><p>Zum Beispiel weg vom Telekom-Baukasten. Ihre E-Mail-Adresse läuft dabei weiter.</p></div>
-      <div class="extra"><h3>Werbeclip aus Ihren Fotos</h3><div class="preis klein"><small>ab</small>149 €</div><p>Aus Fotos Ihrer Arbeit wird ein kurzes Video für Instagram, Facebook oder Ihre Website.</p></div>
-    </div>
-    <p class="notiz">Alle Preise sind Endpreise. Als Kleinunternehmer berechne ich keine Umsatzsteuer (§ 19 UStG).</p>
-  </div>
-</section>
-
-
+<section class="sek dazu"><div class="inner"><p class="dabei zeig">In jedem Paket: <span>fürs Handy gemacht, schnell geladen, WhatsApp-Knopf auf Wunsch, Vorlagen für Impressum und Datenschutz.</span> Und die Website gehört Ihnen.</p>
+<div class="zeile3"><div><h3>Betreuung</h3><p class="preis" style="color:var(--ink)"><small>ab</small>19 €<small style="margin-left:6px">im Monat</small></p><p>Änderungen bis 30 Minuten im Monat, regelmäßige Prüfung der Seite. Monatlich kündbar.</p></div><div><h3>Umzug Ihrer alten Website</h3><p class="preis" style="color:var(--ink)"><small>ab</small>200 €</p><p>Zum Beispiel weg vom Telekom-Baukasten. Ihre E-Mail-Adresse läuft dabei weiter.</p></div><div><h3>Werbeclip aus Ihren Fotos</h3><p class="preis" style="color:var(--ink)"><small>ab</small>149 €</p><p>Aus Fotos Ihrer Arbeit wird ein kurzes Video für Instagram, Facebook oder Ihre Website.</p></div></div>
+<p class="notiz">Alle Preise sind Endpreise. Als Kleinunternehmer berechne ich keine Umsatzsteuer (§ 19 UStG). Die Firmen in den Beispielen sind erfunden, die Fotos sind KI-Bilder. <a href="/beispiele" style="text-decoration:underline;text-underline-offset:3px">Weitere Beispiele</a></p></div></section>
 <section class="sek telekom" id="telekom">
   <div class="inner">
     <div class="tk zeig">
       <div>
-        <h2>Ihre Telekom-Homepage ist abgeschaltet?</h2>
+        <h2><span class="wort"><i style="transition-delay:0.00s">Ihre</i></span> <span class="wort"><i style="transition-delay:0.05s">Telekom-Homepage</i></span> <span class="wort"><i style="transition-delay:0.10s">ist</i></span> <span class="wort"><i style="transition-delay:0.15s">abgeschaltet?</i></span></h2>
         <p>Die Telekom hat ihren kostenlosen Baukasten „Homepage Free“ Ende November 2026 eingestellt. Ich baue Ihnen eine moderne Website, die Ihnen gehört. Texte und Bilder übernehme ich, soweit sie noch da sind.</p>
         <ul><li>Festpreis vorher, schriftlich</li><li>Ihre E-Mail-Adresse läuft weiter</li><li>Ich kümmere mich um die Umstellung</li></ul>
         <div class="knoepfe"><a class="pille voll" href="/erstgespraech">Umzug anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
       </div>
       <figure class="vn" id="vn" aria-label="Vorher und nachher: alte Baukasten-Seite und neue Website">
-        <img src="/assets/img/hero/tischlerei.jpg" alt="Nachher: neue Website der Beispiel-Tischlerei">
+        <img src="/pakete/film/premium-pc.jpg" alt="Nachher: neue Website der Beispiel-Tischlerei">
         <div class="vorher"><img src="/assets/neu/img/vorher.jpg" alt="Vorher: alte Baukasten-Seite der Beispiel-Tischlerei"></div>
         <span class="etikett l">Vorher</span><span class="etikett r">Nachher</span>
         <div class="griff"><span></span></div>
@@ -324,33 +332,19 @@ footer a:hover{color:#fff}
     <p class="notiz">Beispiel, die Firma ist erfunden. Ziehen Sie den Regler.</p>
   </div>
 </section>
-<section class="sek weiss" id="ablauf">
-  <div class="inner">
-    <div class="kopf zeig"><h2>So entsteht Ihre Website.</h2><p>Ihr Aufwand: ein Gespräch, ein paar Stichpunkte und Ihre Rückmeldung.</p></div>
-    <div class="schritte">
-      <div class="schritt zeig"><h3>Wir lernen uns kennen</h3><p>Am Telefon oder per Video. Sie erzählen, was Ihnen wichtig ist.</p><em>Etwa 30 Minuten, kostenlos</em></div>
-      <div class="schritt zeig"><h3>Sie bekommen einen festen Preis</h3><p>Schriftlich, mit allem, was dazugehört. Erst nach Ihrer Zusage fange ich an.</p><em>Meist innerhalb von zwei Tagen</em></div>
-      <div class="schritt zeig"><h3>Sie sehen den Entwurf</h3><p>Per Link zum Ansehen. Farben, Stil und Texte passe ich nach Ihren Wünschen an.</p><em>Ein bis vier Wochen</em></div>
-      <div class="schritt zeig"><h3>Ihre Website geht online</h3><p>Ich richte Adresse und Formular ein. Danach gehört die Website Ihnen.</p><em>Nichts ohne Ihre Freigabe</em></div>
-    </div>
-  </div>
-</section>
-
-
+<section class="sek weiss" id="ablauf"><div class="inner"><div class="kopf zeig"><h2><span class="wort"><i style="transition-delay:0.00s">So</i></span> <span class="wort"><i style="transition-delay:0.05s">entsteht</i></span> <span class="wort"><i style="transition-delay:0.10s">Ihre</i></span> <span class="wort"><i style="transition-delay:0.15s">Website.</i></span></h2><p>Ihr Aufwand: ein Gespräch, ein paar Stichpunkte und Ihre Rückmeldung.</p></div><ol class="gang"><li><h3>Wir lernen uns kennen</h3><p>Am Telefon oder per Video. Sie erzählen, was Ihnen wichtig ist.<em>Etwa 30 Minuten, kostenlos</em></p></li><li><h3>Sie bekommen einen festen Preis</h3><p>Schriftlich, mit allem, was dazugehört. Erst nach Ihrer Zusage fange ich an.<em>Meist innerhalb von zwei Tagen</em></p></li><li><h3>Sie sehen den Entwurf</h3><p>Per Link zum Ansehen. Farben, Stil und Texte passe ich nach Ihren Wünschen an.<em>Ein bis vier Wochen</em></p></li><li><h3>Ihre Website geht online</h3><p>Ich richte Adresse und Formular ein. Danach gehört die Website Ihnen.<em>Nichts ohne Ihre Freigabe</em></p></li></ol></div></section>
 <section class="sek" id="ueber-mich">
   <div class="inner ich">
-    <h2 class="zeig">Sie sprechen immer direkt mit mir.</h2>
+    <h2 class="zeig"><span class="wort"><i style="transition-delay:0.00s">Sie</i></span> <span class="wort"><i style="transition-delay:0.05s">sprechen</i></span> <span class="wort"><i style="transition-delay:0.10s">immer</i></span> <span class="wort"><i style="transition-delay:0.15s">direkt</i></span> <span class="wort"><i style="transition-delay:0.20s">mit</i></span> <span class="wort"><i style="transition-delay:0.25s">mir.</i></span></h2>
     <div class="zeig">
       <p class="gross">Hinter Bildwerk Studio stecke ich, <b>Hannes aus Stolpen</b>. Ich baue Websites, die auf dem Handy gut aussehen und bei Google gefunden werden, für Handwerk und kleine Betriebe rund um Dresden.</p>
       <p class="k">Keine Agentur, keine Warteschleife. Ich nehme mir Zeit für Ihr Projekt und bin auch danach für Sie da.</p>
       <div class="unterschrift"><i>H</i><span><b style="color:var(--ink)">Hannes Ehrentraut</b><br><span style="font-size:14px;color:var(--mute)">Bildwerk Studio</span></span></div>
     </div>
   </div>
-</section>
-
-<section class="sek weiss" id="fragen">
+</section><section class="sek weiss" id="fragen">
   <div class="inner">
-    <div class="kopf zeig"><h2>Häufige Fragen.</h2></div>
+    <div class="kopf zeig"><h2><span class="wort"><i style="transition-delay:0.00s">Häufige</i></span> <span class="wort"><i style="transition-delay:0.05s">Fragen.</i></span></h2></div>
     <div class="fragen zeig">
       <details><summary>Welche Kosten kommen später noch dazu?</summary><p>Für Ihre Internet-Adresse (Domain) zahlen Sie beim Anbieter meist nur wenige Euro im Monat. Die Betreuung ab 19 € ist freiwillig und monatlich kündbar. Alle Preise sind Endpreise ohne Umsatzsteuer.</p></details>
       <details><summary>Wem gehört die Website?</summary><p>Ihnen. Nach der Bezahlung gehört die Website Ihnen, auch ohne Betreuung.</p></details>
@@ -360,34 +354,58 @@ footer a:hover{color:#fff}
       <details><summary>Was ist mit Impressum und Datenschutz?</summary><p>Sie bekommen Vorlagen für Impressum und Datenschutz, angepasst an Ihren Betrieb. Eine Rechtsberatung ersetzen sie nicht.</p></details>
     </div>
   </div>
-</section>
-<section class="sek schluss" id="kontakt">
+</section><section class="sek schluss" id="kontakt">
   <div class="inner zeig">
-    <h2>Reden wir über Ihre Website.</h2>
+    <h2><span class="wort"><i style="transition-delay:0.00s">Reden</i></span> <span class="wort"><i style="transition-delay:0.05s">wir</i></span> <span class="wort"><i style="transition-delay:0.10s">über</i></span> <span class="wort"><i style="transition-delay:0.15s">Ihre</i></span> <span class="wort"><i style="transition-delay:0.20s">Website.</i></span></h2>
     <p>Das Erstgespräch ist kostenlos und unverbindlich. Danach wissen Sie, was Ihre Website braucht, wie lange es dauert und was es kostet.</p>
     <a class="pille voll" href="/erstgespraech">Kostenloses Erstgespräch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     <span class="mail">oder per E-Mail: hannes@bildwerkstudio.com</span>
   </div>
-</section>
-<footer><div class="inner"><span>© 2026 Bildwerk Studio · Hannes Ehrentraut · Stolpen</span>
+</section><footer><div class="inner"><span>© 2026 Bildwerk Studio · Hannes Ehrentraut · Stolpen</span>
   <nav><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
-
-<script>{
-  const m=document.getElementById('menue'),n=document.getElementById('nav');
-  m.addEventListener('click',()=>{const o=n.classList.toggle('offen');m.setAttribute('aria-expanded',o);m.textContent=o?'Schließen':'Menü'});
-  n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('offen');m.textContent='Menü';m.setAttribute('aria-expanded','false')}));
-  const vn=document.getElementById('vn'),rg=document.getElementById('vnRegler');
-  let angefasst=false;
-  const setze=v=>vn.style.setProperty('--p',v+'%');
-  rg.addEventListener('input',()=>{angefasst=true;setze(rg.value)});
-  const vio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!angefasst){vio.disconnect();
-    const t0=performance.now();
-    (function f(t){if(angefasst)return;const k=Math.min(1,(t-t0)/2600);const v=50+40*Math.sin(k*Math.PI*2)*(1-k*.4);setze(v.toFixed(1));rg.value=v;if(k<1)requestAnimationFrame(f)})(t0)}},{threshold:.5});
-  vio.observe(vn);
-  const els=document.querySelectorAll('.zeig');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.15});
-  els.forEach(e=>io.observe(e));
-  setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('da')}),400);
-}</script>
+<script>
+{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const m=$('#menue'),n=$('#nav');m.onclick=()=>{const o=n.classList.toggle('offen');m.setAttribute('aria-expanded',o);m.textContent=o?'Schließen':'Menü'};
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('offen');m.textContent='Menü';m.setAttribute('aria-expanded','false')}));
+// Startbild: Film läuft, danach kommt die nächste Website, der Grund wechselt mit
+const st=$('.start'),A=$$('.bild .film'),B=$$('.screen .film'),K=$$('.wahl button'),WA=$('.wahl'),BU=$('.buehne'),D=[2.7,2.6,2.9];let uhr,hu=[],ist=-1,da=true,fest=false,zug=0;
+let lauf=0;
+// Unter jedem Film liegt sein erstes Bild. Der Film wird erst gezeigt, wenn er wirklich läuft, es ist also nie leer.
+function spiel(f,los){const v=f.querySelector('video'),im=f.querySelector('img'),nr=lauf;let ok=false;v.preload='auto';
+const da2=()=>{if(ok||nr!==lauf)return;ok=true;f.classList.add('laeuft');los&&los()};
+try{if(v.readyState>0)v.currentTime=0}catch(e){}
+if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(da2);v.ontimeupdate=()=>{if(v.currentTime>.02)da2()};
+const q=v.play();if(q)q.catch(()=>{});
+setTimeout(()=>{if(!ok&&nr===lauf){ok=true;im.src=im.dataset.fertig;los&&los()}},900)}
+function halt(f){const v=f.querySelector('video');v.ontimeupdate=null;v.pause();setTimeout(()=>{if(!f.classList.contains('an')){f.classList.remove('laeuft');try{if(v.readyState>0)v.currentTime=0}catch(e){}}},520)}
+const lage=(k,i)=>((k-i+4)%3)-1;
+function stell(sanft){[A,B].forEach(L=>L.forEach((v,k)=>{const o=lage(k,ist),alt=v._o??o;v.style.transition=sanft&&Math.abs(o-alt)<2?'transform .5s cubic-bezier(.25,.85,.3,1)':'none';v.style.transform=`translateX(${(o+zug)*100}%)`;v._o=o}))}
+function zeig(i){clearTimeout(uhr);hu.forEach(clearTimeout);hu=[];st.style.removeProperty('--g');lauf++;const w=ist;ist=i;zug=0;st.dataset.n=i;stell(w>=0);
+[A,B].forEach(L=>L.forEach((f,k)=>{f.classList.toggle('an',k===i);if(k!==i)halt(f)}));
+K.forEach((b,k)=>{b.classList.remove('an');b.style.setProperty('--d',D[k]+.35+'s');b.setAttribute('aria-pressed',k===i)});
+spiel(B[i]);spiel(A[i],()=>{K[i].classList.add('an');if(i==2)hu=[[800,'#d9a684'],[1700,'#dfe2d0']].map(([t,f])=>setTimeout(()=>st.style.setProperty('--g',f),t));
+[A,B].forEach(L=>L.forEach(f=>f.querySelector('video').preload='auto'));
+uhr=setTimeout(()=>{if(da)zeig(fest?i:(i+1)%3)},D[i]*1000+(fest?1800:350))})}
+const selbst=i=>{fest=true;WA.classList.add('fest');zeig((i+3)%3)};
+K.forEach((b,i)=>b.onclick=()=>selbst(i));zeig(0);
+// Wischen oder mit der Maus ziehen
+let x0=null,y0=0,quer=false;
+BU.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;y0=e.clientY;quer=false});
+addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;if(!quer&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){quer=true;BU.classList.add('zieht');try{BU.setPointerCapture(e.pointerId)}catch(_){}}if(quer){zug=Math.max(-1,Math.min(1,dx/($('.bild').clientWidth*.8)));stell(false)}});
+const los=()=>{if(x0===null)return;x0=null;BU.classList.remove('zieht');if(!quer)return;if(Math.abs(zug)>.16)selbst(ist+(zug<0?1:-1));else{zug=0;stell(true)}};
+addEventListener('pointerup',los);addEventListener('pointercancel',los);
+BU.tabIndex=0;BU.addEventListener('keydown',e=>{if(e.key==='ArrowRight')selbst(ist+1);if(e.key==='ArrowLeft')selbst(ist-1)});
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!da){da=true;zeig(ist)}else if(!v){da=false;lauf++;clearTimeout(uhr);[...A,...B].forEach(x=>x.querySelector('video').pause())}},{threshold:.15}).observe($('.hero'));
+// Karten: Filme nur abspielen, wenn sichtbar; die hintere Karte wird kleiner
+const C=$$('.karte');const vo=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('video').forEach(v=>{if(e.isIntersecting&&v.offsetParent){const q=v.play();if(q)q.catch(()=>{})}else v.pause()})),{threshold:.35});C.forEach(c=>{vo.observe(c);c.querySelectorAll('video').forEach(v=>v.onended=()=>setTimeout(()=>{const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const q=v.play();if(q)q.catch(()=>{})}},2200))});
+const G=$$('.gang li');let laeuft=0;
+function rechne(){laeuft=0;C.forEach((c,i)=>{const x=C[i+1];if(!x)return;const h=c.offsetHeight,t=x.getBoundingClientRect().top,q=Math.min(1,Math.max(0,1-(t-12)/h));c.style.transform=`scale(${1-q*.07})`;c.style.setProperty('--dk',(q*.3).toFixed(3))});
+const mi=innerHeight*.62;G.forEach(l=>l.classList.toggle('an',l.getBoundingClientRect().top<mi))}
+addEventListener('scroll',()=>{if(!laeuft){laeuft=1;requestAnimationFrame(rechne)}},{passive:true});addEventListener('resize',rechne);rechne();
+// Vorher / Nachher
+const vn=$('#vn'),rg=$('#vnRegler');let an=false;const setze=v=>vn.style.setProperty('--p',v+'%');rg.oninput=()=>{an=true;setze(rg.value)};
+const vio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!an){vio.disconnect();const t0=performance.now();(function f(t){if(an)return;const k=Math.min(1,(t-t0)/2400),v=96-60*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);setze(v.toFixed(1));rg.value=v;if(k<1)requestAnimationFrame(f)})(t0)}},{threshold:.4});setze(96);vio.observe(vn);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.12});$$('.zeig').forEach(e=>io.observe(e));}
+</script>
 </body>
 </html>
