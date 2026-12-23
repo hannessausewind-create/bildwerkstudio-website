@@ -1,1017 +1,127 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leitwerk Elektrotechnik · Stolpen</title>
-<meta name="description" content="Elektroinstallation, Reparatur und Prüfung in Stolpen und Umgebung. Sauber gemacht, mit fester Ansprechperson.">
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Leitwerk Elektrotechnik · Beispielseite von Bildwerk Studio</title>
+<meta name="description" content="Beispiel-Website für einen erfundenen Elektrobetrieb, gestaltet von Bildwerk Studio.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2B2E35">
+<meta name="theme-color" content="#0b0e14">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%232B2E35'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='17' fill='%23FFFFFF'%3EL%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.className="js"</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2312161d'/%3E%3Cpath d='M12 7v17h10' fill='none' stroke='%23f3bd6b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Leitwerk Elektrotechnik · Beispielseite von Bildwerk Studio">
+<meta property="og:image" content="https://bildwerkstudio.com/assets/img/hero/elektro.jpg">
 <style>
-:root{--ink:#16171B;--haupt:#2B2E35;--haupt-h:#3C3F45;--dunkel:#131417;--akzent:#D9822B;--auf-akzent:#16171B;--akzent-d:#BF7226;--akzent-t:#8F561D;--akzent-hell:#EABA8A;--grau:#E9EAEA;--linie:#D6D8DB;--leise:#626264}
-/* Foto-Vorlage (09.12.2026): großes Foto am Start, das beim Scrollen kippt, Leistungen mit Fotos,
-   ein Tipp-Spiel je Gewerk, Ablauf, Einsatzgebiet, Anfrage. Kein Laufband, keine Serifen, kein Creme. */
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;color-scheme:light}
-body{background:#fff;color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.005em;margin:0}
-a{color:inherit}
-img{max-width:100%}
-[hidden]{display:none!important}
-.w,.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
-.fehlt{background:#FFE08A;color:#3A2A00;padding:1px 6px;border-radius:4px;font-weight:600;font-style:normal}
-.entwurf{background:#111;color:#fff;font-size:13.5px;text-align:center;padding:7px 14px}
-.entwurf b{font-weight:600}
-.entwurf.muster{display:flex;justify-content:center;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:6px 14px}
-.entwurf.muster a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
-.credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:0}
-/* Kopf */
-.kopf,.hdr{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
-.kopf .w,.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo svg{width:34px;height:34px;flex:none}
-.logo b{font:700 22px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.01em}
-.logo small{display:block;font-size:13px;color:var(--leise);font-weight:500}
-.nav{display:none;gap:26px;font-weight:500;font-size:16px}
-.nav a{text-decoration:none}
-.nav a:hover{color:var(--akzent-t)}
-.tel-kopf{display:none;font-weight:600;text-decoration:none;white-space:nowrap}
-@media(min-width:960px){.nav{display:flex}.tel-kopf{display:inline}}
-/* Knöpfe */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;font:600 16px/1 Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s}
-.btn i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent);font-style:normal;transition:transform .25s}
-.btn:hover i{transform:translateX(3px)}
-.b-akz,.b-haupt{background:var(--akzent);color:var(--auf-akzent)}
-.b-akz:hover,.b-haupt:hover{background:var(--akzent-d)}
-.b-linie{border-color:currentColor;color:inherit;background:none}
-.b-hell{background:#fff;color:var(--ink)}
-/* Start mit Kippen */
-.start{perspective:1400px;background:var(--haupt);overflow:hidden}
-.start-bild{position:relative;min-height:min(86svh,760px);display:flex;align-items:flex-end;transform-origin:50% 100%;will-change:transform;color:#fff}
-.start-bild picture,.start-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.start-bild canvas.foto3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
-.start-bild canvas.foto3d.an{opacity:1}
-.start-bild::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,14,.18) 0%,rgba(12,13,14,.04) 35%,rgba(12,13,14,.8) 100%)}
-.start-text{position:relative;z-index:1;width:100%;padding-block:0 clamp(34px,6vw,64px)}
-.start h1{font-size:clamp(46px,8.2vw,94px);font-size:max(30px,min(clamp(46px,8.2vw,94px),calc((100vw - 44px) / (var(--lw,8) * .44))));max-width:max(13ch,calc((var(--lw,8) + 1) * 1ch));overflow-wrap:break-word;hyphens:manual}
-.start p{font-size:clamp(18px,2.2vw,21px);max-width:42ch;margin:14px 0 0;color:rgba(255,255,255,.92)}
-.start .knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.start .b-linie{color:#fff;border-color:rgba(255,255,255,.7)}
-.foto-hinweis{position:absolute;z-index:1;right:12px;bottom:10px;font-size:12px;color:rgba(255,255,255,.8);text-shadow:0 1px 3px rgba(0,0,0,.5)}
-@media(max-width:700px){.start-bild{min-height:min(72svh,620px)}}
-/* Abschnitte */
-.sek{padding-block:clamp(56px,8vw,104px)}
-.grau{background:var(--grau)}
-.dunkel{background:var(--haupt);color:#fff}
-h2{font-size:clamp(36px,5.2vw,58px);max-width:18ch}
-.unter{color:var(--leise);max-width:58ch;margin:14px 0 0;font-size:18px}
-.dunkel .unter{color:rgba(255,255,255,.78)}
-.vorstellung .w{display:grid;gap:28px}
-.vorstellung p{font-size:clamp(19px,2.2vw,23px);line-height:1.5;margin:0;max-width:46ch}
-.vorstellung p+p{margin-top:14px}
-.fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 18px;border-top:2px solid var(--ink)}
-.fakten div{padding:16px 14px 0 0}
-.fakten b{display:block;font:700 28px/1.05 "Barlow Condensed",sans-serif;overflow-wrap:break-word;hyphens:auto}
-@media(max-width:600px){.fakten b{font-size:23px}}
-.fakten span{font-size:15px;color:var(--leise)}
-@media(min-width:900px){.vorstellung .w{grid-template-columns:1.2fr 1fr;align-items:end;gap:60px}}
-/* Leistungen mit Fotos */
-.leist{display:grid;gap:18px;margin-top:38px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.l{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.l figure{margin:0;aspect-ratio:4/5;overflow:hidden;position:relative}
-.l img{width:100%;height:100%;object-fit:cover}
-.l .in{padding:18px 18px 22px}
-.l h3{font-size:28px;overflow-wrap:break-word;hyphens:auto}
-.l p{margin:6px 0 0;color:var(--leise);font-size:16px}
-@media(min-width:1000px){.leist.vier{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){.leist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.l figure{aspect-ratio:1}.l .in{padding:12px 12px 16px}.l h3{font-size:21px}.l p{font-size:14.5px}}
-/* Leistungen ohne eigene Fotos: ein großes Foto + Liste */
-.leist-liste{display:grid;gap:30px;margin-top:38px;align-items:start}
-.leist-liste figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;position:relative}
-.leist-liste figure img{width:100%;height:100%;object-fit:cover}
-.leist-liste ul{list-style:none;margin:0;padding:0}
-.leist-liste li{padding:20px 0 20px 18px;border-top:1px solid var(--linie);position:relative}
-.leist-liste li:last-child{border-bottom:1px solid var(--linie)}
-.leist-liste li::before{content:"";position:absolute;left:0;top:27px;width:4px;height:22px;border-radius:2px;background:var(--akzent)}
-.leist-liste h3{font-size:28px}
-.leist-liste p{margin:4px 0 0;color:var(--leise)}
-.leist-liste .li-bild{margin:14px 0 4px;border-radius:12px;overflow:hidden;aspect-ratio:4/3;position:relative}
-.leist-liste .li-bild img{width:100%;height:100%;object-fit:cover;display:block}
-@media(min-width:900px){.leist-liste{grid-template-columns:1fr 1fr;gap:56px}.leist-liste figure.stapel{position:sticky;top:90px}.leist-liste .li-bild{display:none}}
-/* Tipp-Spiel */
-.spiel{display:grid;gap:28px;margin-top:36px;align-items:center}
-.spiel svg{display:block;width:100%;height:auto;background:var(--haupt-h);border-radius:14px}
-.spiel svg g{cursor:pointer}
-.spiel svg g.an rect.f{stroke:#fff;stroke-width:3}
-.spiel svg g:focus-visible rect.f{stroke:var(--akzent-hell);stroke-width:3}
-.spiel svg g:focus{outline:none}
-.spiel svg.hell g.an rect.f{stroke:var(--akzent);stroke-width:3.5}
-.spiel svg.hell g:focus-visible rect.f{stroke:var(--akzent);stroke-width:3}
-.spiel svg.karte circle.f{stroke:var(--haupt);transition:r .3s,fill .3s}
-.spiel svg.karte g.an circle.f{fill:var(--akzent);stroke:var(--haupt);r:9.5}
-.spiel svg.karte g:focus-visible circle.f{stroke:var(--akzent)}
-.spiel svg.karte .heim circle{fill:var(--haupt)}
-.spiel svg.karte text.leise{opacity:0;transition:opacity .3s}
-.spiel svg.karte g.an text.leise,.spiel svg.karte g:hover text.leise,.spiel svg.karte g:focus-visible text.leise{opacity:1}
-.spiel svg.karte .heim text{fill:var(--haupt)}
-.spiel svg.karte .weg{stroke:var(--haupt)}
-.spiel svg.karte .weg.lauf{animation:wegLauf 1.1s var(--ease,ease) both}
-@keyframes wegLauf{from{stroke-dashoffset:120;opacity:0}to{stroke-dashoffset:0;opacity:1}}
-.preis{display:inline-block;margin-top:10px;background:var(--grau);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px}
-.info .zahl{font-weight:600;color:var(--akzent-hell);font-size:15px}
-.info h3{font-size:38px;margin-top:6px}
-.info p{color:rgba(255,255,255,.84);margin:10px 0 0;max-width:42ch}
-.info .mass{display:inline-block;margin-top:14px;background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;font-size:15px}
-.info .balken{margin-top:16px;max-width:320px}
-.info .balken small{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.7)}
-.info .balken div{height:8px;border-radius:8px;background:rgba(255,255,255,.14);margin-top:6px;overflow:hidden}
-.info .balken i{display:block;height:100%;border-radius:8px;background:var(--akzent-hell);transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.info .pfeile{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.info .pfeile button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
-.info .pfeile button:hover{background:rgba(255,255,255,.1)}
-@media(min-width:900px){.spiel{grid-template-columns:1.15fr 1fr;gap:56px}}
-/* Ablauf */
-.ablauf{list-style:none;margin:38px 0 0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.ablauf li{padding:22px 22px 0 0;border-top:2px solid var(--linie);position:relative}
-.ablauf li::before{content:"";position:absolute;top:-2px;left:0;height:2px;width:calc(var(--f,0)*100%);background:var(--akzent)}
-.ablauf b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif}
-.ablauf span{color:var(--leise);font-size:16px}
-@media(max-width:600px){.ablauf li{padding:18px 0 18px}}
-/* Gebiet */
-.gebiet{display:grid;gap:26px;align-items:center}
-.orte{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.orte span{background:#fff;border:1px solid var(--linie);border-radius:999px;padding:9px 16px;font-weight:500}
-.gebiet-bild{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
-.gebiet-bild img{width:100%;height:100%;object-fit:cover;display:block}
-.notdienst{margin-top:20px;background:#fff;border-left:4px solid var(--akzent);border-radius:8px;padding:12px 16px}
-@media(min-width:900px){.gebiet{grid-template-columns:1fr 1fr;gap:60px}}
-/* Gut zu wissen */
-.fragen{display:grid;gap:26px}
-.fr-liste{border-top:1px solid var(--linie)}
-.fr-liste details{border-bottom:1px solid var(--linie)}
-.fr-liste summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font:600 clamp(19px,2vw,22px)/1.25 Barlow,sans-serif}
-.fr-liste summary::-webkit-details-marker{display:none}
-.fr-liste summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--linie);font-weight:500;font-size:22px;transition:transform .3s,background .3s}
-.fr-liste details[open] summary::after{transform:rotate(45deg);background:var(--grau)}
-.fr-liste summary:focus-visible{outline:3px solid var(--akzent-hell);outline-offset:4px;border-radius:6px}
-.fr-liste p{margin:0 0 22px;color:var(--leise);max-width:62ch;font-size:17px}
-@media(min-width:900px){.fragen{grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}}
-/* Kontakt */
-.kontakt .w{display:grid;gap:34px}
-.wege{display:grid;gap:0;margin-top:26px}
-.wege a,.wege div{display:block;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);text-decoration:none}
-.wege small{display:block;font-size:14px;color:rgba(255,255,255,.68)}
-.wege b{font:700 26px/1.15 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
-.wege .wa b{display:inline-flex;align-items:center;gap:10px}.wege .wa svg{width:24px;height:24px}
-.wege .jetzt{display:flex;align-items:center;gap:8px;margin-top:8px;font-style:normal;font-size:15px;color:rgba(255,255,255,.85)}
-.wege .jetzt::before{content:"";width:9px;height:9px;border-radius:50%;background:#e0b04b}
-.wege .jetzt.offen::before{background:#5fd07a;box-shadow:0 0 0 4px rgba(95,208,122,.25)}
-.hinweis-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;max-width:min(92vw,420px);background:#1b1b1b;color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.form{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,30px);display:grid;gap:14px;position:relative}
-.form label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-weight:600;font-size:15px}
-.form label:not(.haken):not(.foto-feld)>input,.form label>select,.form label>textarea{flex:1 1 100%}
-.form label small{font-weight:400;color:var(--leise)}
-.form input,.form select,.form textarea{font:16px Barlow,sans-serif;padding:12px 14px;border:1.5px solid #cfd3d7;border-radius:10px;background:#fff;color:var(--ink);width:100%}
-.form textarea{min-height:110px;resize:vertical}
-.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid var(--akzent-hell);border-color:var(--akzent)}
-.form .reihe{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-.form .haken{display:flex;flex-wrap:nowrap;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px}
-.form .haken input{width:20px;height:20px;flex:none;margin-top:2px;padding:0}
-.form .falle{position:absolute;left:-9999px}
-.form .fehler{background:#fdecea;color:#8a1f11;border-radius:10px;padding:10px 14px;font-size:15px;margin:0}
-.form .gesendet{background:#eef7ef;color:#1d4d22;border-radius:10px;padding:12px 14px;font-size:15px;margin:0}
-.form legend small{font-weight:400;color:var(--leise)}
-.foto-felder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.foto-feld{position:relative;display:block!important;aspect-ratio:1;border:1.5px dashed #b9bfc5;border-radius:10px;overflow:hidden;cursor:pointer;font-weight:500!important}
-.foto-feld input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0!important;border:0!important}
-.foto-feld span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:13px;color:var(--leise);background-size:cover;background-position:center}
-.foto-feld span b{display:block;font-size:24px;line-height:1}
-.foto-feld.voll span{color:transparent}
-.foto-feld.voll span b{display:none}
-@media(min-width:900px){.kontakt .w{grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}}
-/* Fuß */
-footer,.ftr{background:var(--dunkel);color:rgba(255,255,255,.8);padding:42px 0 120px;font-size:15px}
-footer .w,.ftr .wrap{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
-footer b,.ftr b{color:#fff;display:block;margin-bottom:6px}
-footer a,.ftr a{display:inline-block;padding:6px 0}
-footer .recht,.ftr .recht{display:flex;flex-direction:column}
-.credit{grid-column:1/-1;margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.55)}
-@media(min-width:760px){footer{padding-bottom:42px}}
-.leiste{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--linie)}
-.leiste .btn{flex:1;min-height:50px}
-.leiste .tel{flex:none;width:50px;padding:0;border:2px solid var(--ink);color:var(--ink);background:#fff}
-.leiste .tel svg{width:22px;height:22px}
-@media(min-width:760px){.leiste{display:none}}
-/* Unterseiten (Impressum, Datenschutz, Danke) */
-main.unter{max-width:820px;margin:0 auto;padding:48px max(5vw,18px) 72px;color:var(--ink);font-size:17px}
-main.unter h1{font-size:clamp(40px,6vw,60px);margin:6px 0 22px}
-main.unter h2{font-size:26px;margin:30px 0 8px;max-width:none}
-main.unter p{margin:0 0 12px}
-.kick{font-weight:600;font-size:15px;color:var(--akzent-t)}
-.kasten{background:var(--grau);border-radius:14px;padding:18px 20px}
-.hdr .btn{min-height:44px;padding:0 18px}
-/* Entwurf-Extras (nur wenn „persoenlich“ gesetzt ist) */
-.bw-gruss{position:fixed;z-index:50;left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:420px;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:18px 18px 16px}
-.bw-gruss p{margin:6px 0 0}
-.bw-gruss .bw-tipp{color:var(--leise);font-size:15px}
-.bw-gruss .btn{margin-top:12px;min-height:44px}
-.bw-gruss small{display:block;margin-top:8px;color:var(--leise)}
-.bw-kick{font-weight:600;font-size:14px;color:var(--akzent-t)}
-.bw-schluss{background:var(--grau);padding-block:56px}
-.bw-schluss p{max-width:60ch}
-.bw-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
-@media(min-width:760px){.bw-gruss{bottom:24px;left:auto}}
-/* ---------- Bewegung (überarbeitet 09.12.2026 abends) ----------
-   Ruhig und handwerklich: Dinge steigen aus Masken auf, Fotos decken sich auf, nichts blinkt oder hüpft.
-   Am Handy weniger (keine Parallaxe, kein Neigen per Maus). Ohne JS oder bei „weniger Bewegung“ ist alles sofort sichtbar. */
-:root{--ease:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1)}
-/* Fortschrittslinie unter dem Kopf + Kopf verschwindet beim Runterscrollen */
-.kopf{transition:transform .5s var(--ease),opacity .8s var(--ease),box-shadow .3s}
-.kopf::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--akzent);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
-.kopf.weg{transform:translateY(-100%)}
-.kopf.schatten{box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.js .kopf{opacity:0;transform:translateY(-14px)}
-.js.geladen .kopf{opacity:1;transform:none}
-.js.geladen .kopf.weg{transform:translateY(-100%)}
-/* Start: Foto zoomt beim Laden heran, Name steigt Wort für Wort auf, dann Satz und Knöpfe */
-.js .start-bild picture{transform:scale(1.18);transition:transform 2.2s var(--ease)}
-.js.geladen .start-bild picture{transform:none}
-.start-text{will-change:transform,opacity}
-.js .start p,.js .start .knoepfe{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
-.js.geladen .start p{opacity:1;transform:none;transition-delay:.55s}
-.js.geladen .start .knoepfe{opacity:1;transform:none;transition-delay:.7s}
-/* Wort-Masken für Überschriften (Platz oben und unten, damit Umlautpunkte und Unterlängen nicht abgeschnitten werden) */
-.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em .02em .1em;margin:-.16em -.02em -.1em}
-.wm>span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1.05s var(--ease)}
-.zeigt .wm>span,.geladen .start h1 .wm>span{transform:none}
-.lw{transition:opacity .25s linear}
-.zeig-alles .lw{opacity:1!important}
-/* einfache Elemente: weich von unten */
-.js .r{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
-.js .r.zeigt{opacity:1;transform:none}
-/* Fotos decken sich von unten auf und setzen sich */
-.js .bild-auf{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease-io)}
-.js .bild-auf img{scale:1.3;transition:scale 1.8s var(--ease),opacity .9s var(--ease)}
-.js .bild-auf.zeigt{clip-path:inset(0 0 0 0)}
-.js .bild-auf.zeigt img{scale:1.1}
-[data-par]{will-change:translate}
-/* Leistungs-Karten kommen in 3D hoch und lassen sich am Computer mit der Maus neigen */
-.leist{perspective:1400px}
-.js .l{opacity:0;transform:translateY(80px) rotateX(18deg);transform-origin:50% 100%;transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
-.js .l.zeigt{opacity:1;transform:none}
-.js .l.fertig{transition:transform .5s var(--ease),box-shadow .5s;will-change:transform}
-.l.fertig:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.35)}
-.l .in h3{transition:color .3s}
-.l:hover .in h3{color:var(--akzent-t)}
-/* Leistungs-Liste: der Punkt in der Bildschirmmitte ist hervorgehoben, das Foto blendet passend über */
-.stapel img{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease),scale 1.8s var(--ease)}
-.stapel img:first-child{position:relative}
-.stapel img.an{opacity:1}
-.leist-liste li{transition:opacity .5s var(--ease)}
-.leist-liste.spy li:not(.akt){opacity:.4}
-.leist-liste li::before{transition:height .6s var(--ease)}
-.leist-liste li.akt::before{height:calc(100% - 46px)}
-/* Tipp-Spiel: Teile setzen sich zusammen, das gewählte Teil rückt heraus, der Rest tritt zurück */
-.spiel svg g[role=button]{transform-box:fill-box;transform-origin:50% 50%;transition:opacity .7s var(--ease),transform .8s var(--ease)}
-.js .spiel:not(.zeigt) svg g[role=button]{opacity:0}
-.spiel svg.gewaehlt g[role=button]:not(.an){opacity:.42}
-.spiel svg g[role=button]:hover{opacity:1!important}
-.tipp-puls{pointer-events:none}
-.tipp-puls circle{fill:none;stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:50% 50%;animation:puls 1.8s var(--ease) infinite}
-.tipp-puls circle+circle{animation-delay:.6s}
-.spiel svg.hell .tipp-puls circle{stroke:var(--akzent)}
-@keyframes puls{0%{opacity:.95;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
-.info .wechsel{transition:opacity .3s var(--ease),transform .5s var(--ease)}
-.info.raus .wechsel{opacity:0;transform:translateY(12px)}
-.sp-punkte{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.sp-punkte i{width:9px;height:9px;border-radius:5px;background:rgba(255,255,255,.28);transition:width .45s var(--ease),background .3s}
-.sp-punkte i.an{width:30px;background:var(--akzent-hell)}
-/* Ablauf: die Linie läuft mit dem Scrollen mit, erreichte Schritte werden kräftig */
-.ablauf b,.ablauf span{transition:color .5s,opacity .5s}
-.js .ablauf li:not(.an) b{color:var(--leise)}
-.js .ablauf li:not(.an) span{opacity:.8}
-/* Orte springen nacheinander auf */
-.js .orte span{opacity:0;transform:translateY(10px) scale(.85);transition:opacity .6s var(--ease),transform .8s var(--ease)}
-.js .orte.zeigt span{opacity:1;transform:none}
-/* Knöpfe folgen am Computer leicht der Maus */
-.btn{transition:background .2s,translate .45s var(--ease)}
-/* alles sichtbar (Prüfung, Screenshots) */
-.zeig-alles .wm>span,.zeig-alles .r,.zeig-alles .l,.zeig-alles .orte span,.zeig-alles .start p,.zeig-alles .start .knoepfe,.zeig-alles .kopf,.zeig-alles .start-bild picture{opacity:1!important;transform:none!important}
-.zeig-alles .bild-auf{clip-path:none!important}
-.zeig-alles .spiel svg g[role=button]{opacity:1}
-.zeig-alles .ablauf li::before{width:100%}
-.zeig-alles .ablauf li b{color:inherit}
-.zeig-alles .ablauf li span{opacity:1}
-@media(prefers-reduced-motion:reduce){
-  .js .r,.js .l,.js .orte span,.js .start p,.js .start .knoepfe,.js .kopf,.wm>span,.js .start-bild picture{opacity:1!important;transform:none!important;transition:none!important}
-  .js .bild-auf{clip-path:none!important}.js .bild-auf img{scale:1!important}
-  .js .spiel:not(.zeigt) svg g[role=button]{opacity:1}
-  .start-bild{transform:none!important}.ablauf li::before{width:100%}.js .ablauf li:not(.an) b,.js .ablauf li:not(.an) span{color:inherit;opacity:1}
-  .tipp-puls{display:none}html{scroll-behavior:auto}}
-/* ---- Effekte mit echten Fotos (effekte.js, 10.12.2026) ---- */
-.start-bild canvas.funken{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.js .start-bild canvas.funken{transform:scale(1.18);transition:transform 2.2s var(--ease)}
-.js.geladen .start-bild canvas.funken{transform:none}
-.vw{position:relative;background:#15181b;color:#fff}
-.vw-film{height:230svh}.vw-streich{height:190svh}
-.vw-buehne{position:sticky;top:0;height:100svh;overflow:hidden}
-.vw-bilder{position:absolute;inset:0;will-change:transform;transform-origin:50% 60%}
-.vw-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vw-bild:not(:first-child){-webkit-mask-image:linear-gradient(to top,#000 -16%,rgba(0,0,0,0) 0%);mask-image:linear-gradient(to top,#000 -16%,rgba(0,0,0,0) 0%)}
-.vw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.vw-oben{position:absolute;inset:0 0 auto 0;z-index:2;padding-top:clamp(70px,10vh,110px);padding-bottom:80px;background:linear-gradient(180deg,rgba(10,12,14,.7),rgba(10,12,14,0))}
-.vw-oben h2{color:#fff;font-size:clamp(36px,5.4vw,64px)}
-.vw-schritte{position:absolute;inset:auto 0 0 0;z-index:2;padding-top:90px;padding-bottom:clamp(22px,4vh,40px);background:linear-gradient(0deg,rgba(10,12,14,.75),rgba(10,12,14,0))}
-.vw-schritte ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.vw-schritte li{color:rgba(255,255,255,.5);font-weight:600;font-size:15px;padding-top:10px;position:relative;transition:color .3s}
-.vw-schritte li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.25);border-radius:2px}
-.vw-schritte li i{position:absolute;left:0;top:0;height:3px;width:0;background:var(--akzent);border-radius:2px}
-.vw-schritte li.an{color:#fff}
-.vw-schritte b{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,30px);line-height:1.05}
-@media(max-width:600px){.vw-schritte ol{gap:6px}.vw-schritte li{font-size:0;padding-top:8px}.vw-schritte b{font-size:16px}}
-.vw-schild{position:absolute;z-index:2;bottom:clamp(22px,4vh,40px);font-weight:600;font-size:14px;color:#fff;background:rgba(0,0,0,.5);padding:6px 13px;border-radius:999px}
-.vw-schild.l{left:max(5vw,16px)}.vw-schild.r{right:max(5vw,16px);opacity:0}
-.vw .foto-hinweis{z-index:3;top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
-.js .leist[data-stapel] .l{opacity:1;transition:box-shadow .5s;will-change:transform;box-shadow:0 18px 44px -22px rgba(0,0,0,.35)}
-@media(max-width:759px){.vw-schritte{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.vw-schild{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+/* VOICE everyday; IDEA der Strom ist weg und kommt beim Scrollen zurück; PICTURE bildschirmfüllende Wohnküche; COLOUR Nacht #0b0e14, Lampenlicht #f3bd6b, Wandweiß #eae8e5; TYPE Hanken Grotesk; LAYOUT Bild trägt alles, wenig Text */
+@font-face{font-family:Han;font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Han;font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Han;font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Han;font-weight:700;font-display:swap;src:url(fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}html{-webkit-text-size-adjust:100%;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:64px}
+body{--r:max(4.5vw,20px,env(safe-area-inset-left,0px));--t:#15181d;--m:#565b62;--l:#d5d2cd;--g:#f3bd6b;background:#0b0e14;color:var(--t);font:400 18px/1.45 Han,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,a,input,textarea{font:inherit;color:inherit;text-decoration:none;background:none;border:0;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}:focus-visible{outline:3px solid #d99a3c;outline-offset:3px}img{display:block}
+h2{font-weight:600;font-size:clamp(36px,5vw,76px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:10px;background:var(--g);color:#241603;font-weight:600;font-size:17px;white-space:nowrap;transition:background .2s,transform .2s}.knopf:hover{background:#ffcf85}.knopf:active{transform:scale(.98)}
+.kopf{position:fixed;z-index:20;left:0;right:0;top:0;height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--r) 0;display:flex;align-items:center;gap:30px;color:#fff;font-weight:500;transition:background .3s,color .3s,box-shadow .3s}
+.kopf.fest{background:#fff;color:var(--t);box-shadow:0 1px 0 rgba(0,0,0,.1)}.kopf .name{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:auto}.kopf nav{display:flex;gap:26px;font-size:16px}.kopf nav a{padding:12px 0}.kopf .knopf{height:42px;padding:0 18px;font-size:16px}
+@media(max-width:760px){.kopf nav{display:none}}
 </style>
-</head>
-<body data-entwurf data-muster>
-<div class="entwurf muster"><a href="../beispiele">&larr; Bildwerk Studio</a><span><b>Beispiel-Design.</b> Die Firma ist erfunden.</span></div>
-<header class="kopf"><div class="w">
-  <a class="logo" href="#top" aria-label="Zur Startseite"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--haupt)"/><rect x="7" y="25" width="20" height="3" rx="1.5" fill="var(--akzent)"/><text x="17" y="22" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="19" fill="#fff">E</text></svg><span><b>Leitwerk Elektrotechnik</b><small>Elektro · Stolpen</small></span></a>
-  <nav class="nav" aria-label="Hauptmenü"><a href="#leistungen">Leistungen</a><a href="#sicherungskasten">Sicherungskasten</a><a href="#ablauf">Ablauf</a><a href="#anfrage">Kontakt</a></nav>
-  <a class="tel-kopf" href="tel:+493597300004">035973 00004</a>
-</div></header>
-<main id="top">
-<section class="start" aria-label="Start"><div class="start-bild" id="kipp">
-  <picture><source media="(max-width:700px)" srcset="img/bsp-elektro-start-handy.jpg"><img src="img/bsp-elektro-start.jpg" alt="Elektriker arbeitet an einem offenen Sicherungskasten" fetchpriority="high"></picture><canvas class="foto3d" data-bild="img/bsp-elektro-start.jpg" data-karte="img/bsp-elektro-start-tiefe.jpg" data-fokus=".5,.5" aria-hidden="true"></canvas>
-  <div class="w start-text">
-    <h1 style="--lw:14">Leitwerk Elektrotechnik</h1>
-    <p>Elektroinstallation, Reparatur und Prüfung in Stolpen und Umgebung. Sauber gemacht, mit fester Ansprechperson.</p>
-    <div class="knoepfe"><a class="btn b-akz" href="#anfrage">Anfrage stellen <i>→</i></a><a class="btn b-linie" href="tel:+493597300004">035973 00004</a></div>
-  </div>
-  <span class="foto-hinweis">Beispielfoto</span>
+<header class="kopf"><a class="name" href="#start">Leitwerk</a><nav><a href="#hilfe">Strom weg?</a><a href="#leistungen">Leistungen</a><a href="#anfrage">Anfrage</a></nav><a class="knopf" href="tel:03597300004">Anrufen</a></header>
+
+<style>
+.start{height:300vh;height:300svh;position:relative;color:#fff}.start .b{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0e14}
+.start canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.start .schein{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,11,12,.78),rgba(12,11,12,.5) 28%,transparent 62%)}
+.start .t{position:absolute;z-index:3;left:var(--r);pointer-events:none;will-change:transform,opacity}.start h1,.start .t2 h2{font-weight:600;letter-spacing:-.04em;line-height:1.02;font-size:clamp(48px,5.6vw,92px)}
+.t1{bottom:calc(clamp(24px,5vh,48px) + 216px)}.t2{bottom:clamp(36px,8vh,84px);opacity:0}.t2 p{font-size:20px;margin-top:16px;max-width:30ch;color:#f5eadb}
+.wege{position:absolute;z-index:4;left:var(--r);bottom:clamp(24px,5vh,48px);width:min(540px,44vw);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.weg{border-radius:14px;padding:20px;min-height:176px;display:flex;flex-direction:column;background:rgba(16,20,28,.66);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}.weg.an{background:#fff;color:var(--t)}
+.weg b{font-size:24px;font-weight:600;letter-spacing:-.025em;line-height:1.15}.weg small{font-size:15px;line-height:1.35;opacity:.8;margin:4px 0 16px}.weg span{margin-top:auto;height:48px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;background:rgba(255,255,255,.16)}.weg.an span{background:var(--g);color:#241603}
+.tipp{position:absolute;z-index:3;right:var(--r);bottom:28px;font-size:15px;font-weight:500;color:#dfe5ee;pointer-events:none;opacity:0;transition:opacity .4s}
+@media(max-width:760px){.start .schein{background:linear-gradient(180deg,rgba(10,10,12,.62),transparent 40%)}.start h1,.start .t2 h2{font-size:clamp(40px,12vw,56px)}.t1,.t2{top:calc(78px + env(safe-area-inset-top,0px));bottom:auto;right:var(--r)}.t2 p{font-size:18px;margin-top:10px}
+ .wege{left:12px;right:12px;width:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.weg{padding:15px 14px 14px;min-height:154px}.weg b{font-size:19px}.weg small{font-size:14.5px}.tipp{left:0;right:0;text-align:center;bottom:calc(182px + env(safe-area-inset-bottom,0px))}}
+</style>
+<main>
+<section class="start" id="start"><div class="b"><canvas aria-label="Wohnküche im Dunkeln, die Taschenlampe folgt dem Finger"></canvas><div class="schein"></div>
+ <div class="t t1"><h1>Wir finden<br>den Fehler.</h1></div><div class="t t2"><h2>Und das Licht<br>geht wieder an.</h2><p>Elektriker für Stolpen und Umgebung.</p></div>
+ <div class="tipp">Leuchten Sie selbst</div>
+ <div class="wege"><a class="weg an" href="#hilfe"><b>Strom weg?</b><small>Das können Sie sofort prüfen.</small><span>Hilfe jetzt</span></a><a class="weg" href="#anfrage"><b>Etwas geplant?</b><small>Kurz beschreiben, gern mit Foto.</small><span>Anfragen</span></a></div>
 </div></section>
-<section class="sek vorstellung"><div class="w"><div><p>Leitwerk Elektrotechnik arbeitet in Stolpen und Umgebung.</p><p>Ob neue Steckdose oder komplette Installation: Wir kümmern uns zuverlässig darum.</p></div><div class="fakten r"><div><b>Elektromeister</b><span>Jan Beispiel</span></div><div><b>Installation</b><span>für Neubau und Altbau</span></div><div><b>Reparatur</b><span>schnell und sauber</span></div><div><b>Ein Ansprechpartner</b><span>von der Planung bis zur Abnahme</span></div></div></div></section>
-<section class="sek grau" id="leistungen"><div class="w"><h2 class="r">Was wir für Sie machen.</h2><div class="leist vier" data-stapel><article class="l"><figure class="bild-auf"><img src="img/bsp-elektro-installation.jpg" alt="Neue Steckdosen und Leitungen in einer Wand" loading="lazy" data-par><span class="foto-hinweis">Beispielfoto</span></figure><div class="in"><h3>Elektroinstallation</h3><p>Leitungen, Steckdosen und Schalter für Neubau und Sanierung.</p></div></article><article class="l"><figure class="bild-auf"><img src="img/bsp-elektro-verteiler.jpg" alt="Aufgeräumter Sicherungskasten mit FI-Schalter" loading="lazy" data-par><span class="foto-hinweis">Beispielfoto</span></figure><div class="in"><h3>Verteiler &amp; Sicherungen</h3><p>Neue Unterverteilung, FI-Schutzschalter, Zählerplatz.</p></div></article><article class="l"><figure class="bild-auf"><img src="img/bsp-elektro-licht.jpg" alt="Warmes Licht in einem Wohnzimmer am Abend" loading="lazy" data-par><span class="foto-hinweis">Beispielfoto</span></figure><div class="in"><h3>Beleuchtung</h3><p>Lampen und Licht für Haus, Garten und Betrieb.</p></div></article><article class="l"><figure class="bild-auf"><img src="img/bsp-elektro-pruefung.jpg" alt="Messgerät an einer Steckdose bei der Prüfung" loading="lazy" data-par><span class="foto-hinweis">Beispielfoto</span></figure><div class="in"><h3>Reparatur &amp; Prüfung</h3><p>Fehlersuche und Prüfung Ihrer Anlage.</p></div></article></div></div></section>
-<section class="sek dunkel" id="sicherungskasten"><div class="w">
-  <h2 class="r">Was steckt im Sicherungskasten?</h2>
-  <p class="unter r">Tippen Sie ein Bauteil an. So sieht ein moderner Sicherungskasten im Haus aus und dafür ist jedes Teil da.</p>
-  <div class="spiel">
-    <svg viewBox="0 0 400 290" id="spielSvg" role="group" aria-label="Sicherungskasten mit sechs Bauteilen zum Antippen"></svg>
-    <div class="info" aria-live="polite">
-      <div class="wechsel"><div class="zahl" id="sZahl"></div><h3 id="sTitel"></h3><p id="sText"></p><span class="mass" id="sMass"></span></div>
-      <div class="sp-punkte" id="sPunkte" aria-hidden="true"></div>
-      <div class="pfeile"><button type="button" id="sZur">← Zurück</button><button type="button" id="sWei">Weiter →</button></div>
-    </div>
-  </div>
-</div></section>
-<section class="sek" id="ablauf"><div class="w"><h2 class="r">So einfach geht&#x27;s.</h2><ol class="ablauf"><li><b>Anfrage</b><span>Sie schreiben uns kurz, worum es geht – gern mit Foto.</span></li><li><b>Besichtigung</b><span>Wir schauen uns alles vor Ort an und besprechen die Lösung.</span></li><li><b>Angebot</b><span>Sie bekommen ein klares Angebot.</span></li><li><b>Ausführung</b><span>Wir erledigen die Arbeiten sauber und prüfen alles.</span></li></ol></div></section>
-<section class="sek grau"><div class="w gebiet"><div><h2 class="r">Für Stolpen und Umgebung</h2><p class="unter r">Wir sind in der Sächsischen Schweiz und rund um Dresden unterwegs.</p><div class="orte r"><span>Stolpen</span><span>Pirna</span><span>Neustadt i. Sa.</span><span>Sebnitz</span><span>Dürrröhrsdorf-Dittersbach</span><span>Lohmen</span></div></div><figure class="gebiet-bild bild-auf"><img src="img/bsp-elektro-gebiet.jpg" alt="Wohnstraße mit Einfamilienhäusern in Sachsen" loading="lazy" data-par><span class="foto-hinweis">Beispielfoto</span></figure></div></section>
-<section class="sek dunkel kontakt" id="anfrage"><div class="w"><div><h2 class="r">Schreiben Sie uns</h2><p class="unter r">Am schnellsten geht es per Telefon. Oder Sie schicken uns hier Ihre Anfrage, gern mit Foto.</p><div class="wege r"><a href="tel:+493597300004"><small>Anrufen</small><b>035973 00004</b></a><a class="wa" href="https://wa.me/491700000004" target="_blank" rel="noopener"><small>WhatsApp</small><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 3 5 5.5 5.5l1.3-1.3 2 .9"/></svg>Nachricht schreiben</b></a><a href="mailto:info@leitwerk-beispiel.de"><small>E-Mail</small><b>info@leitwerk-beispiel.de</b></a><div><small>Adresse</small><b>Musterweg 5, 01833 Stolpen</b></div><div class="zeiten" data-zeiten="[[1, 420, 1020], [2, 420, 1020], [3, 420, 1020], [4, 420, 1020], [5, 420, 1020]]"><small>Erreichbar</small><b>Mo–Fr 7–17 Uhr</b><em class="jetzt" hidden></em></div></div></div><div class="r"><form class="form" id="formular" name="anfrage" method="post" action="#" enctype="multipart/form-data" data-pruef><input type="hidden" name="form-name" value="anfrage"><p class="falle" aria-hidden="true"><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p><label>Worum geht es?<select name="anliegen" required><option value="">Bitte wählen</option><option>Elektroinstallation</option><option>Verteiler &amp; Sicherungen</option><option>Beleuchtung</option><option>Reparatur &amp; Prüfung</option><option>Etwas anderes</option></select></label><div class="reihe"><label>Name<input type="text" name="name" required autocomplete="name" maxlength="100"></label><label>Telefon<input type="tel" name="telefon" required autocomplete="tel" maxlength="40"></label></div><div class="reihe"><label>E-Mail <small>(freiwillig)</small><input type="email" name="email" autocomplete="email" maxlength="150"></label><label>Ort der Arbeiten <small>(freiwillig)</small><input type="text" name="ort" maxlength="100"></label></div><label>Beschreibung <small>(freiwillig)</small><textarea name="nachricht" maxlength="3000"></textarea></label><fieldset style="border:0;padding:0;margin:0;display:grid;gap:6px"><legend style="font-size:14.5px;font-weight:700;padding:0">Fotos <small>(freiwillig, bis zu 3 Fotos)</small></legend><div class="foto-felder"><label class="foto-feld"><input type="file" name="foto1" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-label="Foto 1"><span><b>+</b>Foto 1</span></label><label class="foto-feld"><input type="file" name="foto2" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-label="Foto 2"><span><b>+</b>Foto 2</span></label><label class="foto-feld"><input type="file" name="foto3" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-label="Foto 3"><span><b>+</b>Foto 3</span></label></div><small>Ein Foto hilft uns, Ihr Anliegen schneller einzuschätzen.</small></fieldset><label class="haken"><input type="checkbox" name="datenschutz" value="ja" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. <a href="../datenschutz">Datenschutzerklärung</a></span></label><p class="fehler" role="alert" hidden></p><button class="btn b-akz" type="submit">Anfrage senden</button></form></div></div></section>
+
+<style>
+.hilfe{background:#fff;padding:clamp(80px,14vh,150px) var(--r);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:7vw;align-items:center}
+.hilfe figure{position:relative;aspect-ratio:1/1;max-height:74vh;width:100%;overflow:hidden;border-radius:14px;background:#0b0e14}.hilfe figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.karte{margin-top:34px;min-height:300px}.karte .f{font-size:clamp(24px,2.3vw,33px);font-weight:600;letter-spacing:-.025em;line-height:1.18;max-width:20ch}.karte p{color:var(--m);margin-top:12px;max-width:42ch}.karte .k{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.karte .k button{height:54px;min-width:112px;padding:0 24px;border-radius:10px;border:1.5px solid var(--t);font-weight:600;font-size:17px;transition:.2s}@media(hover:hover){.karte .k button:hover{background:#eceae7}}.karte .z{border:0!important;padding:0 6px!important;min-width:0!important;text-decoration:underline;text-underline-offset:4px;font-weight:500!important}.karte .z:hover{background:none!important}
+.karte.neu>*{animation:da .45s cubic-bezier(.2,.8,.2,1) backwards}@keyframes da{from{opacity:0;translate:0 14px}}
+.warn{border-top:1px solid var(--l);padding-top:18px;font-size:17px;color:var(--t);max-width:52ch}.warn b{font-weight:600}
+@media(max-width:860px){.hilfe{grid-template-columns:1fr;gap:34px;padding-top:0}.hilfe figure{order:-1;margin:0 calc(-1*var(--r));width:auto;border-radius:0;aspect-ratio:1/.8}.karte{min-height:270px;margin-top:24px}}
+</style>
+<section class="hilfe" id="hilfe"><div><h2>Strom weg? Erst kurz prüfen.</h2><div class="karte" id="karte" aria-live="polite"></div><p class="warn"><b>Riecht es verbrannt, knistert es oder ist etwas heiß?</b> Nichts anfassen und sofort anrufen. Bei Rauch oder Feuer 112.</p></div><figure id="hbild"></figure></section>
+
+<style>
+.leist{background:#f1efec;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46vw);align-items:start}.leist .l{padding:18vh 6vw 20vh var(--r)}.leist .l>h2{margin-bottom:12vh}
+.leist .p{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#ddd}.leist .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}.pt.an{opacity:1}.pt h3{font-size:clamp(32px,3.6vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.05}.pt p{color:var(--m);font-size:20px;margin-top:12px;max-width:32ch}.pt a{margin-top:20px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--g);align-self:flex-start;padding:8px 0}
+@media(max-width:760px){.leist{display:block}.leist .p{height:46vh;height:46svh;top:0;z-index:2}.leist .l{padding:0 var(--r) 60px}.leist .l>h2{padding-top:44px;margin-bottom:0}.pt{min-height:46vh;min-height:46svh;justify-content:flex-start;padding-top:44px}.pt p{font-size:18px}}
+</style>
+<section class="leist" id="leistungen"><div class="p" id="lbild"><img src="img/licht.webp" alt="Wohnzimmer mit warmem Licht am Abend"><img src="img/leitungen.webp" alt="Neue Leitungen und Dosen im Rohbau"><img src="img/kasten.webp" alt="Neuer Sicherungskasten"><img src="img/wallbox.webp" alt="Wallbox an einer Hauswand" style="object-position:62% 50%"></div>
+<div class="l"><h2>Das machen wir.</h2>
+<div class="pt an"><h3>Licht</h3><p>Lampen, Schalter, Dimmer. Auch einzeln, auch kleine Aufträge.</p><a href="#anfrage" data-w="Licht">Licht anfragen</a></div>
+<div class="pt"><h3>Leitungen</h3><p>Im Neubau und im Altbau. Auf Wunsch machen wir die Wand auch wieder zu.</p><a href="#anfrage" data-w="Leitungen">Leitungen anfragen</a></div>
+<div class="pt"><h3>Sicherungskasten</h3><p>Meist an einem Tag getauscht. Wir beschriften jeden Stromkreis und messen alles durch.</p><a href="#anfrage" data-w="Sicherungskasten">Kasten anfragen</a></div>
+<div class="pt"><h3>Wallbox</h3><p>Wir prüfen den Hausanschluss, kümmern uns um die Anmeldung beim Netzbetreiber und bauen ein.</p><a href="#anfrage" data-w="Wallbox">Wallbox anfragen</a></div></div></section>
+
+<style>
+.anf{background:#fff;display:grid;grid-template-columns:minmax(0,42vw) minmax(0,1fr)}
+.anf .raum{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#0b0e14}.anf .raum img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.anf .raum .an{opacity:0;transition:opacity 1s cubic-bezier(.3,.7,.3,1)}
+.brief{padding:clamp(80px,13vh,140px) var(--r) clamp(60px,10vh,110px) 6vw;align-self:center}
+.satz{font-size:clamp(26px,2.45vw,40px);font-weight:500;letter-spacing:-.025em;line-height:1.25;max-width:19em}.satz label{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .32em;margin-bottom:.62em}.satz label :is(input,select){flex:1 1 6.6em;width:6.6em}
+.satz input,.satz select{font:inherit;letter-spacing:inherit;line-height:1.2;color:var(--t);border:0;border-bottom:2px solid #b9b4ad;border-radius:0;background:transparent;padding:0 2px 2px;max-width:100%;transition:border-color .25s;vertical-align:baseline;-webkit-appearance:none;appearance:none}
+.satz ::placeholder{color:#a7a29b;opacity:1}.satz select{cursor:pointer;padding-right:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' fill='none' stroke='%2315181d' stroke-width='2'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center/16px}.satz select:invalid{color:#a7a29b}
+.satz :is(input,select):is(:hover,:focus){border-color:var(--t)}.satz :is(input,select):focus{outline:0;border-color:#e0952c;box-shadow:0 1px 0 #e0952c}.satz .voll{border-color:#e0952c}
+.unten{display:flex;align-items:center;flex-wrap:wrap;gap:18px 30px;margin-top:38px}.unten .bildwahl{position:relative;display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer;min-height:54px}.bildwahl span{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}.bildwahl img{width:54px;height:54px;object-fit:cover;transform:rotate(-4deg);border:4px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.28)}.bildwahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.bildwahl:focus-within{outline:3px solid #d99a3c;outline-offset:3px}
+.brief .tel{color:var(--m);margin-top:34px;font-size:17px}.brief .tel a{color:var(--t);font-weight:600;text-decoration:underline;text-underline-offset:4px}.fehler{color:#a3401a;font-weight:600;margin-top:22px}.ok .satz{animation:da .6s cubic-bezier(.2,.8,.2,1)}@keyframes da{from{opacity:0;translate:0 14px}}
+@media(max-width:760px){.anf{display:block}.anf .raum{min-height:0;height:52vh;height:52svh}.anf .raum img{object-position:50% 58%}.brief{padding:44px var(--r) 60px}.satz{font-size:26px}.satz label{margin-bottom:.7em}.unten .knopf{width:100%}.unten{margin-top:30px}}
+.ort{position:relative;color:#fff;min-height:64vh;display:flex;align-items:flex-end;overflow:hidden}.ort img{position:absolute;inset:0;width:100%;height:114%;object-fit:cover}.ort::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,14,20,.82),rgba(10,14,20,.12) 62%)}.ort div{position:relative;z-index:1;padding:60px var(--r) 46px}.ort p{font-size:20px;margin-top:14px;max-width:44ch}
+footer{background:#0b0e14;color:#aeb5c0;padding:26px var(--r) calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}footer b{color:#fff;font-weight:700;margin-right:auto}
+@media(max-width:760px){footer b{width:100%}}
+</style>
+<section class="anf" id="anfrage"><div class="raum"><img src="img/hoch-dunkel.jpg" alt="Dunkle Wohnküche, die mit jeder Angabe heller wird"><img class="an" src="img/hoch-hell.jpg" alt=""></div>
+<div class="brief"><form novalidate id="form"><div class="satz"><label><span>Guten Tag, ich bin</span><input id="lname" placeholder="Ihr Name" autocomplete="name"></label><label><span>aus</span><input id="lort" placeholder="Ihr Ort" autocomplete="address-level2"></label><label><span>Bei mir geht es um</span><select id="lwas" required><option value="" disabled selected hidden>bitte wählen</option><option value="Strom weg">einen Stromausfall</option><option value="Licht">Licht</option><option value="Leitungen">Leitungen</option><option value="Sicherungskasten">den Sicherungskasten</option><option value="Wallbox">eine Wallbox</option><option value="Etwas anderes">etwas anderes</option></select></label><label><span>Kurz dazu:</span><input id="ltext" placeholder="Sicherung fliegt raus"></label><label><span>Rufen Sie mich an:</span><input id="ltel" type="tel" inputmode="tel" placeholder="Ihre Nummer" autocomplete="tel"></label></div>
+<p class="fehler" id="lfehler" role="alert" hidden></p><div class="unten"><button class="knopf" type="submit">Abschicken</button><label class="bildwahl"><input type="file" accept="image/*" id="lfoto" aria-label="Foto dazulegen"><span id="lfname">Foto dazulegen</span></label></div></form>
+<p class="tel">Lieber gleich sprechen? <a href="tel:03597300004">035973 00004</a></p></div></section>
+<section class="ort"><img src="img/gebiet.webp" alt="Wohnstraße mit Einfamilienhäusern im Frühling"><div><h2>Aus der Gegend, für die Gegend.</h2><p>Stolpen, Neustadt, Bischofswerda, Pirna und alles dazwischen. Montag bis Freitag von 7 bis 17 Uhr.</p></div></section>
 </main>
-<footer><div class="w">
-  <div><b>Leitwerk Elektrotechnik</b>Musterweg 5<br>01833 Stolpen</div>
-  <div><b>Kontakt</b><a href="tel:+493597300004">035973 00004</a><br><a href="mailto:info@leitwerk-beispiel.de">info@leitwerk-beispiel.de</a></div>
-  <div class="recht"><b>Rechtliches</b><a href="../impressum">Impressum</a><a href="../datenschutz">Datenschutz</a></div>
-  <p class="credit">Design und Umsetzung: <a href="../">Bildwerk Studio</a>. Fiktives Beispiel-Design: Firmenname, Adresse, Telefon und Texte sind erfunden, die Fotos sind KI-Visualisierungen.</p>
-</div></footer>
-<div class="leiste"><a class="btn tel" href="tel:+493597300004" aria-label="Anrufen: 035973 00004"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a><a class="btn tel wa" href="https://wa.me/491700000004" target="_blank" rel="noopener" aria-label="WhatsApp-Nachricht schreiben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 9.5c.5 2.5 3 5 5.5 5.5l1.3-1.3 2 .9"/></svg></a><a class="btn b-akz" href="#anfrage">Anfrage stellen</a></div>
-<script>window.BWSPIEL={"art":"kasten","zaehler":"Bauteil","teile":[{"name":"Hauptschalter","kurz":"Hauptschalter","reihe":0,"breite":3,"farbe":"#c0392b","text":"Schaltet die ganze Anlage auf einmal stromlos. Wichtig im Notfall und wenn an der Elektrik gearbeitet wird.","mass":"einmal umlegen, alles ist aus"},{"name":"Überspannungsschutz","kurz":"Überspannung","reihe":0,"breite":4,"farbe":"#d99a1e","text":"Leitet Spannungsspitzen ab, zum Beispiel bei einem Blitzeinschlag in der Nähe. So bleiben Fernseher, Computer und Heizungssteuerung heil.","mass":"bei neuen Anlagen in der Regel Pflicht"},{"name":"FI-Schutzschalter","kurz":"FI-Schalter","reihe":0,"breite":4,"farbe":"#3b6fb6","text":"Schaltet in Sekundenbruchteilen ab, wenn Strom dorthin fließt, wo er nicht hin soll, zum Beispiel durch einen Menschen. Der wichtigste Lebensretter im Kasten.","mass":"Prüftaste „T“ zweimal im Jahr drücken"},{"name":"Sicherungen","kurz":"Sicherungen","reihe":1,"breite":6,"einzeln":true,"farbe":"#5b6168","text":"Jeder Schalter schützt einen Stromkreis, zum Beispiel Küche oder Bad, vor Überlastung. Fliegt einer raus, war zu viel gleichzeitig an oder ein Gerät ist defekt.","mass":"meist 16 Ampere pro Stromkreis"},{"name":"Brandschutzschalter","kurz":"Brandschutz","reihe":1,"breite":3,"farbe":"#7a5bb0","text":"Erkennt gefährliche Funken an lockeren Klemmen oder beschädigten Kabeln, bevor daraus ein Brand wird.","mass":"sinnvoll in Schlaf- und Kinderzimmern"},{"name":"Klingeltrafo","kurz":"Klingel","reihe":1,"breite":2,"farbe":"#4f8a5b","text":"Macht aus 230 Volt eine kleine, ungefährliche Spannung für Klingel und Türöffner.","mass":"meist 8 bis 12 Volt"}]};</script>
+<footer><b>Leitwerk</b><a href="/beispiele">Beispielseite von Bildwerk Studio. Der Betrieb ist erfunden.</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></footer>
+
 <script>
-/* Foto-Vorlage: Kipp-Start, Einblenden, Tipp-Spiel je Gewerk, Formular. Daten fürs Spiel in window.BWSPIEL. */
-(function () {
-  'use strict';
-  var $ = function (id) { return document.getElementById(id); };
-  var alle = function (s) { return [].slice.call(document.querySelectorAll(s)); };
-  var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var handy = innerWidth < 760 || !(window.matchMedia && matchMedia('(hover: hover)').matches);
-  var root = document.documentElement, kopf = document.querySelector('.kopf');
-
-  /* Überschriften in Wort-Masken zerlegen. Passt ein Wort nicht in die Zeile (lange deutsche Wörter am Handy),
-     bleibt die Überschrift ungeteilt und blendet nur weich ein – so kann nie etwas abgeschnitten werden. */
-  function teile(h) {
-    if (ruhig || h.dataset.geteilt) return false;
-    var woerter = h.textContent.trim().split(/\s+/), alt = h.innerHTML;
-    h.setAttribute('aria-label', h.textContent.trim());
-    h.innerHTML = woerter.map(function (w, i) {
-      return '<span class="wm" aria-hidden="true"><span style="transition-delay:' + (i * 70) + 'ms">' + w.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span></span>';
-    }).join(' ');
-    var zuBreit = [].some.call(h.querySelectorAll('.wm'), function (m) { return m.offsetWidth > h.clientWidth + 1; });
-    if (zuBreit) { h.innerHTML = alt; h.removeAttribute('aria-label'); return false; }
-    h.dataset.geteilt = '1';
-    return true;
-  }
-  var h1 = document.querySelector('.start h1');
-  if (h1 && !teile(h1)) h1.classList.add('r');
-  alle('h2.r').forEach(function (h) { if (teile(h)) h.classList.remove('r'); h.classList.add('beob'); });
-
-  /* Vorstellung: der Text färbt sich beim Scrollen Wort für Wort von hell nach dunkel */
-  var lesen = [];
-  if (!ruhig) alle('.vorstellung p').forEach(function (p) {
-    p.innerHTML = p.textContent.split(/(\s+)/).map(function (w) {
-      return /^\s+$/.test(w) ? w : '<span class="lw">' + w.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</span>';
-    }).join('');
-    lesen = lesen.concat(alle('.vorstellung p .lw').filter(function (x) { return lesen.indexOf(x) < 0; }));
-  });
-  var vorst = document.querySelector('.vorstellung');
-
-  /* Seitenstart: Kopf, Foto, Name, Satz, Knöpfe nacheinander */
-  function los() { requestAnimationFrame(function () { root.classList.add('geladen'); if (h1 && h1.classList.contains('r')) h1.classList.add('zeigt'); }); }
-  var startImg = document.querySelector('.start-bild img');
-  if (ruhig || !startImg || startImg.complete) los();
-  else { startImg.addEventListener('load', los); startImg.addEventListener('error', los); setTimeout(los, 900); }
-
-  /* Beim Scrollen: Startfoto kippt nach hinten (am Handy halb so stark), Text zieht schneller nach oben,
-     Fotos verschieben sich leicht (nur Computer), Kopf verschwindet beim Runterscrollen, Fortschrittslinie */
-  var kipp = $('kipp'), text = document.querySelector('.start-text'), bild = kipp && kipp.querySelector('img');
-  var par = handy ? [] : alle('[data-par]'), ablauf = document.querySelector('.ablauf'), abLi = ablauf ? alle('.ablauf li') : [];
-  var liste = document.querySelector('.leist-liste'), punkte = liste ? alle('.leist-liste li') : [], stapel = liste ? alle('.stapel img') : [];
-  var letztY = window.scrollY, warte = false;
-  function rahmen() {
-    warte = false;
-    var y = window.scrollY, vh = innerHeight;
-    if (kipp && !ruhig) {
-      var h = kipp.offsetHeight || 1, p = Math.min(Math.max(y, 0), h) / h, max = handy ? 9 : 16;
-      kipp.style.transform = 'rotateX(' + (p * max).toFixed(2) + 'deg) scale(' + (1 - p * 0.06).toFixed(3) + ')';
-      kipp.style.opacity = (1 - p * 0.35).toFixed(3);
-      if (text) { text.style.transform = 'translateY(' + (-p * (handy ? 40 : 110)).toFixed(1) + 'px)'; text.style.opacity = Math.max(0, 1 - p * 1.5).toFixed(3); }
-      if (bild) bild.style.transform = 'scale(' + (1 + p * 0.1).toFixed(3) + ')';
-    }
-    if (kopf) {
-      var dy = y - letztY;
-      if (y > 260 && dy > 4) kopf.classList.add('weg'); else if (dy < -4 || y < 260) kopf.classList.remove('weg');
-      kopf.classList.toggle('schatten', y > 40);
-      var gesamt = document.documentElement.scrollHeight - vh;
-      kopf.style.setProperty('--sp', gesamt > 0 ? (y / gesamt).toFixed(4) : 0);
-    }
-    letztY = y;
-    if (!ruhig) par.forEach(function (img) {
-      var r = img.parentNode.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      var mitte = (r.top + r.height / 2 - vh / 2) / vh;          // -1 … 1
-      img.style.translate = '0 ' + (mitte * -6).toFixed(2) + '%';
-    });
-    if (vorst && lesen.length) {
-      var rv = vorst.getBoundingClientRect();
-      var pv = Math.min(1, Math.max(0, (vh * 0.85 - rv.top) / (rv.height * 0.9 + vh * 0.3)));
-      var bis = pv * lesen.length * 1.15;
-      lesen.forEach(function (w, i) { var o = Math.min(1, Math.max(0.16, bis - i)); w.style.opacity = Math.max(o, 0.32).toFixed(2); });
-    }
-    if (ablauf) {
-      var ra = ablauf.getBoundingClientRect(), n = abLi.length;
-      var pa = Math.min(1, Math.max(0, (vh * 0.78 - ra.top) / (ra.height + vh * 0.25)));
-      abLi.forEach(function (li, i) {
-        var f = ruhig ? 1 : Math.min(1, Math.max(0, pa * n - i));
-        li.style.setProperty('--f', f.toFixed(3)); li.classList.toggle('an', f > 0.02);
-      });
-    }
-    if (liste && punkte.length) {
-      var best = null, bestAbst = 1e9;
-      punkte.forEach(function (li) { var r = li.getBoundingClientRect(), a = Math.abs(r.top + r.height / 2 - vh * 0.5); if (a < bestAbst) { bestAbst = a; best = li; } });
-      var lr = liste.getBoundingClientRect(), drin = lr.top < vh * 0.6 && lr.bottom > vh * 0.4;
-      liste.classList.toggle('spy', drin);
-      punkte.forEach(function (li) { li.classList.toggle('akt', drin && li === best); });
-      if (stapel.length > 1) {
-        var ziel = drin && best && best.dataset.bild ? best.dataset.bild : '0';
-        stapel.forEach(function (img) { img.classList.toggle('an', img.dataset.i === ziel); });
-      }
-    }
-  }
-  function tick() { if (!warte) { warte = true; requestAnimationFrame(rahmen); } }
-  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); rahmen();
-
-  /* Einblenden, wenn etwas ins Bild kommt; Gruppen (Karten, Fakten, Orte) nacheinander */
-  alle('.leist .l').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 110 + 'ms'; });
-  alle('.fakten > div').forEach(function (el, i) { el.classList.add('r'); el.style.transitionDelay = i * 90 + 'ms'; });
-  alle('.orte span').forEach(function (el, i) { el.style.transitionDelay = i * 60 + 'ms'; });
-  alle('.leist-liste li').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 80 + 'ms'; });
-  /* Fotos mit Aufdeck-Maske werden über ihr Elternelement beobachtet: die Maske selbst ist anfangs „unsichtbar“
-     und würde vom IntersectionObserver nie gemeldet. */
-  var ziele = alle('.r, .beob, .l, .orte');
-  alle('.bild-auf').forEach(function (f) { var el = f.parentNode; (el._bilder = el._bilder || []).push(f); if (ziele.indexOf(el) < 0) ziele.push(el); });
-  function zeige(el) {
-    if (el._bilder) el._bilder.forEach(function (f) { f.classList.add('zeigt'); });
-    el.classList.add('zeigt');
-    if (el.classList.contains('l')) setTimeout(function () { el.style.transitionDelay = ''; el.classList.add('fertig'); }, 1500);
-  }
-  if (ruhig || !('IntersectionObserver' in window)) ziele.forEach(zeige);
-  else {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { zeige(e.target); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
-    ziele.forEach(function (el) { io.observe(el); });
-  }
-
-  /* Computer: Karten neigen sich zur Maus, Knöpfe ziehen leicht mit */
-  if (!handy && !ruhig) {
-    alle('.l').forEach(function (k) {
-      k.addEventListener('mousemove', function (e) {
-        if (!k.classList.contains('fertig')) return;
-        var r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        k.style.transform = 'perspective(900px) rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg) translateY(-6px)';
-      });
-      k.addEventListener('mouseleave', function () { k.style.transform = ''; });
-    });
-    alle('.start .btn, .bw-ctas .btn, .kontakt .btn').forEach(function (b) {
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px';
-      });
-      b.addEventListener('mouseleave', function () { b.style.translate = ''; });
-    });
-  }
-
-  /* Tipp-Spiel */
-  var S = window.BWSPIEL, svg = $('spielSvg');
-  if (S && svg) {
-    var NS = 'http://www.w3.org/2000/svg';
-    var mk = function (t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; };
-    var G = [], akt = 0, n = S.teile.length, bereit = false, benutzt = false, puls = null;
-    var klick = function (g, i) {
-      g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', S.teile[i].name);
-      g.addEventListener('click', function () { zeig(i, true); });
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zeig(i, true); }
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); zeig(akt + 1, true); G[akt].focus(); }
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); zeig(akt - 1, true); G[akt].focus(); }
-      });
-    };
-    if (S.art === 'schichten') {                       // Querschnitt, z. B. Dachaufbau
-      var gr = mk('g', { transform: 'rotate(-14 200 145) translate(-10 6)' }); svg.appendChild(gr);
-      var y = 34;
-      S.teile.forEach(function (s, i) {
-        var g = mk('g', {}), h = s.hoehe;
-        g.appendChild(mk('rect', { 'class': 'f', x: -30, y: y, width: 480, height: h, fill: s.farbe }));
-        if (s.muster === 'ziegel') for (var x = -30; x < 450; x += 34) g.appendChild(mk('path', { d: 'M' + x + ' ' + (y + h) + ' q17 -18 34 0', fill: s.farbe2 || '#000', opacity: 0.35 }));
-        if (s.muster === 'sparren') for (var x2 = 0; x2 < 450; x2 += 90) g.appendChild(mk('rect', { x: x2, y: y, width: 22, height: h, fill: s.farbe2 || '#000', opacity: 0.4 }));
-        if (s.muster === 'fugen') for (var x3 = -30; x3 < 450; x3 += 30) g.appendChild(mk('rect', { x: x3, y: y, width: 2, height: h, fill: s.farbe2 || '#000', opacity: 0.35 }));
-        if (s.muster === 'rohre') for (var x4 = 10; x4 < 450; x4 += 70) {
-          g.appendChild(mk('rect', { x: x4, y: y, width: 6, height: h, fill: s.farbe2 || '#000', opacity: 0.5 }));
-          g.appendChild(mk('circle', { cx: x4 + 34, cy: y + h / 2, r: Math.min(10, h / 2 - 3), fill: '#c47a3a', stroke: '#7a4524', 'stroke-width': 1.5 }));
-        }
-        if (s.muster === 'stein') for (var r = 0; r * 14 < h; r++) for (var x5 = -30 + (r % 2) * 22; x5 < 450; x5 += 44)
-          g.appendChild(mk('rect', { x: x5, y: y + r * 14, width: 42, height: 12, fill: s.farbe2 || '#000', opacity: 0.18 }));
-        klick(g, i); gr.appendChild(g); G.push(g); y += h + 2;
-      });
-    } else if (S.art === 'kasten') {                   // Sicherungskasten mit Hutschienen
-      svg.classList.add('hell');
-      svg.appendChild(mk('rect', { x: 18, y: 12, width: 364, height: 266, rx: 12, fill: '#eceef0', stroke: '#c9cdd1', 'stroke-width': 2 }));
-      [86, 196].forEach(function (yr) { svg.appendChild(mk('rect', { x: 34, y: yr - 4, width: 332, height: 8, fill: '#b8bcc1' })); });
-      var pos = { 0: 40, 1: 40 }, U = 28;
-      S.teile.forEach(function (s, i) {
-        var reihe = s.reihe || 0, yr = reihe ? 196 : 86, w = (s.breite || 2) * U, x0 = pos[reihe], g = mk('g', {});
-        g.appendChild(mk('rect', { 'class': 'f', x: x0, y: yr - 48, width: w - 4, height: 96, rx: 4, fill: '#fbfbfa', stroke: '#c3c7cb' }));
-        g.appendChild(mk('rect', { x: x0, y: yr - 48, width: w - 4, height: 14, rx: 4, fill: s.farbe }));
-        for (var m = 0; m < (s.breite || 2); m += (s.einzeln ? 1 : (s.breite || 2))) {
-          var bx = x0 + m * U + (s.einzeln ? U / 2 - 7 : (w - 4) / 2 - 7);
-          g.appendChild(mk('rect', { x: bx, y: yr - 14, width: 14, height: 26, rx: 3, fill: '#d9dcdf', stroke: '#8f959b' }));
-          g.appendChild(mk('rect', { x: bx + 2, y: yr - 12, width: 10, height: 11, rx: 2, fill: s.farbe }));
-        }
-        var t = mk('text', { x: x0 + (w - 4) / 2, y: yr + 38, 'text-anchor': 'middle', fill: '#3a3f44', 'font-size': 12.5, 'font-family': 'Barlow, sans-serif', 'font-weight': 600, 'pointer-events': 'none' });
-        t.textContent = s.kurz || s.name; g.appendChild(t);
-        klick(g, i); svg.appendChild(g); G.push(g); pos[reihe] += w + 4;
-      });
-    } else if (S.art === 'farbe') {                    // Hausfassade, die die angetippte Farbe annimmt
-      svg.classList.add('hell');
-      svg.appendChild(mk('rect', { x: 0, y: 0, width: 400, height: 290, fill: '#dfe8ee' }));
-      svg.appendChild(mk('rect', { x: 0, y: 214, width: 400, height: 76, fill: '#b9c4a6' }));
-      var wand = mk('rect', { x: 92, y: 96, width: 216, height: 122, fill: S.teile[0].farbe, stroke: 'rgba(0,0,0,.12)' });
-      wand.style.transition = 'fill .5s'; svg.appendChild(wand);
-      svg.appendChild(mk('path', { d: 'M78 100 L200 30 L322 100 Z', fill: '#4a4f55' }));
-      svg.appendChild(mk('rect', { x: 250, y: 44, width: 18, height: 36, fill: '#6b5246' }));
-      [[112, 118], [166, 118], [250, 118], [112, 166], [250, 166]].forEach(function (f) {
-        svg.appendChild(mk('rect', { x: f[0], y: f[1], width: 34, height: 34, fill: '#f7f8f8', stroke: '#5b6066', 'stroke-width': 2 }));
-        svg.appendChild(mk('path', { d: 'M' + (f[0] + 17) + ' ' + f[1] + 'v34M' + f[0] + ' ' + (f[1] + 17) + 'h34', stroke: '#5b6066', 'stroke-width': 1.5 }));
-      });
-      svg.appendChild(mk('rect', { x: 182, y: 160, width: 36, height: 58, fill: '#5a4438' }));
-      var sw = 400 / n;
-      S.teile.forEach(function (s, i) {
-        var g = mk('g', {}), cx = sw * i + sw / 2;
-        g.appendChild(mk('rect', { 'class': 'f', x: cx - 20, y: 236, width: 40, height: 40, rx: 20, fill: s.farbe, stroke: 'rgba(0,0,0,.25)' }));
-        klick(g, i); svg.appendChild(g); G.push(g);
-      });
-      S.wand = wand;
-    } else if (S.art === 'karte') {                    // Ausflugskarte: Unterkunft in der Mitte, Ziele drumherum, Weg zum gewählten Ziel
-      svg.classList.add('hell', 'karte');
-      svg.appendChild(mk('rect', { x: 0, y: 0, width: 400, height: 290, fill: '#eef1ea' }));
-      if (S.fluss && S.fluss.length > 1) {
-        var fl = S.fluss.map(function (q) { return q.join(','); }).join(' ');
-        svg.appendChild(mk('polyline', { points: fl, fill: 'none', stroke: '#a9cde3', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-        svg.appendChild(mk('polyline', { points: fl, fill: 'none', stroke: '#8bbcd9', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-        var mid = S.fluss[Math.floor(S.fluss.length / 2)], el = mk('text', { x: mid[0] + 8, y: mid[1] - 9, fill: '#5d8eac', 'font-size': 11, 'font-style': 'italic', 'font-family': 'Barlow, sans-serif' });
-        el.textContent = 'Elbe'; svg.appendChild(el);
-      }
-      var weg = mk('path', { 'class': 'weg', fill: 'none', 'stroke-width': 2.5, 'stroke-dasharray': '6 6', 'stroke-linecap': 'round' });
-      svg.appendChild(weg); S.weg = weg;
-      S.teile.forEach(function (s, i) {
-        var g = mk('g', {});
-        g.appendChild(mk('circle', { cx: s.x, cy: s.y, r: 15, fill: 'transparent' }));
-        g.appendChild(mk('circle', { 'class': 'f', cx: s.x, cy: s.y, r: 7.5, fill: '#fff', 'stroke-width': 3 }));
-        var t = mk('text', { x: s.lx, y: s.ly, 'text-anchor': s.anker || 'start', fill: '#2b3136', 'font-size': 12.5, 'font-family': 'Barlow, sans-serif', 'font-weight': 600, stroke: '#eef1ea', 'stroke-width': 3, 'paint-order': 'stroke' });
-        t.textContent = s.name; if (s.leise) t.setAttribute('class', 'leise'); g.appendChild(t);
-        klick(g, i); svg.appendChild(g); G.push(g);
-      });
-      var h = S.heim || { x: 200, y: 145 }, hg = mk('g', { 'class': 'heim', 'pointer-events': 'none' });
-      hg.appendChild(mk('circle', { cx: h.x, cy: h.y, r: 13 }));
-      hg.appendChild(mk('path', { d: 'M' + (h.x - 6) + ' ' + (h.y + 5) + 'v-6l6-5 6 5v6z', fill: '#fff' }));
-      var ht = mk('text', { x: h.lx != null ? h.lx : h.x, y: h.ly != null ? h.ly : h.y + 28, 'text-anchor': h.anker || 'middle', 'font-size': 11.5, 'font-family': 'Barlow, sans-serif', 'font-weight': 700, stroke: '#eef1ea', 'stroke-width': 3, 'paint-order': 'stroke' });
-      ht.textContent = h.name; hg.appendChild(ht); svg.appendChild(hg);
-      S.heimP = h;
-    } else {                                           // Muster nebeneinander, z. B. Holzarten
-      var spalten = n <= 4 ? n : Math.ceil(n / 2), reihen = Math.ceil(n / spalten), bw = 400 / spalten, bh = 290 / reihen;
-      S.teile.forEach(function (s, i) {
-        var g = mk('g', {}), x0 = (i % spalten) * bw, y0 = Math.floor(i / spalten) * bh;
-        g.appendChild(mk('rect', { 'class': 'f', x: x0 + 6, y: y0 + 6, width: bw - 12, height: bh - 12, rx: 8, fill: s.farbe }));
-        for (var j = 0; S.maserung !== false && j < 9; j++) {   // Maserung (nur bei Holz)
-          var yy = y0 + 14 + j * (bh - 28) / 8, w = 6 + ((i * 7 + j * 13) % 9);
-          g.appendChild(mk('path', { d: 'M' + (x0 + 10) + ' ' + yy.toFixed(1) + ' C ' + (x0 + bw * 0.35) + ' ' + (yy - w).toFixed(1) + ', ' + (x0 + bw * 0.65) + ' ' + (yy + w).toFixed(1) + ', ' + (x0 + bw - 10) + ' ' + yy.toFixed(1),
-            fill: 'none', stroke: s.farbe2 || '#000', 'stroke-width': j % 3 ? 1.2 : 2.2, opacity: 0.45, 'pointer-events': 'none' }));
-        }
-        var fs = Math.min(17, Math.floor((bw - 34) / (s.name.length * 0.53)));   // lange Namen kleiner, damit sie in die Kachel passen
-        var t = mk('text', { x: x0 + 16, y: y0 + bh - 18, fill: s.schrift || '#fff', 'font-size': fs, 'font-family': 'Barlow, sans-serif', 'font-weight': 600, 'pointer-events': 'none' });
-        t.textContent = s.name; g.appendChild(t);
-        klick(g, i); svg.appendChild(g); G.push(g);
-      });
-    }
-    /* Wie sich das gewählte Teil abhebt und wie die Teile beim ersten Anblick hereinkommen */
-    var RAUS = { schichten: 'translateX(18px)', kasten: 'translateY(-7px)', farbe: 'scale(1.22)', karte: 'none' }[S.art] || 'scale(1.05)';
-    var REIN = { schichten: function (i) { return 'translateX(' + (160 + i * 12) + 'px)'; }, kasten: function () { return 'translateY(-34px)'; },
-                 farbe: function () { return 'scale(.2)'; }, karte: function () { return 'translateY(-14px)'; } }[S.art] || function (i) { return 'scale(.55) rotate(' + (i % 2 ? 5 : -5) + 'deg)'; };
-    var dots = $('sPunkte'), info = svg.parentNode.querySelector('.info');
-    if (dots) for (var d = 0; d < n; d++) { var pk = document.createElement('i'); dots.appendChild(pk); }
-    var inhalt = function () {
-      var s = S.teile[akt];
-      $('sZahl').textContent = (S.zaehler || 'Teil') + ' ' + (akt + 1) + ' von ' + n + (S.rand ? (akt === 0 ? ' · ' + S.rand[0] : akt === n - 1 ? ' · ' + S.rand[1] : '') : '');
-      $('sTitel').textContent = s.name; $('sText').textContent = s.text;
-      var m = $('sMass'); m.textContent = s.mass || ''; m.hidden = !s.mass;
-      var b = $('sBalken');
-      if (b) { b.hidden = s.wert == null; if (s.wert != null) b.querySelector('i').style.width = Math.round(s.wert * 100) + '%'; }
-    };
-    var zeig = function (i, vomNutzer) {
-      akt = (i + n) % n; var s = S.teile[akt];
-      if (vomNutzer && !benutzt) { benutzt = true; svg.classList.add('gewaehlt'); if (puls) { puls.remove(); puls = null; } }
-      G.forEach(function (g, j) {
-        g.classList.toggle('an', j === akt);
-        if (!bereit) return;
-        if (!benutzt) { g.style.transform = ''; return; }
-        if (S.art === 'schichten')            // Explosionszeichnung: gewähltes Teil rückt heraus, die anderen weichen auseinander
-          g.style.transform = j === akt ? 'translate(26px,0)' : 'translate(0,' + (j < akt ? -9 : 9) + 'px)';
-        else g.style.transform = j === akt ? RAUS : '';
-      });
-      if (S.wand) S.wand.setAttribute('fill', s.farbe);
-      if (S.weg && S.heimP) {                        // geschwungener Weg von der Unterkunft zum Ziel
-        var a = S.heimP, mx = (a.x + s.x) / 2, my = (a.y + s.y) / 2, dx = s.x - a.x, dy = s.y - a.y;
-        S.weg.setAttribute('d', 'M' + a.x + ' ' + a.y + ' Q' + (mx - dy * 0.18).toFixed(1) + ' ' + (my + dx * 0.18).toFixed(1) + ' ' + s.x + ' ' + s.y);
-        S.weg.classList.remove('lauf'); void S.weg.getBoundingClientRect(); S.weg.classList.add('lauf');
-      }
-      if (dots) [].forEach.call(dots.children, function (pk, j) { pk.classList.toggle('an', j === akt); });
-      if (vomNutzer && info && !ruhig) {
-        info.classList.add('raus');
-        clearTimeout(info._t); info._t = setTimeout(function () { inhalt(); info.classList.remove('raus'); }, 200);
-      } else inhalt();
-    };
-    $('sWei').onclick = function () { zeig(akt + 1, true); };
-    $('sZur').onclick = function () { zeig(akt - 1, true); };
-    zeig(0);
-    /* Hereinkommen, sobald das Spiel ins Bild rückt; danach pulsiert ein Punkt als Hinweis zum Antippen */
-    var rein = function () {
-      svg.parentNode.classList.add('zeigt');
-      G.forEach(function (g, i) { g.style.transitionDelay = (i * 90) + 'ms'; g.style.transform = ''; });
-      setTimeout(function () {
-        G.forEach(function (g) { g.style.transitionDelay = ''; });
-        bereit = true;
-        if (!benutzt && !ruhig) {
-          var ziel = G[Math.min(1, n - 1)], bb = ziel.getBBox();
-          puls = mk('g', { 'class': 'tipp-puls' });
-          [0, 1].forEach(function () { puls.appendChild(mk('circle', { cx: bb.x + bb.width / 2, cy: bb.y + bb.height / 2, r: 16 })); });
-          ziel.parentNode.appendChild(puls);
-        }
-      }, 400 + n * 90 + 700);
-    };
-    if (ruhig || !('IntersectionObserver' in window)) { bereit = true; svg.parentNode.classList.add('zeigt'); }
-    else {
-      G.forEach(function (g, i) { g.style.transition = 'none'; g.style.transform = REIN(i); });
-      svg.getBoundingClientRect();
-      G.forEach(function (g) { g.style.transition = ''; });
-      var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io2.disconnect(); setTimeout(rein, 250); } }, { threshold: 0.35 });
-      io2.observe(svg);
-    }
-  }
-
-  /* Formular: Fotos anzeigen und verkleinern, Pflichtfelder prüfen; im Entwurf nicht absenden */
-  alle('.foto-feld input').forEach(function (i) {
-    function zeigF() {
-      var f = i.files && i.files[0], s = i.parentNode.querySelector('span'), b = document.createElement('b');
-      i.parentNode.classList.toggle('voll', !!f);
-      b.textContent = f ? '✓' : '+'; s.textContent = ''; s.appendChild(b);
-      s.appendChild(document.createTextNode(f ? f.name : i.getAttribute('aria-label')));
-    }
-    function klein() {
-      var f = i.files && i.files[0];
-      if (!f || !/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 900 * 1024 || !window.DataTransfer || !window.URL) return;
-      i.dataset.laeuft = '1';
-      var img = new Image(), u = URL.createObjectURL(f);
-      var fertig = function () { delete i.dataset.laeuft; URL.revokeObjectURL(u); };
-      img.onload = function () {
-        var m = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d');
-        c.width = Math.round(img.naturalWidth * m); c.height = Math.round(img.naturalHeight * m);
-        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-        c.toBlob(function (bl) {
-          try { if (bl && bl.size < f.size) { var d = new DataTransfer(); d.items.add(new File([bl], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })); i.files = d.files; zeigF(); } } catch (e) {}
-          fertig();
-        }, 'image/jpeg', 0.82);
-      };
-      img.onerror = fertig; img.src = u;
-    }
-    i.addEventListener('change', function () { zeigF(); klein(); }); zeigF();
-  });
-  var entwurf = document.body.hasAttribute('data-entwurf');
-  /* Erreichbarkeit: zeigt live, ob der Betrieb gerade erreichbar ist (Uhrzeit des Besuchers) */
-  alle('.zeiten[data-zeiten]').forEach(function (z) {
-    var d; try { d = JSON.parse(z.dataset.zeiten); } catch (e) { return; }
-    var n = new Date(), tag = n.getDay() || 7, m = n.getHours() * 60 + n.getMinutes();
-    var offen = d.some(function (x) { return x[0] === tag && m >= x[1] && m < x[2]; });
-    var em = z.querySelector('.jetzt'); if (!em) return;
-    em.textContent = offen ? 'Jetzt erreichbar' : 'Gerade nicht erreichbar – schreiben Sie uns gern';
-    em.classList.toggle('offen', offen); em.hidden = false;
-  });
-  /* Beispiel-Design: WhatsApp führt nirgendwohin, kurzer Hinweis statt Link */
-  if (document.body.hasAttribute('data-muster') || entwurf) alle('a[href^="https://wa.me"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      var t = document.querySelector('.hinweis-toast') || document.body.appendChild(document.createElement('div'));
-      t.className = 'hinweis-toast'; t.setAttribute('role', 'status');
-      t.textContent = document.body.hasAttribute('data-muster') ? 'Beispiel-Design: Auf einer echten Seite öffnet sich hier WhatsApp mit der Nummer des Betriebs.' : 'Entwurf: Auf der fertigen Seite öffnet sich hier WhatsApp mit Ihrer Nummer.';
-      clearTimeout(t._z); t.hidden = false; t._z = setTimeout(function () { t.hidden = true; }, 3500);
-    });
-  });
-  alle('form[data-pruef]').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      var fe = f.querySelector('.fehler'), text = '', summe = 0, laeuft = false;
-      if (!f.checkValidity()) text = 'Bitte alle Pflichtfelder und das Häkchen ausfüllen.';
-      alle('#' + f.id + ' input[type=file]').forEach(function (i) {
-        if (i.files[0] && i.files[0].size > 5 * 1024 * 1024) text = 'Ein Foto ist zu groß. Bitte höchstens 5 MB pro Foto.';
-        if (i.files[0]) summe += i.files[0].size;
-        if (i.dataset.laeuft) laeuft = true;
-      });
-      if (!text && laeuft) text = 'Die Fotos werden noch vorbereitet. Bitte einen Moment warten und noch einmal senden.';
-      if (!text && summe > 7.5 * 1024 * 1024) text = 'Die Fotos sind zusammen zu groß. Bitte weniger Fotos auswählen.';
-      if (text) { e.preventDefault(); if (fe) { fe.textContent = text; fe.className = 'fehler'; fe.hidden = false; } return; }
-      if (entwurf) {
-        e.preventDefault();
-        if (fe) { fe.textContent = document.body.hasAttribute('data-muster') ? 'Das ist ein Beispiel-Design: Diese Anfrage wird nicht verschickt. Auf einer echten Seite kommt sie direkt per E-Mail beim Betrieb an.' : 'Das ist ein Entwurf: Hier wird noch nichts verschickt. Auf der fertigen Seite kommt die Anfrage direkt per E-Mail bei Ihnen an.'; fe.className = 'gesendet'; fe.hidden = false; }
-        return;
-      }
-      if (fe) fe.hidden = true;
-      var k = f.querySelector('button[type=submit]');
-      if (k) { k.disabled = true; k.textContent = 'Wird gesendet …'; }
-    });
-  });
-
-  /* Entwurf-Begrüßung (nur wenn „persoenlich“ gesetzt ist) */
-  var g = $('bwGruss');
-  if (g) {
-    var weg = function () { g.hidden = true; try { sessionStorage.setItem('bwGruss', '1'); } catch (e) {} };
-    var gesehen = false; try { gesehen = sessionStorage.getItem('bwGruss') === '1'; } catch (e) {}
-    if (!gesehen) {
-      setTimeout(function () { g.hidden = false; }, 1400);
-      $('bwGrussZu').onclick = weg;
-      var y0 = null;
-      addEventListener('scroll', function () { if (y0 === null) y0 = window.scrollY; if (!g.hidden && Math.abs(window.scrollY - y0) > 700) weg(); }, { passive: true });
-    }
-  }
-})();
-</script>
-<script>
-/* Foto-3D: Startfoto + Tiefenkarte (hell = nah) → echte Tiefe. Kamera fährt langsam, folgt der Maus (Computer)
-   und fährt beim Scrollen ins Bild hinein. WebGL 1, keine fremden Bibliotheken. Ohne WebGL bleibt das normale Foto. */
-(function () {
-  'use strict';
-  var cv = document.querySelector('canvas.foto3d');
-  if (!cv || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var gl = cv.getContext('webgl', { antialias: false, alpha: false });
-  if (!gl) return;
-  var VS = 'attribute vec2 aP;varying vec2 vU;void main(){vU=aP*.5+.5;gl_Position=vec4(aP,0.,1.);}';
-  var FS = 'precision highp float;varying vec2 vU;uniform sampler2D uT,uM;uniform vec2 uW,uF,uC;uniform float uZ,uA;' +
-    'void main(){vec2 s=vec2(vU.x,1.-vU.y);vec2 uv=uF+(s-.5)*uW/uZ;vec2 p=uv;' +
-    'for(int i=0;i<8;i++){float d=texture2D(uM,p).r;p=clamp(uv-uC*(d-.45),vec2(.001),vec2(.999));}' +
-    'vec3 c=texture2D(uT,p).rgb;gl_FragColor=vec4(mix(vec3(.05),c,uA),1.);}';
-  function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }
-  var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-  gl.useProgram(pr);
-  var U = {}; ['uT', 'uM', 'uW', 'uF', 'uC', 'uZ', 'uA'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  var loc = gl.getAttribLocation(pr, 'aP'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  function tex(im, n) {
-    var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  }
-  function lade(src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = src; }); }
-  var handy = innerWidth < 760 || !(window.matchMedia && matchMedia('(hover: hover)').matches);
-  var fok = (cv.dataset.fokus || '.5,.5').split(',').map(Number), A = 16 / 9, W = 2, H = 2;
-  var st = { t: 0, mx: 0, my: 0, zx: 0, zy: 0, sc: 0, a: 0, intro: 1 };
-  function groesse() {
-    var dpr = Math.min(window.devicePixelRatio || 1, handy ? 1.5 : 1.75);
-    W = Math.max(2, Math.round(cv.clientWidth * dpr)); H = Math.max(2, Math.round(cv.clientHeight * dpr));
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    gl.viewport(0, 0, W, H);
-  }
-  if (!handy) addEventListener('pointermove', function (e) { st.zx = e.clientX / innerWidth * 2 - 1; st.zy = e.clientY / innerHeight * 2 - 1; }, { passive: true });
-  var kipp = document.getElementById('kipp');
-  function zeichne(dt) {
-    st.t += dt; var t = st.t;
-    st.mx += (st.zx - st.mx) * Math.min(1, dt * 2.4); st.my += (st.zy - st.my) * Math.min(1, dt * 2.4);
-    var h = kipp ? kipp.offsetHeight || 1 : innerHeight, sc = Math.min(Math.max(scrollY / h, 0), 1);
-    st.sc += (sc - st.sc) * Math.min(1, dt * 7);
-    st.intro = Math.max(0, st.intro - dt / 2.4); var e = st.intro * st.intro * (3 - 2 * st.intro);
-    st.a = Math.min(1, st.a + dt * 1.6);
-    var cx = Math.sin(t * .23) * .55 + st.mx * .9, cy = Math.cos(t * .17) * .35 + st.my * .5 - st.sc * .9;
-    var zoom = 1.07 + e * .16 + st.sc * .16 + Math.sin(t * .09) * .01;
-    var ca = W / H, win = ca > A ? [1, A / ca] : [ca / A, 1];
-    var hw = win[0] / 2 / zoom, hh = win[1] / 2 / zoom, rand = .014;
-    var fx = Math.min(Math.max(fok[0], hw + rand), 1 - hw - rand), fy = Math.min(Math.max(fok[1] - st.sc * .03, hh + rand), 1 - hh - rand);
-    gl.uniform1i(U.uT, 0); gl.uniform1i(U.uM, 1);
-    gl.uniform2f(U.uW, win[0], win[1]); gl.uniform2f(U.uF, fx, fy); gl.uniform2f(U.uC, cx * .014, cy * .008);
-    gl.uniform1f(U.uZ, zoom); gl.uniform1f(U.uA, st.a);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-  var laeuft = false, raf = 0, last = 0;
-  function bild(now) { raf = 0; if (!laeuft) return; var dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60; last = now; zeichne(dt); raf = requestAnimationFrame(bild); }
-  function an() { if (laeuft) return; laeuft = true; last = 0; raf = requestAnimationFrame(bild); }
-  function aus() { laeuft = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
-  Promise.all([lade(cv.dataset.bild), lade(cv.dataset.karte)]).then(function (im) {
-    A = im[0].naturalWidth / im[0].naturalHeight;
-    try { tex(im[0], 0); tex(im[1], 1); } catch (e) { return; }   /* z. B. lokal per file:// → normales Foto bleiben */
-    groesse();
-    addEventListener('resize', groesse);
-    cv.classList.add('an'); document.documentElement.classList.add('foto3d-an');
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? an() : aus(); }).observe(cv);
-    else an();
-  }, function () {});
-})();
-</script>
-<script>
-/* Effekte mit echten Fotos (10.12.2026): Funken im Startfoto, Haus wächst, Farbrolle streicht, Fotostapel fliegt auf.
-   Laufen bewusst auch bei „weniger Bewegung“ (kein Bildschirm-Wackeln, nur Inhalt bewegt sich). */
-(function () {
-  'use strict';
-  function cl(x, a, b) { return Math.min(b, Math.max(a, x)); }
-  function eio(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function fort(el) { var r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight), 0, 1); }
-  function sicht(el) { var r = el.getBoundingClientRect(); return r.bottom > -40 && r.top < innerHeight + 40; }
-  var arbeit = [];
-
-  /* ---------- Funken vom Schweißpunkt ---------- */
-  [].forEach.call(document.querySelectorAll('canvas.funken'), function (cv) {
-    var box = cv.parentNode, img = box.querySelector('picture img') || box.querySelector('img'), cx = cv.getContext('2d');
-    var D = cv.dataset, G = { x: 0, y: 0, boden: 0, k: 1 }, w = 0, h = 0, dpr = 1, teile = [], glut = 0, brennt = true, wechsel = 0;
-    function groesse() {
-      var r = box.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      var iw = img.naturalWidth || 1344, ih = img.naturalHeight || 756, s = Math.max(w / iw, h / ih), ox = (w - iw * s) / 2, oy = (h - ih * s) / 2;
-      var px = /handy/.test(img.currentSrc || img.src) ? +D.xh : +D.x;
-      G.x = ox + px * iw * s; G.y = oy + (+D.y) * ih * s; G.boden = oy + (+D.boden) * ih * s; G.k = Math.max(.7, s * 1.25);
-    }
-    if (img.complete) groesse(); else img.addEventListener('load', groesse);
-    addEventListener('resize', groesse);
-    arbeit.push(function (now, dt) {
-      if (!sicht(box)) return;
-      if (now > wechsel) { brennt = !brennt; wechsel = now + (brennt ? 1300 + Math.random() * 1900 : 260 + Math.random() * 700); }
-      var k = G.k, n = brennt ? (w < 700 ? 5 : 9) : 0, i, j;
-      for (i = 0; i < n * dt; i++) {
-        var a = Math.random() * Math.PI * 2, s = (1.1 + Math.pow(Math.random(), 2) * 8.5) * k;
-        teile.push({ x: G.x, y: G.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.3 * k, l: 0, max: 30 + Math.random() * 60, w: .8 + Math.random() * 1.5, b: 0, e: 0 });
-      }
-      if (brennt && Math.random() < .05 * dt) teile.push({ x: G.x + (Math.random() - .5) * 50 * k, y: G.y, vx: (Math.random() - .5) * .5, vy: -.35 - Math.random() * .7, l: 0, max: 150 + Math.random() * 130, w: 1.1 + Math.random() * 1.2, b: 0, e: 1 });
-      glut += ((brennt ? 1 : 0) - glut) * (brennt ? .45 : .16);
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h); cx.globalCompositeOperation = 'lighter';
-      if (glut > .02) {
-        var fl = glut * (.72 + Math.random() * .28), R = Math.max(w, h) * .6, g = cx.createRadialGradient(G.x, G.y, 0, G.x, G.y, R);
-        g.addColorStop(0, 'rgba(255,170,90,' + (.24 * fl) + ')'); g.addColorStop(.3, 'rgba(255,120,40,' + (.08 * fl) + ')'); g.addColorStop(1, 'rgba(255,110,30,0)');
-        cx.fillStyle = g; cx.fillRect(0, 0, w, h);
-        var r2 = (12 + Math.random() * 14) * k, g2 = cx.createRadialGradient(G.x, G.y, 0, G.x, G.y, r2 * 3);
-        g2.addColorStop(0, 'rgba(255,255,255,' + (.95 * fl) + ')'); g2.addColorStop(.22, 'rgba(255,240,200,' + (.75 * fl) + ')'); g2.addColorStop(.6, 'rgba(255,165,70,' + (.25 * fl) + ')'); g2.addColorStop(1, 'rgba(255,120,40,0)');
-        cx.fillStyle = g2; cx.beginPath(); cx.arc(G.x, G.y, r2 * 3, 0, 7); cx.fill();
-      }
-      cx.lineCap = 'round';
-      for (j = teile.length - 1; j >= 0; j--) {
-        var t = teile[j]; t.l += dt; if (t.l > t.max) { teile.splice(j, 1); continue; }
-        var lr = t.l / t.max;
-        if (t.e) { t.x += (t.vx + Math.sin(t.l * .06) * .35) * dt; t.y += t.vy * dt; cx.fillStyle = 'rgba(255,140,50,' + (.75 * (1 - lr)).toFixed(3) + ')'; cx.beginPath(); cx.arc(t.x, t.y, t.w, 0, 7); cx.fill(); continue; }
-        t.vy += .16 * k * dt; t.vx *= Math.pow(.99, dt); t.x += t.vx * dt; t.y += t.vy * dt;
-        if (t.y > G.boden && t.vy > 0) { t.y = G.boden; t.vy *= -.32; t.vx *= .55; t.b++; if (t.b > 2) t.max = Math.min(t.max, t.l + 6); }
-        var c = lr < .22 ? '255,250,228' : lr < .55 ? '255,198,96' : '255,118,30';
-        cx.strokeStyle = 'rgba(' + c + ',' + (1 - lr * lr).toFixed(3) + ')'; cx.lineWidth = t.w;
-        cx.beginPath(); cx.moveTo(t.x, t.y); cx.lineTo(t.x - t.vx * 1.9, t.y - t.vy * 1.9); cx.stroke();
-      }
-      cx.globalCompositeOperation = 'source-over';
-      if (teile.length > 1000) teile.splice(0, teile.length - 1000);
-    });
-  });
-
-  /* ---------- Haus wächst beim Scrollen ---------- */
-  [].forEach.call(document.querySelectorAll('.vw-film'), function (sek) {
-    var fb = [].slice.call(sek.querySelectorAll('.vw-bild')), wrap = sek.querySelector('.vw-bilder'), li = [].slice.call(sek.querySelectorAll('.vw-schritte li'));
-    arbeit.push(function () {
-      if (!sicht(sek)) return;
-      var p = fort(sek), n = fb.length, pos = Math.min(n - 1, p * (n - 1) * 1.12);
-      fb.forEach(function (im, i) {
-        if (!i) return;
-        var g = eio(cl((pos - (i - .9)) / .75, 0, 1)), R = -16 + g * 118, m = 'linear-gradient(to top,#000 ' + R.toFixed(1) + '%,rgba(0,0,0,0) ' + (R + 16).toFixed(1) + '%)';
-        im.style.webkitMaskImage = m; im.style.maskImage = m;
-      });
-      wrap.style.transform = 'scale(' + (1.03 + p * .1).toFixed(4) + ') translateY(' + (-p * 1.5).toFixed(2) + '%)';
-      li.forEach(function (l, i) { var a = i === n - 1 ? cl((pos - (i - .5)) / .5, 0, 1) : cl(pos - (i - .5), 0, 1); l.querySelector('i').style.width = (a * 100) + '%'; l.classList.toggle('an', pos >= i - .5); });
-    });
-  });
-
-  /* ---------- Farbrolle streicht die Wand ---------- */
-  [].forEach.call(document.querySelectorAll('.vw-streich'), function (sek) {
-    var cv = sek.querySelector('canvas'), cx = cv.getContext('2d'), vor = new Image(), nach = new Image(), q0 = -1, w = 0, h = 0, dpr = 1, bw = 100;
-    var schildV = sek.querySelector('.vw-schild.l'), schildN = sek.querySelector('.vw-schild.r');
-    function groesse() { var r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); q0 = -1; }
-    vor.onload = nach.onload = function () { groesse(); };
-    vor.src = cv.dataset.vorher; nach.src = cv.dataset.nachher;
-    addEventListener('resize', groesse);
-    function cover(img) { if (!img.naturalWidth) return; var s = Math.max(w / img.naturalWidth, h / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s; cx.drawImage(img, (w - iw) * .5, (h - ih) * .5, iw, ih); }
-    function wob(y, k, s) { return Math.sin(y * .028 + k * 2.1 + s) * bw * .022 + Math.sin(y * .091 + k + s * 2) * bw * .011; }
-    function bahn(x0, x1, y0, y1, k) {
-      var st = 10, dir = y1 > y0 ? 1 : -1, y; cx.moveTo(x0 + wob(y0, k, 0), y0);
-      for (y = y0; dir > 0 ? y < y1 : y > y1; y += dir * st) cx.lineTo(x0 + wob(y, k, 0), y);
-      cx.lineTo(x0 + wob(y1, k, 0), y1); cx.quadraticCurveTo((x0 + x1) / 2, y1 + dir * bw * .06, x1 + wob(y1, k, 1), y1);
-      for (y = y1; dir > 0 ? y > y0 : y < y0; y -= dir * st) cx.lineTo(x1 + wob(y, k, 1), y); cx.closePath();
-    }
-    function walze(mx, my) {
-      var b = bw, hh = Math.max(16, b * .2), ww = b * .95, x = mx - ww / 2, y = my - hh / 2;
-      cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
-      cx.strokeStyle = '#2f3438'; cx.lineWidth = Math.max(3, b * .035); cx.beginPath(); cx.moveTo(x + ww, my); cx.lineTo(x + ww + b * .1, my); cx.lineTo(x + ww + b * .1, my + hh * .9); cx.lineTo(mx + b * .18, my + b * .95); cx.stroke();
-      cx.strokeStyle = '#1d2226'; cx.lineWidth = Math.max(8, b * .09); cx.beginPath(); cx.moveTo(mx + b * .18, my + b * .98); cx.lineTo(mx + b * .12, my + b * 1.75); cx.stroke();
-      cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowBlur = 14; cx.shadowOffsetY = 5;
-      var g = cx.createLinearGradient(0, y, 0, y + hh); g.addColorStop(0, '#7f8f80'); g.addColorStop(.35, '#c3d0c2'); g.addColorStop(1, '#6b7a6c');
-      cx.fillStyle = g; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, ww, hh, hh * .35); else cx.rect(x, y, ww, hh); cx.fill();
-      cx.shadowColor = 'transparent'; cx.fillStyle = '#3a3f44'; cx.fillRect(x + ww - 3, y + 2, 5, hh - 4); cx.fillRect(x - 2, y + 2, 5, hh - 4); cx.restore();
-    }
-    arbeit.push(function () {
-      if (!sicht(sek) || !vor.naturalWidth || !nach.naturalWidth) return;
-      var q = cl((fort(sek) - .03) / .88, 0, 1); if (Math.abs(q - q0) < .0004) return; q0 = q;
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cover(vor);
-      var N = w < 700 ? 4 : 7, L = h + 40, akt = null, k, ov; bw = w / N; ov = bw * .07;
-      for (k = 0; k < N; k++) {
-        var f = cl(q * N - k, 0, 1); if (f <= 0) break;
-        var runter = k % 2 === 0, x0 = k * bw - ov, x1 = (k + 1) * bw + ov, y0 = runter ? -20 : h + 20, y1 = runter ? -20 + f * L : h + 20 - f * L;
-        cx.save(); cx.beginPath(); bahn(x0, x1, y0, y1, k); cx.clip(); cover(nach); cx.restore();
-        if (f < 1) akt = { x: (x0 + x1) / 2, y: y1, runter: runter };
-      }
-      if (akt) {
-        var gy1 = akt.runter ? akt.y - bw * .9 : akt.y + bw * .9, gl = cx.createLinearGradient(0, akt.y, 0, gy1);
-        gl.addColorStop(0, 'rgba(255,255,255,.2)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
-        cx.save(); cx.globalCompositeOperation = 'screen'; cx.fillStyle = gl; cx.fillRect(akt.x - bw * .6, Math.min(akt.y, gy1), bw * 1.2, Math.abs(gy1 - akt.y)); cx.restore();
-        if (akt.y > -10 && akt.y < h + 10) walze(akt.x, akt.y);
-      }
-      if (schildV) schildV.style.opacity = cl(1 - q * 4, 0, 1).toFixed(2);
-      if (schildN) schildN.style.opacity = cl((q - .9) * 10, 0, 1).toFixed(2);
-    });
-  });
-
-  /* ---------- Fotostapel fliegt auf die Plätze ---------- */
-  [].forEach.call(document.querySelectorAll('.leist[data-stapel]'), function (grid) {
-    var karten = [].slice.call(grid.querySelectorAll('.l')), ROT = [-7, 5, -3, 6], fertig = false;
-    karten.forEach(function (k, i) { k.style.zIndex = karten.length - i; });
-    arbeit.push(function () {
-      if (!sicht(grid) && !fertig) return;
-      var r = grid.getBoundingClientRect(), vh = innerHeight, t = cl((vh * .92 - r.top) / (vh * .55), 0, 1);
-      if (t >= 1 && fertig) return;
-      var gx = grid.offsetWidth / 2, gy = Math.min(grid.offsetHeight, vh * .7) / 2;
-      karten.forEach(function (k, i) {
-        var ti = eio(cl((t - i * .07) / .72, 0, 1));
-        if (ti >= 1) { k.style.transform = ''; return; }
-        var dx = gx - (k.offsetLeft + k.offsetWidth / 2), dy = gy - (k.offsetTop + k.offsetHeight / 2) + 50;
-        k.style.transform = 'translate3d(' + (dx * (1 - ti)).toFixed(1) + 'px,' + (dy * (1 - ti)).toFixed(1) + 'px,0) rotate(' + (ROT[i % 4] * (1 - ti)).toFixed(2) + 'deg) scale(' + (.9 + .1 * ti).toFixed(3) + ')';
-      });
-      fertig = t >= 1;
-    });
-  });
-
-  if (!arbeit.length) return;
-  var last = performance.now();
-  (function loop(now) { var dt = Math.min(2.5, (now - last) / 16.67); last = now; arbeit.forEach(function (f) { f(now, dt); }); requestAnimationFrame(loop); })(last);
-})();
-</script>
-<script>/* Beispiel-Design: Formular sendet nichts ab */
-document.querySelectorAll('form[data-pruef]').forEach(function(f){f.setAttribute('action','#');f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity())return;var t=document.querySelector('.hinweis-toast')||document.body.appendChild(document.createElement('div'));t.className='hinweis-toast';t.setAttribute('role','status');t.textContent='Beispiel-Design: Auf einer echten Seite geht Ihre Anfrage jetzt an den Betrieb. Hier wird nichts gesendet.';clearTimeout(t._z);t.hidden=false;t._z=setTimeout(function(){t.hidden=true},4500);});});
-</script>
-</body>
-</html>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],kl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,w3=t=>t*t*(3-2*t);
+/* Start: Strom weg, Taschenlampe, Licht an */
+const S=(()=>{const s=$('.start'),c=$('canvas',s),g=c.getContext('2d'),o=document.createElement('canvas'),q=o.getContext('2d'),t1=$('.t1'),t2=$('.t2'),we=$('.wege'),tp=$('.tipp');
+ const SATZ={quer:{BW:1344,BH:756,l:[694,205],a:[470,420],b:[720,360],h:[210,110]},hoch:{BW:756,BH:1344,l:[381,560],a:[250,830],b:[430,690],h:[120,150]}};let I={},Q=null,W,H,d,X,Y,K,K0,t0=0,p=0,fx,fy,zx,zy,hand=0,erst=true;
+ const lade=n=>{if(!SATZ[n].I){SATZ[n].I={};['dunkel','strahl','hell'].forEach(k=>{const i=new Image;i.src='img/'+n+'-'+k+'.jpg';SATZ[n].I[k]=i})}Q=SATZ[n];I=Q.I};
+ const mass=()=>{const r=c.getBoundingClientRect();W=r.width;H=r.height;d=Math.min(2,devicePixelRatio||1);for(const e of[c,o]){e.width=Math.round(W*d);e.height=Math.round(H*d)}lade(W>760?'quer':'hoch');K0=Math.max(W/Q.BW,H/Q.BH)*(W>760?1.12:1);lage(0);fx=zx=X+Q.a[0]*K;fy=zy=Y+Q.a[1]*K};
+ const lage=z=>{K=K0*(1+.1*z);const br=W>760,ox=-(Q.BW*K0-W)*(br?.06:.5),oy=-(Q.BH*K0-H)*(br?.35:.5),lx=ox+Q.l[0]*K0,ly=oy+Q.l[1]*K0;X=lx-Q.l[0]*K;Y=ly-Q.l[1]*K};
+ const bild=(z,i)=>z.drawImage(i,X,Y,Q.BW*K,Q.BH*K);
+ const zeig=(x,y)=>{const r=c.getBoundingClientRect();zx=x-r.left;zy=y-r.top;hand=performance.now();if(erst){erst=false;tp.style.opacity=0}};
+ s.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')zeig(e.clientX,e.clientY)});['touchstart','touchmove'].forEach(n=>s.addEventListener(n,e=>zeig(e.touches[0].clientX,e.touches[0].clientY-20),{passive:true}));
+ const lampe=(x,y,r,a)=>{q.setTransform(d,0,0,d,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);bild(q,I.strahl);q.globalCompositeOperation='destination-in';q.save();q.translate(x,y);q.scale(1,1.06);const m=q.createRadialGradient(0,0,0,0,0,r*1.9);[[0,1],[.3,.94],[.46,.6],[.54,.26],[.75,.09],[1,0]].forEach(([k,v])=>m.addColorStop(k,'rgba(0,0,0,'+v+')'));q.fillStyle=m;q.fillRect(-W*2,-H*2,W*4,H*4);q.restore();g.globalAlpha=a;g.setTransform(1,0,0,1,0,0);g.drawImage(o,0,0);g.setTransform(d,0,0,d,0,0);g.globalAlpha=1;const l=g.createRadialGradient(x,y,0,x,y,r*.8);l.addColorStop(0,'rgba(255,240,205,'+.2*a+')');l.addColorStop(1,'rgba(255,240,205,0)');g.globalCompositeOperation='screen';g.fillStyle=l;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'};
+ /* Weg der Seite → Licht: Lampe flackert, dann der ganze Raum */
+ const licht=z=>{if(z<.2)return[0,0];if(z<.225)return[.75,0];if(z<.26)return[.08,0];if(z<.285)return[.9,.1];if(z<.31)return[.25,0];return[w3(kl((z-.31)/.12)),w3(kl((z-.4)/.2))]};
+ return{mass,bild(n){const r=s.getBoundingClientRect();if(r.bottom<0)return;if(!W||Math.round(W*d)!==c.width)mass();if(!Object.values(I).every(i=>i.complete&&i.naturalWidth))return;if(!t0)t0=n;
+  const z=kl(-r.top/(r.height-H));p+=(z-p)*.22;if(Math.abs(z-p)<.0005)p=z;const t=(n-t0)/1000;lage(w3(p));
+  let[P,L]=licht(p),T=1-w3(kl((p-.3)/.14));if(p<.02&&t<1.15){L=t<.65?1:t<.71?.15:t<.8?.9:t<.86?.1:t<.98?.55:0;P=L;T=0}else if(t<1.5&&p<.1)T=kl((t-1.4)/.07);
+  g.setTransform(d,0,0,d,0,0);g.imageSmoothingQuality='high';g.globalAlpha=1;bild(g,I.dunkel);
+  if(P>0&&L<1){q.setTransform(d,0,0,d,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,W,H);bild(q,I.hell);q.globalCompositeOperation='destination-in';const x=X+Q.l[0]*K,y=Y+Q.l[1]*K,m=q.createRadialGradient(x,y,0,x,y,520*K);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(.35,'rgba(0,0,0,.75)');m.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=m;q.fillRect(0,0,W,H);g.globalAlpha=P;g.setTransform(1,0,0,1,0,0);g.drawImage(o,0,0);g.setTransform(d,0,0,d,0,0)}
+  if(L>0){g.globalAlpha=L;bild(g,I.hell)}g.globalAlpha=1;
+  if(T>0){const u=t-1.4,frei=!hand||n-hand>5000;if(frei){const a=io(kl(u/1.5)),k=kl((u-1.5)/1.5),v=u*.5;zx=X+(mix(Q.a[0],Q.b[0],a)+Math.sin(v*1.3)*Q.h[0]*k)*K;zy=Y+(mix(Q.a[1],Q.b[1],a)+Math.sin(v*.9+1)*Q.h[1]*k)*K}const v=frei?.12:.24;fx+=(zx-fx)*v;fy+=(zy-fy)*v;const zit=Math.sin(n/90)*.6;lampe(fx+zit,fy-zit,Math.min(W,H)*(W>760?.34:.4),T);if(erst&&t>2.6)tp.style.opacity=p<.12?1:0}
+  const a=1-kl((p-.2)/.12),b=w3(kl((p-.44)/.14));t1.style.opacity=a;t1.style.transform='translate3d(0,'+(-46*(1-a)).toFixed(1)+'px,0)';t2.style.opacity=b;t2.style.transform='translate3d(0,'+(46*(1-b)).toFixed(1)+'px,0)';const e=kl((p-.24)/.12);we.style.opacity=1-e;we.style.transform='translate3d(0,'+(70*e).toFixed(1)+'px,0)';we.style.visibility=e>=1?'hidden':''}}})();
+/* Hilfe bei Stromausfall */
+{const quer=innerWidth>760,F=(n,pos,alt)=>[n,pos,alt],k=$('#karte'),bi=$('#hbild'),B={a:F('nachbar.webp','50% 40%','Dunkles Fenster, gegenüber brennt noch Licht'),b:F('nachher.jpg','50% 46%','Sicherungskasten mit Schaltern'),c:F('pruefung.webp','60% 50%','Elektriker misst an einer Steckdose'),d:F(quer?'quer-hell.jpg':'hoch-hell.jpg',quer?'60% 30%':'50% 55%','Die Küche ist wieder hell')};
+const N={start:['a','Ist es bei den Nachbarn auch dunkel?','Schauen Sie kurz aus dem Fenster oder ins Treppenhaus.',[['Ja','netz'],['Nein','kasten']]],netz:['a','Dann liegt es am Stromnetz.','Ihr Netzbetreiber arbeitet meist schon daran. Seine Störungsnummer steht auf der Stromrechnung.',[['Von vorn','start']]],kasten:['b','Ist im Sicherungskasten ein Schalter unten?','Alle Schalter zeigen normalerweise in dieselbe Richtung.',[['Ja','schalter'],['Nein','tief']]],tief:['c','Dann liegt der Fehler tiefer.','Rufen Sie an. Wir fragen kurz nach und sagen Ihnen gleich, wann wir da sind.',[['tel','035973 00004'],['Von vorn','start']]],schalter:['b','Stecker ziehen, dann einmal hochschalten.','Ziehen Sie zuerst das Gerät, das zuletzt lief. Bleibt der Schalter oben?',[['Ja','gut'],['Nein','ruf']]],gut:['d','Prima, der Strom ist wieder da.','Wahrscheinlich ist das Gerät defekt. Stecken Sie es nicht wieder ein. Passiert es noch einmal, rufen Sie uns an.',[['Von vorn','start']]],ruf:['c','Lassen Sie den Schalter unten. Wir kommen.','Rufen Sie an und sagen Sie uns, was gerade lief. Dann bringen wir gleich das Richtige mit.',[['tel','035973 00004'],['Von vorn','start']]]};let akt='';
+const geh=(n,neu)=>{const[b,f,t,kn]=N[n];k.innerHTML='<div class="f">'+f+'</div><p>'+t+'</p><div class="k"></div>';const l=$('.k',k);kn.forEach(([x,z])=>{if(x==='tel'){const a=document.createElement('a');a.className='knopf';a.href='tel:03597300004';a.textContent=z+' anrufen';l.append(a);return}const y=document.createElement('button');y.type='button';y.textContent=x;if(x==='Von vorn')y.className='z';y.onclick=()=>geh(z,1);l.append(y)});if(neu){k.classList.remove('neu');k.offsetWidth;k.classList.add('neu')}
+ if(b!==akt){akt=b;const m=new Image;m.src='img/'+B[b][0];m.alt=B[b][2];m.style.objectPosition=B[b][1];if(bi.children.length){m.style.clipPath='inset(0 0 100% 0)';bi.append(m);const los=()=>{m.offsetWidth;m.style.clipPath='inset(0)'};m.complete?los():m.onload=los;setTimeout(()=>$$('img',bi).slice(0,-1).forEach(x=>x.remove()),1000)}else bi.append(m)}};geh('start')}
+/* Leistungen: Foto wechselt mit dem Text */
+const L=(()=>{const s=$('.leist'),P=$$('.pt'),B=$$('#lbild img');return{bild(){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const ph=innerWidth<=760,m=innerHeight*(ph?.66:.5),h=innerHeight*(ph?.3:.42);let a=0;P.forEach((e,i)=>{const q=e.getBoundingClientRect();if(q.top<m)a=i;if(i){const f=kl((m+h/2-q.top)/h);B[i].style.clipPath='inset('+((1-f)*100).toFixed(2)+'% 0 0 0)';B[i].style.transform='scale('+(1.14-.14*f).toFixed(3)+')'}});P.forEach((e,i)=>e.classList.toggle('an',i===a))}}})();
+/* Anfrage: mit jeder Angabe wird das Zimmer heller */
+{const F=['#lname','#lort','#lwas','#ltel'].map(x=>$(x)),an=$('.raum .an'),hell=()=>{const n=F.filter(f=>f.value.trim()).length;an.style.opacity=[0,.16,.34,.58,.8][n];[...F,$('#ltext')].forEach(f=>f.classList.toggle('voll',!!f.value.trim()))};
+F.concat($('#ltext')).forEach(f=>{f.addEventListener('input',()=>{$('#lfehler').hidden=true;hell()});f.addEventListener('change',hell)});$$('[data-w]').forEach(a=>a.addEventListener('click',()=>{$('#lwas').value=a.dataset.w;hell()}));
+$('#lfoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const l=$('.bildwahl');$('img',l)?.remove();const i=new Image;i.alt='';i.src=URL.createObjectURL(f);l.prepend(i);$('#lfname').textContent='Foto liegt dabei'};
+$('#form').onsubmit=e=>{e.preventDefault();const n=$('#lname').value.trim(),t=$('#ltel').value.replace(/\D/g,''),f=$('#lfehler'),m=!n?'Ihr Name fehlt noch.':!$('#lwas').value?'Bitte wählen Sie noch, worum es geht.':t.length<8?'Ihre Telefonnummer fehlt noch.':'';f.hidden=!m;f.textContent=m;if(m){(!n?$('#lname'):!$('#lwas').value?$('#lwas'):$('#ltel')).focus();return}an.style.opacity=1;const d=document.createElement('div');d.className='ok';d.innerHTML='<p class="satz"></p><p class="tel">Beispielseite: Es wurde nichts verschickt.</p>';d.firstChild.textContent='Danke, '+n+'. Wir rufen Sie heute noch an.';e.target.nextElementSibling.remove();e.target.replaceWith(d);if(innerWidth<=760)$('#anfrage').scrollIntoView()}}
+const ko=$('.kopf'),st=$('.start'),or=$('.ort'),oi=$('.ort img');addEventListener('resize',()=>S.mass());
+const takt=n=>{ko.classList.toggle('fest',st.getBoundingClientRect().bottom<70);S.bild(n);L.bild();const r=or.getBoundingClientRect();if(r.top<innerHeight)oi.style.transform='translate3d(0,'+(-12*kl((innerHeight-r.top)/(innerHeight+r.height))).toFixed(2)+'%,0)';requestAnimationFrame(takt)};requestAnimationFrame(takt);
+}
+</script></body></html>
