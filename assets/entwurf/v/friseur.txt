@@ -35,7 +35,7 @@ h1 b{display:block;font-weight:inherit;overflow:hidden;padding-bottom:.12em;marg
 .toene span{margin-left:auto;font-weight:600;font-size:15px;background:#fff;height:34px;line-height:33px;padding:0 14px;border-radius:99px}
 @media(max-width:1180px){.kopf nav{display:none}}
 @media(max-width:760px){
- .gross{left:0;top:68px;width:63vw;height:calc(100% - 68px - 270px)}.k1{left:calc(63vw + 10px);top:68px;width:42vw;aspect-ratio:auto;height:calc((100% - 348px)*.56)}.k2{left:calc(63vw + 10px);top:calc(78px + (100% - 348px)*.56);width:42vw;aspect-ratio:auto;height:calc((100% - 348px)*.44)}.k3{display:none}
+ .gross{left:0;top:68px;width:63vw;height:calc(100% - 68px - var(--t,270px))}.k1{left:calc(63vw + 10px);top:68px;width:42vw;aspect-ratio:auto;height:calc((100% - 78px - var(--t,270px))*.56)}.k2{left:calc(63vw + 10px);top:calc(78px + (100% - 78px - var(--t,270px))*.56);width:42vw;aspect-ratio:auto;height:calc((100% - 78px - var(--t,270px))*.44)}.k3{display:none}
  .txt{width:auto;right:var(--r);bottom:26px}h1{font-size:clamp(46px,14vw,62px)}h1 .b2{display:inline-block;margin-right:.22em}h1 .b3{display:inline-block}.start p{margin:12px 0 18px;max-width:none;font-size:17px}.txt .knopf{width:100%}
  .toene{left:20px;right:10px;bottom:14px;gap:8px}.toene button{width:40px;height:40px}.toene span{position:absolute;left:0;bottom:54px;margin:0}}
 </style>
