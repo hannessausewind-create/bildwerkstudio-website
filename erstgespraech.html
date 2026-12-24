@@ -8,7 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bildwerkstudio.com/erstgespraech">
 <meta name="theme-color" content="#f3efe7">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -34,73 +34,28 @@
 </script>
 <link rel="preload" href="/assets/neu/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/neu/neu.css">
+<link rel="stylesheet" href="/assets/neu/unter.css">
+<link rel="stylesheet" href="/assets/neu/pakete.css">
+<link rel="stylesheet" href="/assets/neu/entwurf.css">
 <noscript><style>.zeig{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-<header><div class="kopfzeile">
+<div class="anp e-kopf" id="ekopf"><header><div class="kopfzeile">
   <a class="logo" href="/"><img src="/assets/neu/img/logo.svg" alt="" width="34" height="34">Bildwerk<em>Studio</em></a>
   <nav id="nav"><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/ueber-mich">Über mich</a></nav>
-  <div class="rechts"><button class="menue" id="menue" aria-expanded="false" aria-controls="nav">Menü</button><a class="pille voll" href="/erstgespraech">Anfragen</a></div>
+  <div class="rechts"><button class="menue" id="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button><a class="pille voll" href="/erstgespraech">Anfragen</a></div>
 </div></header>
-<main>
-<section class="kopfbereich"><div class="inner anfrage">
-  <div><ol class="krumen" aria-label="Brotkrumen"><li><a href="/">Startseite</a></li><li aria-current="page">Erstgespräch</li></ol>
-    <h1>Kostenloses Erstgespräch.</h1>
-    <p class="lead">Erzählen Sie mir kurz von Ihrem Betrieb. Ich melde mich meist innerhalb eines Werktags und wir vereinbaren einen Termin am Telefon oder per Video.</p>
-    <h3 style="font-size:19px;font-weight:600;margin-top:34px">Darüber sprechen wir</h3>
-    <ul class="liste"><li>Was Ihre Website leisten soll</li><li>Welches Paket zu Ihnen passt</li><li>Was es kostet und wie lange es dauert</li><li>Welche Unterlagen Sie brauchen</li></ul>
-    <p class="notiz" style="font-size:15px;margin-top:26px">Lieber direkt per E-Mail? Schreiben Sie an <a href="mailto:hannes@bildwerkstudio.com">hannes@bildwerkstudio.com</a>.</p>
-  </div>
-  <div class="formkarte" id="formular"><h2>Ihre Anfrage</h2><p class="klein">Felder mit * sind Pflichtfelder.</p>
-    <form action="https://api.web3forms.com/submit" method="post" id="anfrageform" novalidate>
-      <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
-      <input type="hidden" name="from_name" value="Website bildwerkstudio.com">
-      <input type="hidden" name="redirect" value="https://bildwerkstudio.com/danke">
-      <input type="hidden" name="subject" value="Neue Anfrage über die Website: Erstgespräch">
-      <p class="meldung" id="meldung" role="alert"></p>
-      <div class="reihe"><div class="feld"><label for="f-name">Ihr Name *</label><input id="f-name" name="name" type="text" required maxlength="100" autocomplete="name"></div>
-      <div class="feld"><label for="f-firma">Firma <span>(freiwillig)</span></label><input id="f-firma" name="firma" type="text" maxlength="120" autocomplete="organization"></div></div>
-      <div class="reihe"><div class="feld"><label for="f-email">E-Mail *</label><input id="f-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
-      <div class="feld"><label for="f-tel">Telefon <span>(freiwillig)</span></label><input id="f-tel" name="telefon" type="tel" maxlength="40" autocomplete="tel"></div></div>
-      <div class="feld"><label for="f-paket">Wofür interessieren Sie sich?</label><select id="f-paket" name="paket">
-        <option>Weiß ich noch nicht</option><option>Paket Start</option><option>Paket Business</option><option>Paket Premium</option><option>Umzug meiner alten Website (z. B. Telekom)</option><option>Werbeclip aus meinen Fotos</option><option>Betreuung einer bestehenden Website</option></select></div>
-      <div class="feld"><label for="f-nachricht">Ihre Nachricht *</label><textarea id="f-nachricht" name="nachricht" required maxlength="4000" placeholder="Was macht Ihr Betrieb, und was soll die Website können?"></textarea></div>
-      <div class="hp" aria-hidden="true"><label for="f-botcheck">Bitte nicht ankreuzen</label><input id="f-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
-      <label class="zustimmung"><input type="checkbox" name="datenschutz" value="ja" required id="f-ds"><span>Ich habe die <a href="/datenschutz">Datenschutzerklärung</a> gelesen. Meine Angaben werden nur verwendet, um meine Anfrage zu beantworten. *</span></label>
-      <button type="submit" class="pille voll">Erstgespräch anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-    </form></div>
-</div></section>
-<section class="sek weiss"><div class="inner"><div class="kopf zeig"><h2>So geht es weiter.</h2></div><div class="schritte">
-  <div class="schritt zeig"><h3>Ich lese Ihre Nachricht</h3><p>Persönlich, nicht automatisch.</p></div>
-  <div class="schritt zeig"><h3>Ich schlage Termine vor</h3><p>Meist innerhalb eines Werktags per E-Mail oder Telefon.</p></div>
-  <div class="schritt zeig"><h3>Wir sprechen</h3><p>Etwa eine halbe Stunde, kostenlos und unverbindlich.</p></div>
-  <div class="schritt zeig"><h3>Sie bekommen ein Angebot</h3><p>Schriftlich und zum Festpreis. Sie entscheiden in Ruhe.</p></div>
-</div></div></section>
-</main>
+<div class="a-szene da e-szene" id="buehne" data-start="werk"><picture class="raum an" data-r="werk"><source media="(max-width:860px)" srcset="/assets/neu/raum/werk-h.webp"><img src="/assets/neu/raum/werk.webp" alt="" fetchpriority="high"></picture>
+ <div class="klapp" aria-hidden="true"><i class="luft"></i><div class="deckel3d"><i class="hinten"></i><i class="kante"></i><i class="vorn"></i><div class="e-glas"><p class="gruss" id="e-gruss">Guten Tag.</p></div></div></div>
+</div>
+<main class="a-in"><div class="a-titel"><ol class="krumen" aria-label="Brotkrumen"><li><a href="/">Startseite</a></li><li aria-current="page">Erstgespräch</li></ol><h1><span>Kostenloses</span> <span>Erstgespräch.</span></h1></div>
+<form id="eform" novalidate><p class="e-satz"><label>Ich heiße <input id="e-name" name="name" placeholder="Ihr Name" maxlength="80" autocomplete="name"></label> <label>von <input id="e-firma" name="firma" placeholder="Ihr Betrieb" maxlength="90" autocomplete="organization"></label> <label>und möchte <span class="s"><select id="e-was" name="anliegen"><option>eine neue Website</option><option>meine alte Website erneuern</option><option>weg vom Telekom-Baukasten</option><option>einen Werbeclip aus meinen Fotos</option><option>eine Betreuung für meine Website</option><option>mich erst einmal beraten lassen</option></select>.</span></label> <label>Sie erreichen mich unter <input id="e-kontakt" name="kontakt" placeholder="Telefon oder E-Mail" maxlength="120" autocomplete="tel"></label></p>
+<p class="e-mehr"><textarea id="e-text" name="nachricht" rows="1" maxlength="4000" placeholder="Noch etwas, das ich wissen soll?" aria-label="Noch etwas, das ich wissen soll? Freiwillig"></textarea></p>
+<div class="hp" aria-hidden="true"><input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div><p class="e-fehler" id="e-fehler" role="alert"></p>
+<div class="e-unten"><button class="pille voll" type="submit">Abschicken <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div><p class="e-klein">Ich melde mich meist innerhalb eines Werktags. Ihre Angaben nutze ich nur dafür, mehr dazu im <a href="/datenschutz">Datenschutz</a>. Lieber direkt? <a href="mailto:hannes@bildwerkstudio.com">hannes@bildwerkstudio.com</a></p></form></main></div>
+<section class="sek weiss"><div class="inner"><div class="kopf zeig"><h2>So geht es weiter.</h2></div><ol class="gang"><li><h3>Ich lese Ihre Nachricht</h3><p>Persönlich, nicht automatisch.<em>Antwort meist innerhalb eines Werktags</em></p></li><li><h3>Wir sprechen</h3><p>Am Telefon oder per Video, wie es Ihnen lieber ist.<em>Etwa 30 Minuten, kostenlos</em></p></li><li><h3>Sie bekommen ein Angebot</h3><p>Schriftlich und mit festem Preis. Sie entscheiden in Ruhe.<em>Meist innerhalb von zwei Tagen</em></p></li></ol></div></section>
 <footer><div class="inner"><span>© 2026 Bildwerk Studio · Hannes Ehrentraut · Stolpen · <a href="mailto:hannes@bildwerkstudio.com">hannes@bildwerkstudio.com</a></span>
-  <nav><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/ueber-mich">Über mich</a><a href="/webdesign-dresden">Webdesign Dresden</a><a href="/webdesign-stolpen-pirna">Stolpen &amp; Pirna</a><a href="/website-handwerker">Für Handwerker</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
-<script>{
-  const m=document.getElementById('menue'),n=document.getElementById('nav');
-  m.addEventListener('click',()=>{const o=n.classList.toggle('offen');m.setAttribute('aria-expanded',o);m.textContent=o?'Schließen':'Menü'});
-  const els=document.querySelectorAll('.zeig');
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}}),{threshold:.12});
-  els.forEach(e=>io.observe(e));
-  setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('da')}),300);
-}</script><script>{
-  const f=document.getElementById('anfrageform'),m=document.getElementById('meldung');
-  f.addEventListener('submit',e=>{let t='';
-    if(!f['name'].value.trim())t='Bitte geben Sie Ihren Namen an.';
-    else if(!f['email'].value.trim()||!f['email'].checkValidity())t='Bitte geben Sie eine gültige E-Mail-Adresse an.';
-    else if(!f['nachricht'].value.trim())t='Bitte schreiben Sie kurz, worum es geht.';
-    else if(!document.getElementById('f-ds').checked)t='Bitte bestätigen Sie die Datenschutzerklärung.';
-    if(t){e.preventDefault();m.textContent=t;m.scrollIntoView({block:'center',behavior:'smooth'})}else{m.textContent='';
-      // Solange kein Web3Forms-Schlüssel eingetragen ist: Anfrage im Mailprogramm öffnen statt ins Leere senden
-      if(f['access_key'].value==='WEB3FORMS_KEY'){e.preventDefault();
-        const z=[['Name','name'],['Firma','firma'],['E-Mail','email'],['Telefon','telefon'],['Interesse','paket']].map(([l,n])=>[l,f[n].value.trim()]).filter(x=>x[1]).map(x=>x.join(': '));
-        const text=z.join('\n')+'\n\n'+f['nachricht'].value.trim();
-        const link='mailto:hannes@bildwerkstudio.com?subject='+encodeURIComponent('Anfrage über die Website')+'&body='+encodeURIComponent(text);
-        m.textContent='Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Bitte dort auf Senden tippen. Falls sich nichts öffnet, schreiben Sie bitte direkt an hannes@bildwerkstudio.com.';
-        m.dataset.link=link;m.scrollIntoView({block:'center',behavior:'smooth'});location.href=link}}});
-}</script>
+  <nav><a href="/entwurf">Entwurf ansehen</a><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/ueber-mich">Über mich</a><a href="/webdesign-dresden">Webdesign Dresden</a><a href="/webdesign-stolpen-pirna">Stolpen &amp; Pirna</a><a href="/website-handwerker">Für Handwerker</a><a href="/website-ferienwohnung">Für Ferienwohnungen</a><a href="/website-check">Website-Check</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+<script src="/assets/neu/unter.js" defer></script>
 </body>
 </html>

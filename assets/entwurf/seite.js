@@ -1,0 +1,69 @@
+/* Seite „Entwurf ansehen“ */
+(()=>{const E=Entwurf,$=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const SCHLUESSEL='WEB3FORMS_KEY';/* kommt aus Web3Forms, bis dahin öffnet sich das Mailprogramm */
+const PF='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',WURZEL=new URL('../../',E.BASIS).href,ENDE='';
+document.body.insertAdjacentHTML('beforeend',`<div class="gross" id="gross" aria-hidden="true"><div class="g-name" id="gname"></div><div class="g-schirm"><div id="gschirm"></div></div><div class="g-leiste"><button class="g-zu" id="zu" type="button" aria-label="Zurück"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l12 12M16 4L4 16"/></svg></button><p>Ein Entwurf. Fotos und Texte sind Beispiele.</p><div class="farben" id="farben" role="group" aria-label="Farbe wählen"></div><div class="geraet" role="group" aria-label="Ansicht"><button type="button" data-v="pc" aria-pressed="true">Computer</button><button type="button" data-v="tel" aria-pressed="false">Handy</button></div><button class="pille voll" id="mag" type="button">Gefällt mir ${PF}</button></div></div><div class="schatten" id="schatten"></div>
+<div class="blatt" id="blatt" role="dialog" aria-modal="true" aria-labelledby="btitel" inert><h2 id="btitel">Schön. Wie erreiche ich Sie?</h2><form id="bform" novalidate><p class="luecke"><label>Ich heiße <input id="b-name" name="name" placeholder="Ihr Name" autocomplete="name" maxlength="80"></label><label>und bin zu erreichen unter <input id="b-kontakt" name="kontakt" placeholder="Telefon oder E-Mail" autocomplete="tel" maxlength="120"></label><label>Unsere jetzige Website: <input id="b-web" name="website" placeholder="falls es eine gibt" autocomplete="off" maxlength="160"></label></p><div class="hp" aria-hidden="true"><input id="b-bot" name="botcheck" type="checkbox" tabindex="-1"></div><p class="fehler" id="bfehler" role="alert"></p><div class="knoepfe"><button class="pille voll" type="submit">Abschicken ${PF}</button></div><p class="preis-z" id="bpreis"></p><p class="mehr">Unverbindlich. Mit dem Abschicken bekomme ich diese Angaben und Ihren Entwurf, um mich bei Ihnen zu melden. Mehr dazu im <a href="${WURZEL}datenschutz${ENDE}">Datenschutz</a>.</p></form></div>`);
+const nE=$('#n'),oE=$('#o'),gE=$('#g'),anp=$('#anp'),gross=$('#gross'),blatt=$('#blatt'),schatten=$('#schatten');
+const klein=()=>innerWidth<=860,z={g:'tischler',n:'',o:'',c:''},farbe={};
+const LEER_N='Ihr Firmenname',LEER_O='Ihr Ort';
+const voll=()=>({g:z.g,n:z.n.trim()||LEER_N,o:z.o.trim()||LEER_O,c:farbe[z.g]||E.G[z.g].f[0]});
+/* Die Lücken sind genau so breit wie ihr Inhalt */
+const cx=document.createElement('canvas').getContext('2d');const breit=e=>{e.style.fontSize='';const s=getComputedStyle(e);cx.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;const t=e.tagName==='SELECT'?e.selectedOptions[0].text:e.value||e.placeholder,g=parseFloat(s.fontSize),w=Math.ceil(cx.measureText(t).width+(parseFloat(s.letterSpacing)||0)*t.length+(e.tagName==='SELECT'?g*.92:8)+4),platz=e.closest('.luecke').clientWidth;
+ if(w>platz){e.style.fontSize=Math.max(.6,platz/w*.985).toFixed(3)+'em';e.style.width='100%'}else e.style.width=w+'px'};
+const breiten=()=>[nE,gE,oE].forEach(breit);document.fonts?.ready.then(breiten);addEventListener('resize',breiten);
+/* Der Laptop im Foto: darin läuft die Seite. Der Raum drumherum passt zum Beruf. */
+const szene=$('#buehne'),pc=E.rahmen($('#pc'),{breite:klein()?1040:1280}),RB=new URL('../neu/raum/',E.BASIS).href;
+const RAUM={tischler:'werk',zimmerei:'dach',dach:'dach',bau:'dach',kfz:'kfz',metall:'kfz',friseur:'salon',fewo:'fewo'};
+const warte=ms=>new Promise(r=>setTimeout(r,ms));
+let raumAkt=szene.dataset.start,raumNr=0;
+const raumBild=r=>{let p=szene.querySelector(`.raum[data-r="${r}"]`);if(!p){p=document.createElement('picture');p.className='raum';p.dataset.r=r;p.innerHTML=`<source media="(max-width:860px)" srcset="${RB}${r}-h.webp"><img src="${RB}${r}.webp" alt="">`;szene.querySelector('.klapp').before(p)}return p.querySelector('img').decode().then(()=>p,()=>p)};
+const raum=async g=>{const r=RAUM[g]||'werk',n=++raumNr;if(r===raumAkt)return;const p=await raumBild(r);if(n!==raumNr)return;raumAkt=r;p.classList.remove('an');szene.querySelector('.klapp').before(p);void p.offsetWidth;p.classList.add('an');setTimeout(()=>{if(raumAkt===r)szene.querySelectorAll('.raum').forEach(x=>x!==p&&x.classList.remove('an'))},950)};
+const zeig=async()=>{const v=voll();$('#adr').textContent=E.adresse(z.n.trim()||'Ihr Betrieb');try{await pc.zeig(v);raum(v.g)}catch(e){console.warn(e)}};
+/* Der Laptop klappt auf, dann geht der Bildschirm an. Nur beim ersten Besuch und nur auf der Werkbank, sonst steht er schon offen. */
+(async()=>{const lade=u=>{const i=new Image;i.src=u;return i.decode()},n='werk'+(klein()?'-h':'');let schon=false;try{schon=sessionStorage.getItem('klapp')==='1';sessionStorage.setItem('klapp','1')}catch{}
+ const ok=!schon&&raumAkt==='werk'&&!/^#(e=|name=|beruf-)/.test(location.hash)&&await Promise.race([Promise.all([szene.querySelector('.raum img').decode(),lade(RB+n+'-luft.webp'),lade(RB+n+'-deckel.webp')]).then(()=>true,()=>false),warte(2600).then(()=>false)]);
+ if(!ok){szene.classList.add('auf','da');await warte(schon?0:260);szene.classList.add('an');return}
+ szene.classList.add('da');await warte(480);szene.classList.add('auf');await warte(1060);szene.classList.add('an')})();
+/* Zum Anfang tippt sich die Seite selbst vor, bis jemand ein Feld antippt */
+let demo=true,schritt=0;const VOR=(anp.dataset.berufe||'').split(' ').filter(Boolean),ORT=anp.dataset.ort||'';const REIHE=VOR.length?VOR:['tischler','friseur','kfz','fewo','dach'];
+const vor=async()=>{await warte(400);while(demo){const k=REIHE[schritt++%REIHE.length],B=E.G[k];z.g=k;z.n='';z.o=ORT||B.o;gE.value=k;oE.value=z.o;nE.value='';breiten();await zeig();await warte(600);
+  for(let i=1;i<=B.n.length&&demo;i++){z.n=B.n.slice(0,i);nE.value=z.n;breit(nE);const v=voll();pc.zeig(v);$('#adr').textContent=E.adresse(z.n);await warte(55+Math.random()*50)}
+  for(let t=0;t<42&&demo;t++)await warte(100);while(demo&&(document.hidden||scrollY>innerHeight))await warte(500);
+  if(!demo)break;const w=REIHE[schritt%REIHE.length];if(REIHE.length===1){await warte(4000);continue}if(w!=='fewo')E.seite(w).catch(()=>{});raumBild(RAUM[w]||'werk');
+  for(let i=B.n.length;i>=0&&demo;i-=2){z.n=B.n.slice(0,i);nE.value=z.n;breit(nE);await warte(22)}}};
+const stopp=()=>{if(!demo)return;demo=false;z.n='';z.o=ORT;nE.value='';oE.value=ORT;breiten();zeig()};
+[nE,oE,gE].forEach(e=>{e.addEventListener('pointerdown',stopp);e.addEventListener('focus',()=>{stopp();if(klein()&&e!==gE)setTimeout(()=>scrollTo({top:$('#satz').getBoundingClientRect().top+scrollY-14,behavior:'smooth'}),260)})});
+nE.oninput=()=>{z.n=nE.value;breit(nE);zeig()};oE.oninput=()=>{z.o=oE.value;breit(oE);zeig()};gE.onchange=()=>{stopp();z.g=gE.value;breit(gE);zeig()};
+nE.addEventListener('keydown',e=>{if(e.key==='Enter'&&!z.o.trim()){e.preventDefault();oE.focus()}});
+$('#satz').onsubmit=e=>{e.preventDefault();if(demo||z.n.trim())return auf();nE.focus()};$('#auf').onclick=()=>auf();
+const beruf=k=>{if(!E.G[k])return;stopp();z.g=k;gE.value=k;breiten();zeig()};
+$$('.berufe [data-g]').forEach(a=>a.onclick=e=>{e.preventDefault();beruf(a.dataset.g);scrollTo({top:0,behavior:'smooth'});setTimeout(()=>nE.focus({preventScroll:true}),650)});
+/* Großansicht: Der Laptop geht auf, bis er den Bildschirm füllt */
+let gr=null,offen=false,geraet='pc';
+const farben=()=>{const v=voll();$('#farben').innerHTML=E.G[z.g].f.map(c=>`<button type="button" style="--x:${c}" data-c="${c}" aria-label="Farbe ${c}" aria-pressed="${c===v.c}"></button>`).join('')};
+function auf(ohneSpur){if(offen)return;offen=true;const v=voll();demo=false;const r=$('#pc').getBoundingClientRect(),s=gross.style;s.setProperty('--o',Math.max(0,r.top)+'px');s.setProperty('--l',Math.max(0,r.left)+'px');s.setProperty('--r',Math.max(0,innerWidth-r.right)+'px');s.setProperty('--u',Math.max(0,innerHeight-r.bottom)+'px');s.setProperty('--c',v.c);s.setProperty('--ct',E.hell(v.c)>.36?'#17130f':'#fff');
+ $('#gname').textContent=v.n;gross.classList.remove('zu');farben();void gross.offsetWidth;gross.classList.add('auf');gross.setAttribute('aria-hidden','false');document.body.classList.add('offen');gr=E.rahmen($('#gschirm'),{art:'gross'});setTimeout(()=>offen&&gr.zeig(v,{balken:!klein()}).catch(()=>{$('#gname').textContent='Das hat nicht geklappt. Bitte noch einmal versuchen.'}),850);
+ if(!ohneSpur)try{history.pushState({gross:1},'','#ansehen')}catch{}setTimeout(()=>$('#mag').focus({preventScroll:true}),900)}
+function zu(){if(!offen)return;offen=false;blattZu();gross.classList.remove('auf');gross.classList.add('zu');gross.setAttribute('aria-hidden','true');document.body.classList.remove('offen');setTimeout(()=>{if(!offen){gr?.leer();gross.classList.remove('zu')}},600);zeig();$('#auf').focus({preventScroll:true})}
+$('#zu').onclick=()=>{if(history.state?.gross)history.back();else{zu();try{history.replaceState(null,'',location.pathname)}catch{}}};addEventListener('popstate',()=>{if(blatt.classList.contains('auf'))blattZu();zu()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(blatt.classList.contains('auf'))blattZu();else if(offen)$('#zu').click()});
+$('#farben').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;farbe[z.g]=c;$$('#farben button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));gr.zeig(voll());gross.style.setProperty('--c',c)};
+$$('.geraet button').forEach(b=>b.onclick=()=>{geraet=b.dataset.v;$$('.geraet button').forEach(x=>x.setAttribute('aria-pressed',x===b));gross.classList.toggle('tel',geraet==='tel');gr.zeig(voll(),{neu:true,balken:geraet==='pc'})});
+/* Gefällt mir */
+const blattZu=()=>{blatt.classList.remove('auf');schatten.classList.remove('auf');blatt.inert=true};const PREIS=()=>z.g==='fewo'?'Website mit Kalender, Anfragen und Gästemappe: 590 € für die Einrichtung, dann 29 € im Monat.':'Eine Website wie diese gibt es ab 490 €. Den festen Preis bekommen Sie schriftlich, bevor es losgeht.';
+$('#mag').onclick=()=>{$('#bpreis').textContent=PREIS();blatt.inert=false;blatt.classList.add('auf');schatten.classList.add('auf');setTimeout(()=>$('#b-name')?.focus({preventScroll:true}),500)};schatten.onclick=blattZu;
+const link=()=>WURZEL+'entwurf'+ENDE+'#e='+E.packe(voll());
+$('#bform').onsubmit=async e=>{e.preventDefault();const f=$('#bfehler'),n=$('#b-name').value.trim(),k=$('#b-kontakt').value.trim(),web=$('#b-web').value.trim(),mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(k),tel=k.replace(/\D/g,'').length>=6;f.textContent='';
+ if(!n){f.textContent='Ihr Name fehlt noch.';return $('#b-name').focus()}if(!mail&&!tel){f.textContent='Bitte eine Telefonnummer oder E-Mail, damit ich antworten kann.';return $('#b-kontakt').focus()}
+ const v=voll(),kn=$('#bform button[type=submit]'),D={Name:n,[mail?'E-Mail':'Telefon']:k,Betrieb:v.n,Beruf:E.G[v.g].kurz,Ort:v.o,Farbe:v.c,...(web?{'Jetzige Website':web}:{}),Entwurf:link()};let art='mail';kn.disabled=true;
+ if(SCHLUESSEL!=='WEB3FORMS_KEY'){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:SCHLUESSEL,subject:'Entwurf gefällt: '+v.n+' ('+v.o+')',from_name:'Website bildwerkstudio.com',botcheck:$('#b-bot').checked,...(mail?{email:k}:{}),...D})});if(r.ok&&(await r.json()).success)art='ok'}catch{}}
+ kn.disabled=false;if(art==='mail')location.href='mailto:hannes@bildwerkstudio.com?subject='+encodeURIComponent('Entwurf gefällt: '+v.n)+'&body='+encodeURIComponent(Object.entries(D).map(([a,b])=>a+': '+b).join('\n'));
+ fertig(n,art)};
+function fertig(n,art){$('#btitel').textContent='Danke, '+n+'.';const w=document.createElement('div');w.innerHTML=`<p style="font-size:18px">${art==='ok'?'Ihr Entwurf liegt bei mir. Ich melde mich meist innerhalb eines Werktags.':'Ihr E-Mail-Programm öffnet sich. Bitte dort auf Senden tippen. Falls sich nichts öffnet: hannes@bildwerkstudio.com'}</p><p class="mehr">Der Entwurf hat eine eigene Adresse. So können Sie ihn später wieder ansehen oder jemandem zeigen.</p><div class="knoepfe" style="margin-top:20px"><button class="pille voll" type="button" data-t="wa">Per WhatsApp schicken</button><button class="pille leer" type="button" data-t="link" style="background:none;border:1.5px solid rgba(42,33,24,.3)">Adresse kopieren</button></div>`;$('#bform').replaceWith(w);
+ w.onclick=async e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.t==='wa')open('https://wa.me/?text='+encodeURIComponent('So könnte unsere neue Website aussehen: '+link()),'_blank','noopener');else{try{await navigator.clipboard.writeText(link());t.textContent='Kopiert'}catch{const i=document.createElement('input');i.value=link();i.readOnly=true;i.style.cssText='width:100%;font:inherit;padding:12px';t.replaceWith(i);i.select()}}}}
+/* Ankommen über einen geteilten Link oder eine Berufs-Kachel */
+{const h=location.hash,m=h.match(/^#e=([\w-]+)$/),v=m&&E.lies(m[1]);if(v){demo=false;Object.assign(z,{g:v.g,n:v.n,o:v.o});farbe[v.g]=v.c;gE.value=v.g;nE.value=v.n===LEER_N?'':v.n;oE.value=v.o===LEER_O?'':v.o;breiten();zeig().then(()=>setTimeout(()=>auf(true),500))}
+ else if(/^#name=/.test(h)){stopp();let t='';try{t=decodeURIComponent(h.slice(6)).replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,44)}catch{}z.n=t;nE.value=t;breiten();zeig();gE.classList.add('wink');gE.addEventListener('focus',()=>gE.classList.remove('wink'),{once:true})}
+ else if(/^#beruf-/.test(h)){demo=false;z.g='';beruf(h.slice(7));if(!z.g){z.g='tischler';zeig()}}else vor()}
+window.Probe={z,voll,auf,zu,link,beruf,get demo(){return demo}}})();
