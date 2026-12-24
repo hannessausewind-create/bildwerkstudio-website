@@ -14,7 +14,7 @@ const cx=document.createElement('canvas').getContext('2d');const breit=e=>{e.sty
 const breiten=()=>[nE,gE,oE].forEach(breit);document.fonts?.ready.then(breiten);addEventListener('resize',breiten);
 /* Der Laptop im Foto: darin läuft die Seite. Der Raum drumherum passt zum Beruf. */
 const szene=$('#buehne'),pc=E.rahmen($('#pc'),{breite:klein()?1040:1280}),RB=new URL('../neu/raum/',E.BASIS).href;
-const RAUM={tischler:'werk',zimmerei:'dach',dach:'dach',bau:'dach',kfz:'kfz',metall:'kfz',friseur:'salon',fewo:'fewo',baecker:'fewo'};
+const RAUM={tischler:'werk',zimmerei:'dach',dach:'dach',bau:'dach',kfz:'kfz',metall:'kfz',friseur:'salon',fewo:'fewo',baecker:'back',fleischer:'laden'};
 const warte=ms=>new Promise(r=>setTimeout(r,ms));
 let raumAkt=szene.dataset.start,raumNr=0;
 const raumBild=r=>{let p=szene.querySelector(`.raum[data-r="${r}"]`);if(!p){p=document.createElement('picture');p.className='raum';p.dataset.r=r;p.innerHTML=`<source media="(max-width:860px)" srcset="${RB}${r}-h.webp"><img src="${RB}${r}.webp" alt="">`;szene.querySelector('.klapp').before(p)}return p.querySelector('img').decode().then(()=>p,()=>p)};
@@ -26,7 +26,7 @@ const zeig=async()=>{const v=voll();$('#adr').textContent=E.adresse(z.n.trim()||
  if(!ok){szene.classList.add('auf','da');await warte(schon?0:260);szene.classList.add('an');return}
  szene.classList.add('da');await warte(480);szene.classList.add('auf');await warte(1060);szene.classList.add('an')})();
 /* Zum Anfang tippt sich die Seite selbst vor, bis jemand ein Feld antippt */
-let demo=true,schritt=0;const VOR=(anp.dataset.berufe||'').split(' ').filter(Boolean),ORT=anp.dataset.ort||'';const REIHE=VOR.length?VOR:['tischler','friseur','kfz','fewo','dach'];
+let demo=true,schritt=0;const VOR=(anp.dataset.berufe||'').split(' ').filter(Boolean),ORT=anp.dataset.ort||'';const REIHE=VOR.length?VOR:['tischler','fleischer','friseur','kfz','baecker','fewo','dach'];
 const vor=async()=>{await warte(400);while(demo){const k=REIHE[schritt++%REIHE.length],B=E.G[k];z.g=k;z.n='';z.o=ORT||B.o;gE.value=k;oE.value=z.o;nE.value='';breiten();await zeig();await warte(600);
   for(let i=1;i<=B.n.length&&demo;i++){z.n=B.n.slice(0,i);nE.value=z.n;breit(nE);const v=voll();pc.zeig(v);$('#adr').textContent=E.adresse(z.n);await warte(55+Math.random()*50)}
   for(let t=0;t<42&&demo;t++)await warte(100);while(demo&&(document.hidden||scrollY>innerHeight))await warte(500);
@@ -51,7 +51,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(blatt.classList.con
 $('#farben').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;farbe[z.g]=c;$$('#farben button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));gr.zeig(voll());gross.style.setProperty('--c',c)};
 $$('.geraet button').forEach(b=>b.onclick=()=>{geraet=b.dataset.v;$$('.geraet button').forEach(x=>x.setAttribute('aria-pressed',x===b));gross.classList.toggle('tel',geraet==='tel');gr.zeig(voll(),{neu:true,balken:geraet==='pc'})});
 /* Gefällt mir */
-const blattZu=()=>{blatt.classList.remove('auf');schatten.classList.remove('auf');blatt.inert=true};const PREIS=()=>z.g==='baecker'?'Websites gibt es bei mir ab 490 €. Was eine wie diese für Sie kostet, bekommen Sie schriftlich, bevor es losgeht.':z.g==='fewo'?'Website mit Kalender, Anfragen und Gästemappe: 590 € für die Einrichtung, dann 29 € im Monat.':'Eine Website wie diese gibt es ab 490 €. Den festen Preis bekommen Sie schriftlich, bevor es losgeht.';
+const blattZu=()=>{blatt.classList.remove('auf');schatten.classList.remove('auf');blatt.inert=true};const PREIS=()=>z.g==='baecker'||z.g==='fleischer'?'Websites gibt es bei mir ab 490 €. Was eine wie diese für Sie kostet, bekommen Sie schriftlich, bevor es losgeht.':z.g==='fewo'?'Website mit Kalender, Anfragen und Gästemappe: 590 € für die Einrichtung, dann 29 € im Monat.':'Eine Website wie diese gibt es ab 490 €. Den festen Preis bekommen Sie schriftlich, bevor es losgeht.';
 $('#mag').onclick=()=>{$('#bpreis').textContent=PREIS();blatt.inert=false;blatt.classList.add('auf');schatten.classList.add('auf');setTimeout(()=>$('#b-name')?.focus({preventScroll:true}),500)};schatten.onclick=blattZu;
 const link=()=>WURZEL+'entwurf'+ENDE+'#e='+E.packe(voll());
 $('#bform').onsubmit=async e=>{e.preventDefault();const f=$('#bfehler'),n=$('#b-name').value.trim(),k=$('#b-kontakt').value.trim(),web=$('#b-web').value.trim(),mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(k),tel=k.replace(/\D/g,'').length>=6;f.textContent='';
