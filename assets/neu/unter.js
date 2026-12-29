@@ -21,7 +21,7 @@ function rechne(){laeuft=0;
 addEventListener('scroll',()=>{if(!laeuft){laeuft=1;requestAnimationFrame(rechne)}},{passive:true});addEventListener('resize',rechne);rechne();
 const uhr=$('#uhr');if(uhr){let s=24;setInterval(()=>{s++;uhr.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}
 /* Formulare als Satz: Felder so breit wie ihr Inhalt, Versand über Web3Forms */
-const SCHLUESSEL='WEB3FORMS_KEY';/* bis der echte Schlüssel da ist, öffnet sich das Mailprogramm */
+const SCHLUESSEL='79f24108-c318-4c63-912d-5c225d049efa';/* Web3Forms, darf öffentlich sein */
 const cx=document.createElement('canvas').getContext('2d');const breit=e=>{e.style.fontSize='';const s=getComputedStyle(e);cx.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;const sel=e.tagName==='SELECT',t=sel?e.selectedOptions[0].text:e.value||e.placeholder,g=parseFloat(s.fontSize),w=Math.ceil(cx.measureText(t).width+(parseFloat(s.letterSpacing)||0)*t.length+(sel?g*1.05:8)+4),platz=e.closest('.e-satz').clientWidth-(sel?g*.4:0);if(w>platz)e.style.fontSize=Math.max(.6,platz/w*.98).toFixed(3)+'em';e.style.width=Math.min(w,platz)+'px'};
 const L=$$('.e-satz input,.e-satz select');if(L.length){const alle=()=>L.forEach(breit);document.fonts?.ready.then(alle);addEventListener('resize',alle);alle();L.forEach(x=>x.addEventListener('input',()=>{breit(x);x.classList.toggle('voll',x.value.trim().length>1);const f=x.closest('form').querySelector('.e-fehler');if(f)f.textContent=''}))}
 const MAIL=/^\S+@\S+\.\S+$/;
