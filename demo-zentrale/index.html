@@ -121,7 +121,7 @@ nav{position:fixed;z-index:8;left:0;right:0;bottom:0;background:#fff;justify-con
 nav a{color:var(--ink);flex-direction:column;font-size:13px;gap:2px;justify-content:center;min-height:52px;flex:1}
 nav svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body{padding-bottom:64px}#mel{bottom:80px}
-.buehne:after{background:linear-gradient(#1c100966,#1c100926 30%,#1c1009d9 78%)}
+.buehne:after,[data-b=fr] .buehne:after{background:linear-gradient(#1c100966,#1c100926 30%,#1c1009d9 78%)}[data-b=fr] .buehne:after{background:linear-gradient(#1c100973,#1c100926 28%,#1c1009d1 62%,#1c1009f2)}
 .start picture img{object-position:50% 40%}.start .g{min-height:min(600px,82vh);padding-bottom:36px}
 .anf,.anf.vier{grid-template-columns:minmax(0,1fr);gap:18px}.auf .frisch{width:84px}.anf .frisch{border-radius:16px;font-size:26px}.det>.frisch{min-height:120px;font-size:44px}.probe .kn{width:100%}.probe .kn+.kn{margin:8px 0 0}.anf button{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:center}
 .anf img{border-radius:16px}.anf b{margin:0 0 3px;font-size:19px}
@@ -390,5 +390,5 @@ const E=location.hash.match(/^#(ti|ba|fl|fr|kf|fe)(?:-(nur|fenster))?$/),art=E&&
 if(E)S.wer=E[1];if(art){document.body.classList.add(art);document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l){e.preventDefault();$(l.hash.slice(1)).scrollIntoView({behavior:'smooth'})}if(e.target.closest('.ruf a')){e.preventDefault();sag({zentrale:'anfrage',wer:S.wer})}});
  addEventListener('message',e=>{const d=e.data||{};if(e.source!==parent||!d.zentrale)return;if(d.zentrale==='zeig'&&B[d.wer]){S.wer=d.wer;malen()}if(d.zentrale==='kunde'&&B[d.wer]){S.wer=d.wer;ankommen(String(d.name).slice(0,30),String(d.wunsch).slice(0,44));malen()}});
  if(art==='nur')new ResizeObserver(()=>sag({zentrale:'hoehe',h:$('anfragen').offsetHeight})).observe($('anfragen'))}
-malen();if(art)sag({zentrale:'da'});if(hot?.ready)hot.ready(los);
+malen();{const n=document.querySelector(`#wahl [data-wer=${S.wer}]`);$('wahl').scrollLeft=n.offsetLeft-($('wahl').clientWidth-n.offsetWidth)/2};if(art)sag({zentrale:'da'});if(hot?.ready)hot.ready(los);
 }</script></body></html>

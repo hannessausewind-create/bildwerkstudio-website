@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="/assets/neu/entwurf.css">
 <noscript><style>.zeig{opacity:1!important;transform:none!important}</style></noscript>
 <style>
+html{overflow-x:clip}
 section>header{position:absolute!important;left:0;right:0;top:0;z-index:9}
 .zw{font-size:18px;font-weight:600;border-bottom:2px solid #2a211866;padding-bottom:3px}
 /* Startbild: das Programm selbst. Alle Maße hängen an --e, damit es auf jedem Bildschirm gleich sitzt */
@@ -68,7 +69,7 @@ section>header{position:absolute!important;left:0;right:0;top:0;z-index:9}
 /* Für jeden Betrieb */
 .bf .kopf{margin-bottom:30px}.bf .kopf p{font-size:18px;color:#2a2118;max-width:24em;line-height:1.5}
 .arten{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.arten button{border:0;border-radius:99px;background:#f3efe7;color:#2a2118;height:48px;padding:0 22px;font:600 17px IS,sans-serif;cursor:pointer;transition:background .3s,color .3s}.arten button[aria-pressed=true]{background:#2a2118;color:#fff}
-.fen{position:relative;aspect-ratio:1240/690;border-radius:20px;overflow:hidden;background:#f3efe7;box-shadow:0 30px 80px #3a281833,0 0 0 1px #3a28181a}.fen>img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .6s}.fen>img.an{opacity:1}
+.fen{position:relative;aspect-ratio:1240/690;border-radius:20px;overflow:hidden;background:#f3efe7;box-shadow:0 30px 80px #3a281833,0 0 0 1px #3a28181a}.fen img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .6s}.fen img.an{opacity:1}
 .fen button{position:absolute;inset:0;border:0;background:linear-gradient(#0000 74%,#1a120a59);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 30px;font:600 18px IS,sans-serif}.fen button span{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:99px;background:#fff;color:#2a2118;box-shadow:0 10px 30px #1a120a40}.fen svg{width:16px;height:16px}
 .unter{display:none;border:0;padding:0 26px;font:600 17px IS,sans-serif;cursor:pointer}.bf+.sek{padding-top:0}.bf .dazu{margin-top:28px;font-size:17px;max-width:none;color:#2a2118}.bf .dazu a{text-decoration:underline;text-underline-offset:4px}
 /* Anfrage */
@@ -90,6 +91,8 @@ section>header{position:absolute!important;left:0;right:0;top:0;z-index:9}
  .bz-ende .a-in{height:auto;padding-top:64px}.bz-ende h2{font-size:clamp(31px,9vw,46px)}
  .gross .g-leiste{order:-1;flex-wrap:nowrap;padding:max(6px,env(safe-area-inset-top,0px)) 12px 6px 14px;transform:translateY(-100%)}.gross .g-leiste p{order:0;flex:1;text-align:left;font-size:14px}.gross .g-leiste .pille{height:40px}.gross .g-name{inset:92px 0 0}
 }
+/* Handy quer */
+@media(max-width:960px) and (max-height:480px) and (orientation:landscape){.bh{--e:.92px;height:auto}.bh h1{font-size:min(5.6vw,46px);padding-top:84px}.bh .p{font-size:17px;margin:10px auto 16px;max-width:none}.bh .kns .pille{width:auto;height:48px;gap:14px}.bd{grid-template-columns:repeat(3,1fr);--m:min(27vw/300,.9px)}.bd>div{padding-top:40px}.bd h2{font-size:4.2vw;margin-bottom:22px}.bd>div .hy,.bd>div:nth-child(3) .hy{height:calc(var(--m)*470)}.fen{width:220px}}
 </style>
 </head>
 <body>
@@ -113,7 +116,7 @@ section>header{position:absolute!important;left:0;right:0;top:0;z-index:9}
 
 <section class="sek weiss bf" id="betriebe"><div class="inner"><div class="kopf zeig"><h2>Passend zu Ihrem Betrieb.</h2><p>Farben, Wörter und Funktionen passen zu dem, was Sie machen.</p></div>
 <div class="arten zeig" id="wahl" role="group" aria-label="Betrieb wählen"><button type="button" data-k="ti">Tischlerei</button><button type="button" data-k="ba">Bäckerei</button><button type="button" data-k="fl">Fleischerei</button><button type="button" data-k="fr">Friseur</button><button type="button" data-k="kf">Autowerkstatt</button><button type="button" data-k="fe">Ferienhaus</button></div>
-<div class="fen zeig" id="fen"><button type="button" data-auf><span>Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
+<div class="fen zeig" id="fen"><picture><source media="(max-width:860px)" srcset="/assets/neu/zentrale/ti-h.webp"><img class="an" src="/assets/neu/zentrale/ti-l.webp" alt="Beispiel: Astwerk Tischlerei" loading="lazy"></picture><button type="button" data-auf><span>Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
 <button class="pille voll unter" type="button" data-auf data-b>Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><p class="dazu zeig">Auf Wunsch dazu: eine <a href="/website-fleischerei#mittagskarte">Mittagskarte zum Antippen</a>, Erinnerungen für Ihre Kunden, Angebote oder Gutscheine.</p></div></section>
 
 <section class="sek weiss"><div class="inner"><div class="kopf zeig"><h2>Kurz gefragt.</h2></div><div class="fragen zeig">
@@ -161,7 +164,7 @@ const wenn=(e,f,t)=>new IntersectionObserver((x,o)=>{if(x.some(y=>y.isIntersecti
 if(klein()){wenn(d1.querySelector('.hy'),eins,.45);wenn(d2.querySelector('.hy'),zwei,.45);wenn(d3.querySelector('.hy'),drei,.45)}else wenn($('#so'),async()=>{await eins();await warte(250);await zwei();await warte(300);drei()},.4);
 /* Betrieb wählen */
 const fen=$('#fen');let raus=false;
-function setze(k){wer=k;$$('#wahl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=new Image();i.alt='Beispiel: '+B[k][1];i.src=Z+k+(klein()?'-h':'-l')+'.webp';i.decode().catch(()=>{}).then(()=>{if(wer!==k)return;fen.insertBefore(i,fen.lastElementChild);void i.offsetWidth;i.classList.add('an');setTimeout(()=>fen.querySelectorAll('img').forEach(x=>{if(x!==i&&wer===k)x.remove()}),700)});$('.bz-ende .e-glas').style.setProperty('--foto',`url(${DEMO}${B[k][2]}.webp)`)}
+function setze(k){wer=k;$$('#wahl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=new Image();i.alt='Beispiel: '+B[k][1];i.src=Z+k+(klein()?'-h':'-l')+'.webp';i.decode().catch(()=>{}).then(()=>{if(wer!==k)return;fen.insertBefore(i,fen.lastElementChild);void i.offsetWidth;i.classList.add('an');setTimeout(()=>fen.querySelectorAll('img').forEach(x=>{if(x!==i&&wer===k)(x.closest('picture')||x).remove()}),700)});$('.bz-ende .e-glas').style.setProperty('--foto',`url(${DEMO}${B[k][2]}.webp)`)}
 $('#wahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;setze(b.dataset.k);if(klein())$('#wahl').scrollTo({left:b.offsetLeft-(innerWidth-b.offsetWidth)/2,behavior:'smooth'})};
 /* Großansicht */
 const G=$('#gross');let gf=null;
@@ -174,7 +177,7 @@ $('#zu').onclick=zurueck;addEventListener('popstate',zu);addEventListener('keydo
 const anfragen=()=>{zurueck();setTimeout(()=>{$('#anfrage').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#e-name').focus({preventScroll:true}),900)},120)};$('#will').onclick=anfragen;
 addEventListener('message',e=>{const d=e.data||{};if(gf&&e.source===gf.contentWindow){if(d.zentrale==='da')setTimeout(()=>gf?.classList.add('da'),650);if(d.zentrale==='anfrage')anfragen()}});
 /* Ankommen mit Beruf oder gleich im Beispiel: /betriebszentrale#fleischerei, #ausprobieren */
-const H={tischlerei:'ti',baeckerei:'ba',fleischerei:'fl',friseur:'fr',autowerkstatt:'kf',ferienhaus:'fe'}[location.hash.slice(1)];setze(H||'ti');if(H)addEventListener('load',()=>$('#betriebe').scrollIntoView());
+const H={tischlerei:'ti',baeckerei:'ba',fleischerei:'fl',friseur:'fr',autowerkstatt:'kf',ferienhaus:'fe'}[location.hash.slice(1)];if(H)setze(H);else $('#wahl [data-k=ti]').setAttribute('aria-pressed','true');if(H)addEventListener('load',()=>$('#betriebe').scrollIntoView());
 if(location.hash==='#ausprobieren')setTimeout(auf,500);
 }</script>
 </body>
