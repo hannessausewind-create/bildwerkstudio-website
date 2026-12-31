@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://bildwerkstudio.com/assets/neu/zentrale/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Laptop auf einer Werkbank zeigt die Betriebszentrale">
+<meta property="og:image:alt" content="Programm am Computer und am Handy: Anfragen, Termine und Aufträge eines Betriebs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Betriebszentrale: Anfragen, Termine, Website | Bildwerk">
 <meta name="twitter:description" content="Anfragen, Termine, Aufträge und Website Ihres Betriebs an einem Ort, am Computer und am Handy. Mit Beispiel zum Ausprobieren, ohne Anmeldung.">
@@ -33,71 +33,88 @@
 <link rel="stylesheet" href="/assets/neu/entwurf.css">
 <noscript><style>.zeig{opacity:1!important;transform:none!important}</style></noscript>
 <style>
-/* Startbild: im Laptop läuft das Beispiel durch */
-.lauf{position:absolute;inset:0;overflow:hidden;background:#fff;opacity:0;transition:opacity .7s}.lauf.an{opacity:1}
-.lauf img{display:block;width:100%;height:auto;transform:translateY(calc(var(--y,0)*-1%));transition:transform 1.5s cubic-bezier(.6,0,.2,1)}
-.bz .a-satz .luecke{text-wrap:balance}.bz .a-satz .luecke .s{display:inline-block!important}
-/* Ihr Kunde schreibt */
-.kd .kopf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 60px;align-items:end;margin-bottom:44px}.kd .kopf p{max-width:none;font-size:18px;line-height:1.5;color:var(--ink)}
-.kd-b{position:relative;padding-right:20.5%}
-.kd-s{position:relative;border:10px solid #0d0a08;border-radius:12px;overflow:hidden;background:#fff;height:calc(var(--h,680px)*var(--s,.8) + 20px);transition:height .4s;box-shadow:0 26px 60px #2a211840}
-.kd-s iframe{position:absolute;left:0;top:0;width:1200px;height:var(--h,680px);border:0;transform:scale(var(--s,.8));transform-origin:0 0;pointer-events:none}
-.kd-s button{position:absolute;inset:0;border:0;background:none;cursor:pointer}
-.kd-t{position:absolute;right:0;bottom:-46px;width:292px;background:#fff;color:var(--ink);border:8px solid #0d0a08;border-radius:38px;padding:26px 20px 22px;box-shadow:0 26px 60px #2a211859}
-.kd-t h3{font-size:16px;font-weight:600;color:var(--mute);margin-bottom:12px}
-.kd-t .w{font-size:23px;font-weight:600;letter-spacing:-.025em;line-height:1.5}
-.kd-t :is(input,textarea){font:inherit;letter-spacing:inherit;color:inherit;width:100%;background:none;border:0;border-bottom:3px solid rgba(42,33,24,.32);border-radius:0;padding:0 2px;line-height:1.35;display:block;resize:none;overflow:hidden}
-.kd-t :is(input,textarea):focus{outline:0;border-color:var(--ink)}.kd-t ::placeholder{color:rgba(42,33,24,.55);opacity:1}
-.kd-t .pille{width:100%;height:50px;justify-content:center;margin-top:20px;border:0;font:600 16px IS,sans-serif;cursor:pointer;background:var(--f,var(--ink))}.kd-t .pille:hover{background:var(--f,var(--ink));filter:brightness(1.12)}
-.kd-t .ok{font-size:23px;font-weight:600;letter-spacing:-.025em;line-height:1.3}.kd-t .ok+button{border:0;background:none;font:600 16px IS,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:5px;padding:12px 0;margin-top:10px;cursor:pointer}
-.kd-u{margin-top:84px;font-size:17px;max-width:46ch}
-/* Handy */
-.hd{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(40px,8vw,130px);align-items:center}
-.hd-t{border:9px solid #0d0a08;border-radius:46px;overflow:hidden;background:#0d0a08;box-shadow:0 30px 70px #2a21183d}.hd-t img{display:block;width:100%;height:auto;border-radius:36px;transition:opacity .4s}
-.hd h2{margin-bottom:34px}.hd .zeilen li{grid-template-columns:minmax(0,1fr);gap:6px;padding:20px 0}.hd .zeilen h3{font-size:clamp(21px,1.9vw,27px);letter-spacing:-.025em;line-height:1.2}.hd .zeilen p{color:var(--mute)}
-.hd .dazu-z{margin-top:26px;font-size:17px;max-width:46ch}.hd .dazu-z a{text-decoration:underline;text-underline-offset:4px}
+section>header{position:absolute!important;left:0;right:0;top:0;z-index:9}
+.zw{font-size:18px;font-weight:600;border-bottom:2px solid #2a211866;padding-bottom:3px}
+/* Startbild: das Programm selbst. Alle Maße hängen an --e, damit es auf jedem Bildschirm gleich sitzt */
+.bh{--e:clamp(.62px,min(100vw/1440,100svh/880),1.7px);position:relative;height:min(100svh,calc(var(--e)*960));min-height:540px;background:#f3efe7;overflow:hidden;text-align:center}
+.bh h1{font-size:calc(var(--e)*88);font-weight:600;letter-spacing:-.05em;line-height:1;margin:0;padding-top:calc(var(--e)*132);max-width:none}
+.bh .p{font-size:clamp(17px,calc(var(--e)*23),32px);line-height:1.45;margin:calc(var(--e)*22) auto calc(var(--e)*28);max-width:none;color:#2a2118}
+.bh .kns{display:flex;gap:26px;align-items:center;justify-content:center}.bh .kns .pille{border:0;height:clamp(46px,calc(var(--e)*56),68px);padding:0 28px;font:600 clamp(16px,calc(var(--e)*18),22px) IS,sans-serif;cursor:pointer}
+.bh .zusammen{position:absolute;left:50%;top:calc(var(--e)*432);width:calc(var(--e)*1272);margin-left:calc(var(--e)*-636);bottom:0;cursor:pointer}
+.pro{position:absolute;left:0;top:0;width:calc(var(--e)*1090);height:calc(var(--e)*700);box-sizing:border-box;background:#fff;border-radius:calc(var(--e)*20);padding:calc(var(--e)*38) calc(var(--e)*150) 0 calc(var(--e)*44);box-shadow:0 40px 90px #3a281838,0 4px 14px #3a28181a;text-align:left;animation:hoch 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hoch{from{transform:translateY(60px);opacity:0}}
+.pro .kz{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:calc(var(--e)*34)}.pro .gm{font-size:calc(var(--e)*44);font-weight:600;letter-spacing:-.045em;line-height:1;margin:0;max-width:none}.pro small{font-size:calc(var(--e)*19);color:#75685a}
+.sp{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:calc(var(--e)*48);transition:opacity .4s}.sp.weg{opacity:0}.sp h2{font-size:calc(var(--e)*22);font-weight:600;letter-spacing:-.03em;line-height:1.3;margin:0;padding-bottom:calc(var(--e)*16);max-width:none}
+.sp ul{list-style:none;margin:0;padding:0}.sp li{height:calc(var(--e)*92);border-top:1px solid #e8e0d5;display:grid;align-content:center;box-sizing:border-box;overflow:hidden;transition:height .6s cubic-bezier(.4,0,.2,1),opacity .45s,background 1.2s,border-color .6s}.sp li.zu{height:0;opacity:0;border-color:#0000}.sp li.neu{background:#f6dfd2}
+.sp b{font-size:calc(var(--e)*20);font-weight:600;letter-spacing:-.025em;line-height:1.2}.sp span{font-size:calc(var(--e)*16);color:#75685a;line-height:1.35}
+.sp .f li{grid-template-columns:calc(var(--e)*66) 1fr;column-gap:calc(var(--e)*18)}.sp .f img{width:calc(var(--e)*66);height:calc(var(--e)*66);border-radius:calc(var(--e)*12);object-fit:cover;grid-row:1/3}.sp .f b{align-self:end}.sp .t li{grid-template-columns:calc(var(--e)*76) 1fr;margin:0 calc(var(--e)*-10);padding:0 calc(var(--e)*10)}.sp em{grid-row:1/3;font-style:normal;font-weight:600;font-size:calc(var(--e)*18);color:#a8492a;padding-top:calc(var(--e)*2)}
+.sp i{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--e)*5);margin-top:calc(var(--e)*9)}.sp u{height:calc(var(--e)*6);border-radius:9px;background:#e8e0d5}.sp u.v{background:#a8492a}
+/* Handy: eine Einheit --m ist ein Dreihundertstel seiner Breite */
+.hy{width:calc(var(--m)*300);height:calc(var(--m)*620);box-sizing:border-box;border:calc(var(--m)*10) solid #0d0a08;border-radius:calc(var(--m)*47);background:#fff;overflow:hidden;box-shadow:0 34px 80px #2a180c59;text-align:left;color:#2a2118}
+.o{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--m)*12) calc(var(--m)*24) 0;font-size:calc(var(--m)*14);font-weight:600;line-height:1.4}.o i{width:calc(var(--m)*78);height:calc(var(--m)*22);border-radius:99px;background:#0d0a08}.o em{width:calc(var(--m)*24);height:calc(var(--m)*11);border:2px solid #2a2118;border-radius:4px;box-sizing:border-box;background:linear-gradient(90deg,#2a2118 70%,#fff 0)}
+.hy .i{padding:calc(var(--m)*22) calc(var(--m)*18) 0}.hy .g{display:block;font-size:calc(var(--m)*25);font-weight:600;letter-spacing:-.045em;line-height:1.05;margin-bottom:calc(var(--m)*15)}.hy .g.pk::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#a8492a;margin-right:.34em;vertical-align:.12em}
+.hy .i img{width:100%;height:calc(var(--m)*142);object-fit:cover;border-radius:calc(var(--m)*14);display:block}.hy .m{display:block;font-size:calc(var(--m)*22);font-weight:600;letter-spacing:-.035em;line-height:1.2;margin-top:calc(var(--m)*14)}.hy .s{display:block;font-size:calc(var(--m)*15.5);color:#75685a;line-height:1.4}
+.kn{display:grid;place-items:center;height:calc(var(--m)*50);border-radius:99px;background:#2a2118;color:#fff;font-size:calc(var(--m)*16.5);font-weight:600;text-decoration:none;margin-top:calc(var(--m)*18);position:relative;transition:background .4s,scale .18s}.kn.r{background:#a8492a}.kn.l{background:#f3efe7;color:#2a2118;margin-top:calc(var(--m)*9)}.kn.druck{scale:.95}.kn.ok{background:#4c5b39}
+.kn::after{content:"";position:absolute;right:calc(var(--m)*22);top:calc(var(--m)*16);width:calc(var(--m)*40);height:calc(var(--m)*40);border-radius:50%;background:#2a211830;border:2px solid #fff;opacity:0;scale:1.6;transition:opacity .25s,scale .25s}.kn.finger::after{opacity:1;scale:1}
+.anf{display:block;animation:rein .7s cubic-bezier(.2,.9,.25,1) both}@keyframes rein{from{transform:translateY(calc(var(--m)*-40)) scale(.96);opacity:0}}
+.bh .hy{--m:calc(var(--e)*.953);position:absolute;right:0;top:calc(var(--e)*-34);animation:hoch 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.pro>.o{display:none}
+/* So geht das: drei Felder, drei Handys */
+.bd{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;--m:clamp(.74px,min(20.7vw,50svh)/300,1.42px)}.bd>div{overflow:hidden;padding:clamp(56px,7vw,112px) 0 0;height:calc(clamp(56px,7vw,112px) + min(4.4vw,84px) + 44px + var(--m)*552);box-sizing:border-box}
+.bd>div:nth-child(1){background:#f3efe7}.bd>div:nth-child(2){background:#e3cdb9}.bd>div:nth-child(3){background:#a8492a;color:#fff}.bd h2{font-size:min(4.35vw,84px);font-weight:600;letter-spacing:-.05em;line-height:1;margin:0 0 44px;max-width:none;white-space:nowrap}.bd .hy{margin:0 auto}
+.tx{font-size:calc(var(--m)*16.5);line-height:1.35;margin:calc(var(--m)*14) 0 0;padding-bottom:calc(var(--m)*11);border-bottom:1.5px solid #d9cfc2;max-width:none;color:#2a2118;text-wrap:balance}.tx i{font-style:normal;opacity:0}.tx i.da{opacity:1}
+.tag{list-style:none;margin:0;padding:0}.tag li{display:grid;grid-template-columns:calc(var(--m)*64) 1fr;align-content:center;height:calc(var(--m)*78);padding:0 calc(var(--m)*11);margin:0 calc(var(--m)*-11);border-radius:calc(var(--m)*15);box-sizing:border-box;overflow:hidden;transition:height .6s cubic-bezier(.4,0,.2,1),opacity .5s}.tag li.zu{height:0;opacity:0}.tag em{grid-row:1/3;font-style:normal;font-weight:600;font-size:calc(var(--m)*15.5);padding-top:calc(var(--m)*2)}.tag b{font-size:calc(var(--m)*18.5);font-weight:600;letter-spacing:-.03em;line-height:1.25}.tag span{font-size:calc(var(--m)*15);color:#75685a}.tag .an{background:#a8492a;color:#fff}.tag .an span{color:#fff}
+.best{font-size:calc(var(--m)*15);line-height:1.4;color:#75685a;margin:calc(var(--m)*16) 0 0;padding-top:calc(var(--m)*14);border-top:1px solid #e8e0d5;transition:opacity .6s}.vor .best{opacity:0}
+/* Für jeden Betrieb */
+.bf .kopf{margin-bottom:30px}.bf .kopf p{font-size:18px;color:#2a2118;max-width:24em;line-height:1.5}
+.arten{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.arten button{border:0;border-radius:99px;background:#f3efe7;color:#2a2118;height:48px;padding:0 22px;font:600 17px IS,sans-serif;cursor:pointer;transition:background .3s,color .3s}.arten button[aria-pressed=true]{background:#2a2118;color:#fff}
+.fen{position:relative;aspect-ratio:1240/690;border-radius:20px;overflow:hidden;background:#f3efe7;box-shadow:0 30px 80px #3a281833,0 0 0 1px #3a28181a}.fen>img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .6s}.fen>img.an{opacity:1}
+.fen button{position:absolute;inset:0;border:0;background:linear-gradient(#0000 74%,#1a120a59);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 30px;font:600 18px IS,sans-serif}.fen button span{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 28px;border-radius:99px;background:#fff;color:#2a2118;box-shadow:0 10px 30px #1a120a40}.fen svg{width:16px;height:16px}
+.unter{display:none;border:0;padding:0 26px;font:600 17px IS,sans-serif;cursor:pointer}.bf+.sek{padding-top:0}.bf .dazu{margin-top:28px;font-size:17px;max-width:none;color:#2a2118}.bf .dazu a{text-decoration:underline;text-underline-offset:4px}
 /* Anfrage */
 .bz-ende .a-in{top:0;height:calc(var(--h)*.93 - var(--ih)*.175)}
 .bz-ende h2{font-size:clamp(32px,min(var(--tw)/10.5,6.8svh),58px);line-height:1.04;letter-spacing:-.045em;margin:0}
 .bz-ende .e-glas::before{background-image:var(--foto,url(/demo-zentrale/ti-start.webp))}
 @media(min-width:861px){.bz-ende .raum img{-webkit-mask-image:linear-gradient(#0000,#000 24%);mask-image:linear-gradient(#0000,#000 24%)}}
-@media(min-width:861px) and (max-width:1000px){.bz .a-zweit{display:none}}
 /* Großansicht */
 .gross .g-schirm iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .4s}.gross .g-schirm iframe.da{opacity:1}
 @media(max-width:860px){
- .bz .a-titel h1{font-size:clamp(33px,10.4vw,60px)}
- .kd .kopf{grid-template-columns:minmax(0,1fr);margin-bottom:26px}.kd-b{padding:0;display:flex;flex-direction:column-reverse;gap:22px}
- .kd-t{position:static;width:min(310px,100%);margin:0 auto}
- .kd-s{border-width:6px;border-radius:14px;height:calc(var(--h,560px) + 12px);scroll-margin-top:16px}.kd-s iframe{width:100%;transform:none}.kd-u{margin-top:26px}
- .hd{grid-template-columns:minmax(0,1fr);gap:44px}.hd-t{width:min(290px,78vw);margin:0 auto;border-radius:42px}.hd-t img{border-radius:33px}.hd>div:last-child{order:-1}
+ .bh{--e:min(100vw/390,1.5px);height:auto;min-height:0;padding:0 20px}.bh h1{font-size:clamp(36px,11vw,78px);line-height:1.02;padding-top:104px;text-wrap:balance}.bh .p{font-size:clamp(17px,4.7vw,24px);margin:16px auto 22px;max-width:23em;text-wrap:balance}.bh .kns .pille{width:100%;max-width:440px;height:54px;font-size:17px;justify-content:space-between}.bh .zw{display:none}
+ /* Am Handy steckt das Programm im Handy */
+ .bh .hy{display:none}.bh .zusammen{--m:calc(var(--e)*1);position:relative;left:auto;top:auto;width:calc(var(--e)*300);margin:34px auto 0;height:calc(var(--e)*500);overflow:visible}
+ .pro{--m:calc(var(--e)*1);width:100%;height:calc(var(--e)*620);border:calc(var(--e)*10) solid #0d0a08;border-radius:calc(var(--e)*47);padding:0;overflow:hidden}.pro>.o{display:flex}.pro .kz{padding:calc(var(--e)*20) calc(var(--e)*18) 0;margin-bottom:calc(var(--e)*18)}.pro small{display:none}.pro .gm{font-size:calc(var(--e)*20.8);white-space:nowrap}
+ .sp{display:block;padding:0 calc(var(--e)*18)}.sp>div:nth-child(3){display:none}.sp h2{font-size:calc(var(--e)*16);padding-bottom:calc(var(--e)*8)}.sp>div+div{margin-top:calc(var(--e)*16)}.sp li{height:calc(var(--e)*62)}.sp .f li{grid-template-columns:calc(var(--e)*46) 1fr;column-gap:calc(var(--e)*12)}.sp .f img{width:calc(var(--e)*46);height:calc(var(--e)*46);border-radius:calc(var(--e)*10)}.sp b{font-size:calc(var(--e)*16.5)}.sp span{font-size:calc(var(--e)*14)}.sp em{font-size:calc(var(--e)*15)}.sp .t li{grid-template-columns:calc(var(--e)*62) 1fr}
+ .bd{grid-template-columns:1fr;--m:min(100vw/390*.93,1.4px)}.bd>div{height:auto;padding-top:56px}.bd h2{font-size:clamp(38px,11.6vw,80px);margin-bottom:28px}.bd .hy{height:calc(var(--m)*470);border-bottom:0;border-radius:calc(var(--m)*47) calc(var(--m)*47) 0 0;box-shadow:0 0 60px #2a180c40}.bd>div:nth-child(3) .hy{height:calc(var(--m)*430)}
+ .arten{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 22px;padding:0 20px;scrollbar-width:none}.arten button{flex:none;height:46px;padding:0 18px;font-size:16px}.arten::-webkit-scrollbar{display:none}
+ .fen{aspect-ratio:600/1231;width:min(300px,82%);margin:0 auto;border:9px solid #0d0a08;border-radius:44px;box-shadow:0 26px 60px #3a28183d}.fen button{background:none}.fen button span{display:none}.unter{display:flex!important;width:100%;max-width:440px;margin:26px auto 0;height:54px;justify-content:space-between}
  .bz-ende .a-in{height:auto;padding-top:64px}.bz-ende h2{font-size:clamp(31px,9vw,46px)}
  .gross .g-leiste{order:-1;flex-wrap:nowrap;padding:max(6px,env(safe-area-inset-top,0px)) 12px 6px 14px;transform:translateY(-100%)}.gross .g-leiste p{order:0;flex:1;text-align:left;font-size:14px}.gross .g-leiste .pille{height:40px}.gross .g-name{inset:92px 0 0}
 }
 </style>
 </head>
 <body>
-<div class="anp bz" id="oben-b"><header><div class="kopfzeile">
+<section class="bh" id="oben-b"><header><div class="kopfzeile">
   <a class="logo" href="/"><img src="/assets/neu/img/logo.svg" alt="" width="34" height="34">Bildwerk<em>Studio</em></a>
   <nav id="nav"><a href="/leistungen">Leistungen</a><a href="/beispiele">Beispiele</a><a href="/ablauf">Ablauf</a><a href="/ueber-mich">Über mich</a></nav>
   <div class="rechts"><button class="menue" id="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button><a class="pille voll" href="#anfrage">Anfragen</a></div>
 </div></header>
-<div class="a-szene da an" id="buehne"><picture class="raum an" data-r="back"><source media="(max-width:860px)" srcset="/assets/neu/raum/back-h.webp"><img src="/assets/neu/raum/back.webp" alt="" fetchpriority="high"></picture>
- <div class="schirm"><span class="zeile-web"><b>Ihre Betriebszentrale</b></span><div class="hier" id="hier"><div class="lauf an"><picture><source media="(max-width:860px)" srcset="/assets/neu/zentrale/ba-lk.webp"><img src="/assets/neu/zentrale/ba-l.webp" alt="Beispiel einer Bäckerei: Begrüßung, neue Bestellungen und was heute ansteht"></picture></div></div></div>
- <button class="a-auf" type="button" data-auf aria-label="Beispiel groß öffnen"></button></div>
-<main class="a-in">
- <div class="a-titel"><ol class="krumen" aria-label="Brotkrumen"><li><a href="/">Startseite</a></li><li aria-current="page">Betriebszentrale</li></ol><h1><span>Ihr Betrieb</span> <span>an einem Ort.</span></h1></div>
- <form class="a-satz" id="satz"><p class="luecke">Ich habe <span class="s"><select id="beruf" aria-label="Was für ein Betrieb?"><option value="ti">eine Tischlerei</option><option value="ba" selected>eine Bäckerei</option><option value="fl">eine Fleischerei</option><option value="fr">einen Friseursalon</option><option value="kf">eine Autowerkstatt</option><option value="fe">ein Ferienhaus</option><option value="x">einen anderen Betrieb</option></select></span> und will morgens sehen, was los ist.</p>
-  <div class="knoepfe"><button class="pille voll" type="submit">Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><a class="pille leer a-zweit" href="#anfrage">Für meinen Betrieb anfragen</a></div></form>
-</main></div>
+<h1>Ihr ganzer Betrieb auf einen Blick.</h1><p class="p">Ein eigenes Programm für Anfragen, Termine und Aufträge. Am Computer und am Handy.</p>
+<div class="kns"><button class="pille voll" type="button" data-auf>Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><a class="zw" href="#anfrage">Für mich anfragen</a></div>
+<div class="zusammen" id="bild" data-auf aria-hidden="true"><div class="pro" id="pro"><div class="o"><span>9:14</span><i></i><em></em></div><div class="kz"><p class="gm">Guten Morgen, Herr Berger.</p><small id="datum"></small></div><div class="sp" id="sp">
+<div><h2>Neue Anfragen</h2><ul class="f" id="la"><li><img src="/demo-zentrale/ti-1.webp" alt=""><b>Arbeitsplatte</b><span>Frau Sommer, Stolpen</span></li><li><img src="/demo-zentrale/ti-2.webp" alt=""><b>Esstisch nach Foto</b><span>Familie Winkler, Pirna</span></li><li><img src="/demo-zentrale/ti-3.webp" alt=""><b>Gartenzaun</b><span>Herr Lehmann, Neustadt</span></li></ul></div>
+<div><h2>Heute</h2><ul class="t" id="lh"><li><em>8 Uhr</em><b>Aufmaß</b><span>Familie Busch</span></li><li><em>15 Uhr</em><b>Treppe</b><span>Hohnstein</span></li></ul></div>
+<div><h2>Aufträge</h2><ul class="a"><li><b>Haustür</b><span>Herr Beyer, in Arbeit</span><i><u class="v"></u><u class="v"></u><u></u></i></li><li><b>Drei Fenster</b><span>Frau Engel, fertig</span><i><u class="v"></u><u class="v"></u><u class="v"></u></i></li><li><b>Einbauregal</b><span>Frau Kunze, geplant</span><i><u class="v"></u><u></u><u></u></i></li></ul></div></div></div>
+<div class="hy"><div class="o"><span>9:14</span><i></i><em></em></div><div class="i"><b class="g pk">Neue Anfrage</b><span class="anf" id="karte"><img src="/demo-zentrale/ti-1.webp" alt=""><b class="m">Arbeitsplatte</b><span class="s">Frau Sommer, Stolpen</span><u class="kn r">Termin geben</u><u class="kn l">Antworten</u></span></div></div></div></section>
 
-<section class="sek weiss kd" id="kunde"><div class="inner"><div class="kopf zeig"><h2>Ihr Kunde schreibt. Sie sehen es sofort.</h2><p>Probieren Sie es aus: Namen eintragen, abschicken und zusehen, wie es ankommt.</p></div>
-<div class="kd-b zeig"><div class="kd-s" id="ks"><button type="button" data-auf aria-label="Beispiel groß öffnen"></button></div>
-<div class="kd-t"><h3 id="kfirma">Bäckerei Kornwerk</h3><form id="kform" novalidate><p class="w">Guten Tag, ich bin <input id="kn" aria-label="Name" placeholder="Ihr Name" maxlength="30" autocomplete="off" enterkeyhint="send"> und möchte <textarea id="kw" aria-label="Wunsch" rows="1" maxlength="44"></textarea></p><button class="pille voll" type="submit">Abschicken</button></form><div id="kok" role="status" hidden><p class="ok"></p><button type="button">Noch eine schreiben</button></div></div></div>
-<p class="kd-u zeig">Nur ein Beispiel: Es wird nichts verschickt und nichts gespeichert.</p></div></section>
+<section class="bd" id="so" aria-label="So geht das">
+<div id="d1"><h2>Kunde schreibt.</h2><div class="hy"><div class="o"><span>9:14</span><i></i><em></em></div><div class="i"><b class="g">Was sollen wir bauen?</b><img src="/demo-zentrale/ti-2.webp" alt="Foto eines Esstischs" loading="lazy"><p class="tx">So einen Esstisch, nur 40 cm länger.</p><p class="tx">Familie Winkler, Pirna</p><u class="kn">Abschicken</u></div></div></div>
+<div id="d2"><h2>Sie tippen.</h2><div class="hy"><div class="o"><span>9:14</span><i></i><em></em></div><div class="i"><b class="g pk">Neue Anfrage</b><span class="anf"><img src="/demo-zentrale/ti-2.webp" alt="" loading="lazy"><b class="m">Esstisch nach Foto</b><span class="s">Familie Winkler, Pirna</span><u class="kn r">Termin geben</u><u class="kn l">Antworten</u></span></div></div></div>
+<div id="d3"><h2>Termin steht.</h2><div class="hy"><div class="o"><span>9:15</span><i></i><em></em></div><div class="i"><b class="g">Donnerstag</b><ul class="tag"><li><em>8 Uhr</em><b>Aufmaß</b><span>Familie Busch</span></li><li class="an"><em>11 Uhr</em><b>Esstisch</b><span>Familie Winkler</span></li><li><em>15 Uhr</em><b>Treppe</b><span>Hohnstein</span></li></ul><p class="best">Familie Winkler hat eine Bestätigung bekommen.</p></div></div></div></section>
 
-<section class="sek"><div class="inner hd"><div class="hd-t zeig"><img id="hbild" src="/assets/neu/zentrale/ba-h.webp" width="600" height="1231" alt="Die Betriebszentrale am Handy" loading="lazy"></div>
-<div class="zeig"><h2>Das Handy genügt.</h2><ul class="zeilen"><li><h3>Anfragen kommen vollständig an</h3><p>Was, wie viel und für wann. Fotos und Maße sind gleich dabei.</p></li><li><h3>Sie wissen, was heute dran ist</h3><p>Alle Termine für den Tag, ohne Zettel.</p></li><li><h3>Jeder Auftrag hat seinen Stand</h3><p>Offen, in Arbeit oder fertig. Einmal tippen genügt.</p></li><li><h3>Ihre Website ändern Sie selbst</h3><p>Neue Öffnungszeiten oder Urlaub stehen sofort auf der Seite.</p></li></ul>
-<p class="dazu-z">Auf Wunsch dazu: eine <a href="/website-fleischerei#mittagskarte">Mittagskarte zum Antippen</a>, Erinnerungen für Ihre Kunden, Angebote oder Gutscheine.</p></div></div></section>
+<section class="sek weiss bf" id="betriebe"><div class="inner"><div class="kopf zeig"><h2>Passend zu Ihrem Betrieb.</h2><p>Farben, Wörter und Funktionen passen zu dem, was Sie machen.</p></div>
+<div class="arten zeig" id="wahl" role="group" aria-label="Betrieb wählen"><button type="button" data-k="ti">Tischlerei</button><button type="button" data-k="ba">Bäckerei</button><button type="button" data-k="fl">Fleischerei</button><button type="button" data-k="fr">Friseur</button><button type="button" data-k="kf">Autowerkstatt</button><button type="button" data-k="fe">Ferienhaus</button></div>
+<div class="fen zeig" id="fen"><button type="button" data-auf><span>Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
+<button class="pille voll unter" type="button" data-auf data-b>Ausprobieren <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><p class="dazu zeig">Auf Wunsch dazu: eine <a href="/website-fleischerei#mittagskarte">Mittagskarte zum Antippen</a>, Erinnerungen für Ihre Kunden, Angebote oder Gutscheine.</p></div></section>
 
 <section class="sek weiss"><div class="inner"><div class="kopf zeig"><h2>Kurz gefragt.</h2></div><div class="fragen zeig">
 <details><summary>Was kostet das?</summary><p>Das hängt davon ab, was Ihr Betrieb braucht. Was die Einrichtung und der Monat kosten, steht vorher schriftlich im Angebot.</p></details>
@@ -118,53 +135,46 @@
 <div class="gross" id="gross" role="dialog" aria-modal="true" aria-label="Betriebszentrale zum Ausprobieren" inert><div class="g-name" id="gname">Einen Moment.</div><div class="g-schirm" id="gs"></div><div class="g-leiste"><button class="g-zu" id="zu" type="button" aria-label="Zurück"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><p>Nur ein Beispiel.</p><button class="pille voll" id="will" type="button">Für mich anfragen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></div>
 <script src="/assets/neu/unter.js" defer></script>
 <script>{
-const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],DEMO='/demo-zentrale/',Z='/assets/neu/zentrale/',RB='/assets/neu/raum/';
-// Raum im Foto, Farbe, Name, Kundenwunsch, Höhe des langen Bildes und wo „Neue Anfragen“ und „Heute“ beginnen
-const B={ti:['werk','#a8492a','Astwerk Tischlerei','ein Regal für den Flur',1905,520,1249],ba:['back','#8a4513','Bäckerei Kornwerk','zwei Mischbrote für morgen',2079,640,1405],fl:['laden','#c3161c','Fleischerei Kesselwerk','ein Grillpaket für zehn Personen',2074,640,1395],
-fr:['salon','#8c5237','Haarwerk','die Haare schneiden lassen',1905,520,1249],kf:['kfz','#b8261d','Radwerk Autoservice','meine Bremsen prüfen lassen',2230,738,1486],fe:['fewo','#8a5a14','Haus am Felsen','ein Wochenende zu zweit buchen',1905,520,1249]};
-const warte=ms=>new Promise(r=>setTimeout(r,ms)),klein=()=>innerWidth<=860,sel=$('#beruf'),szene=$('#buehne'),hier=$('#hier');
-let wer='ba',selbst=true,lauf=0,raum='back',sicht=true;const post={};
-/* Das Auswahlfeld ist so breit wie sein Text */
-const cx=document.createElement('canvas').getContext('2d'),breit=()=>{sel.style.fontSize='';const s=getComputedStyle(sel),g=parseFloat(s.fontSize),t=sel.selectedOptions[0].text;cx.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;const w=Math.ceil(cx.measureText(t).width+(parseFloat(s.letterSpacing)||0)*t.length+g*.92+4),platz=sel.closest('.luecke').clientWidth;if(w>platz)sel.style.fontSize=(platz/w*.98).toFixed(3)+'em';sel.style.width=Math.min(w,platz)+'px'};
-document.fonts?.ready.then(breit);addEventListener('resize',breit);breit();
-const bild=(u,h)=>{const p=document.createElement('picture');p.innerHTML=`<source media="(max-width:860px)" srcset="${h}"><img src="${u}" alt="">`;return p.querySelector('img').decode().then(()=>p,()=>p)};
-const wechsel=async(eltern,neu,vor)=>{eltern.insertBefore(neu,vor||null);void neu.offsetWidth;neu.classList.add('an');await warte(950);[...eltern.children].filter(x=>x.className.split(' ')[0]===neu.className.split(' ')[0]&&x!==neu&&(x.compareDocumentPosition(neu)&4)).forEach(x=>x.remove())};
-async function zeige(k){const n=++lauf,b=B[k];const[r,l]=await Promise.all([b[0]===raum?null:bild(RB+b[0]+'.webp',RB+b[0]+'-h.webp'),bild(Z+k+'-l.webp',Z+k+'-lk.webp')]);if(n!==lauf)return false;
- if(r){r.className='raum';raum=b[0];wechsel(szene,r,$('.schirm'))}const d=document.createElement('div');d.className='lauf';d.append(l);wechsel(hier,d);durch(d,k,n);return true}
-/* Das Beispiel wandert von allein: Begrüßung, neue Anfragen, was heute dran ist. Dann der nächste Beruf. */
-async function durch(d,k,n){const b=B[k],i=d.querySelector('img'),max=()=>Math.max(0,(1-hier.clientHeight/(hier.clientWidth*b[4]/1360))*100),pause=async ms=>{for(let t=0;t<ms;t+=100){await warte(100);if(n!==lauf)return;while(document.hidden||!sicht){await warte(400);if(n!==lauf)return}}};
- for(;;){await pause(3400);if(n!==lauf)return;for(const y of[b[5],b[6]]){i.style.setProperty('--y',Math.min(max(),y/b[4]*100).toFixed(2));await pause(3600);if(n!==lauf)return}
- if(selbst){const A=Object.keys(B),w=A[(A.indexOf(k)+1)%A.length];sel.value=w;breit();setze(w);zeige(w);return}i.style.setProperty('--y',0);await pause(1200)}}
-/* Alles auf der Seite folgt dem gewählten Beruf */
-const tafel=$('#ks');let fr=null,hoch=0,hw='';
-function setze(k){wer=k;const b=B[k];$('#kfirma').textContent=b[2];$('#kw').value=b[3]+'.';document.body.style.setProperty('--f',b[1]);$('#hbild').src=Z+k+'-h.webp';$('.bz-ende .e-glas').style.setProperty('--foto',`url(${DEMO}${{ba:'ba-theke',fl:'fl-1'}[k]||k+'-start'}.webp)`);nochmal();if(fr)fr.contentWindow.postMessage({zentrale:'zeig',wer:k},'*')}
-const waehle=k=>{selbst=false;k=B[k]?k:'ti';setze(k);zeige(k)};
-sel.addEventListener('pointerdown',()=>{selbst=false});sel.addEventListener('focus',()=>{selbst=false});sel.onchange=()=>{breit();waehle(sel.value)};
-new IntersectionObserver(e=>{sicht=e[0].isIntersecting}).observe(szene);
-/* Ihr Kunde schreibt: rechts am Handy, links kommt es an */
-const mass=()=>tafel.style.setProperty('--s',(tafel.clientWidth/1200).toFixed(4));addEventListener('resize',mass);mass();
-new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();fr=document.createElement('iframe');fr.title='Neue Anfragen im Beispiel';fr.tabIndex=-1;fr.src=DEMO+'#'+wer+'-nur';tafel.prepend(fr)},{rootMargin:'200px 0px'}).observe(tafel);
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();selbst=false}},{threshold:.15}).observe(tafel);
-const hoehe=()=>{const t=$('#kw');t.style.height='auto';t.style.height=t.scrollHeight+3+'px'};$('#kw').oninput=hoehe;addEventListener('resize',hoehe);document.fonts?.ready.then(hoehe);
-const nochmal=()=>{$('#kform').hidden=false;$('#kok').hidden=true;hoehe()};
-$('#kok button').onclick=()=>{nochmal();$('#kn').focus()};
-$('#kform').onsubmit=e=>{e.preventDefault();const n=$('#kn').value.trim(),w=$('#kw').value.trim().replace(/\.$/,'');if(!n)return $('#kn').focus();if(!w)return $('#kw').focus();post[wer]={zentrale:'kunde',wer,name:n,wunsch:w};fr?.contentWindow.postMessage(post[wer],'*');
- $('#kok p').textContent='Danke, '+n+'. Ihre Nachricht ist angekommen.';$('#kform').hidden=true;$('#kok').hidden=false;document.activeElement?.blur();if(klein())tafel.scrollIntoView({behavior:'smooth',block:'start'})};
-/* Großansicht: Der Laptop geht auf, bis er den Bildschirm füllt */
-const G=$('#gross');let gf=null,offen=false;
-function auf(von){if(offen)return;offen=true;selbst=false;const r=(von&&von.closest('.kd-s')||hier).getBoundingClientRect(),s=G.style;s.setProperty('--o',Math.min(innerHeight-40,Math.max(0,r.top))+'px');s.setProperty('--l',Math.max(0,r.left)+'px');s.setProperty('--r',Math.max(0,innerWidth-r.right)+'px');s.setProperty('--u',Math.max(0,innerHeight-r.bottom)+'px');s.setProperty('--c',B[wer][1]);s.setProperty('--ct','#fff');$('#gname').textContent=B[wer][2];
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],DEMO='/demo-zentrale/',Z='/assets/neu/zentrale/',warte=ms=>new Promise(r=>setTimeout(r,ms)),klein=()=>innerWidth<=860;
+const B={ti:['#a8492a','Astwerk Tischlerei','ti-start','#anfragen'],ba:['#8a4513','Bäckerei Kornwerk','ba-theke'],fl:['#c3161c','Fleischerei Kesselwerk','fl-1'],fr:['#8c5237','Haarwerk','fr-start'],kf:['#b8261d','Radwerk Autoservice','kf-start'],fe:['#8a5a14','Haus am Felsen','fe-start']};
+let wer='ti',offen=false;
+$('#datum').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+/* Startbild: eine Anfrage kommt an, ein Tipp, und sie steht im Tag. Dann die nächste. */
+const N=[['ti-1','Arbeitsplatte','Frau Sommer, Stolpen','11 Uhr'],['ti-2','Esstisch nach Foto','Familie Winkler, Pirna','13 Uhr'],['ti-3','Gartenzaun','Herr Lehmann, Neustadt','10 Uhr']],la=$('#la'),lh=$('#lh'),sp=$('#sp'),HEUTE=lh.innerHTML;
+const zeile=n=>`<li><img src="${DEMO+n[0]}.webp" alt=""><b>${n[1]}</b><span>${n[2]}</span></li>`;let sicht=true;
+new IntersectionObserver(e=>{sicht=e[0].isIntersecting}).observe($('#bild'));
+const pause=async ms=>{for(let t=0;t<ms;t+=100){await warte(100);while(document.hidden||!sicht||offen)await warte(300)}};
+(async()=>{for(let i=0;;i=(i+1)%3){const n=N[i];
+ if(!$('#karte').dataset.i||$('#karte').dataset.i!=i){const k=$('#karte'),c=k.cloneNode(true);c.dataset.i=i;c.querySelector('img').src=DEMO+n[0]+'.webp';c.querySelector('.m').textContent=n[1];c.querySelector('.s').textContent=n[2];const u=c.querySelector('.kn');u.className='kn r';u.textContent='Termin geben';if(k.dataset.i!==undefined||i)k.replaceWith(c);else k.dataset.i=i}
+ await pause(2600);const u=$('#karte .kn');u.classList.add('finger');await pause(500);u.classList.add('druck');await pause(200);u.classList.remove('druck','finger');u.classList.add('ok');u.textContent='Steht im Kalender';
+ const weg=[...la.children].find(l=>l.querySelector('b').textContent===n[1]),neu=document.createElement('li');neu.className='zu neu';neu.innerHTML=`<em>${n[3]}</em><b>${n[1]}</b><span>${n[2]}</span>`;lh.insertBefore(neu,lh.children[1]);void neu.offsetWidth;weg?.classList.add('zu');neu.classList.remove('zu');
+ await pause(4600);sp.classList.add('weg');await pause(400);const o=[N[(i+1)%3],N[(i+2)%3],n];la.innerHTML=o.map(zeile).join('');lh.innerHTML=HEUTE;sp.classList.remove('weg')}})();
+/* So geht das: läuft einmal durch, sobald man es sieht. Am Handy jedes Feld für sich. */
+const d1=$('#d1'),d2=$('#d2'),d3=$('#d3'),felder=d1.querySelectorAll('.tx'),ab=d1.querySelector('.kn');
+felder.forEach(f=>f.innerHTML=[...f.textContent].map(c=>`<i>${c}</i>`).join(''));
+const k2=d2.querySelector('.anf'),t2=k2.querySelector('.kn'),g2=d2.querySelector('.g'),an3=d3.querySelector('.an');
+k2.style.visibility=g2.style.visibility='hidden';an3.classList.add('zu');d3.classList.add('vor');
+async function eins(){for(const f of felder){for(const c of f.children){c.classList.add('da');await warte(34)}await warte(260)}ab.classList.add('finger');await warte(420);ab.classList.add('druck');await warte(180);ab.classList.remove('druck','finger');ab.classList.add('ok');ab.textContent='Danke, ist angekommen'}
+async function zwei(){k2.style.visibility=g2.style.visibility='';k2.style.animation='none';void k2.offsetWidth;k2.style.animation='';await warte(1500);t2.classList.add('finger');await warte(450);t2.classList.add('druck');await warte(180);t2.classList.remove('druck','finger');t2.classList.add('ok');t2.textContent='Steht im Kalender'}
+async function drei(){an3.classList.remove('zu');await warte(800);d3.classList.remove('vor')}
+const wenn=(e,f,t)=>new IntersectionObserver((x,o)=>{if(x.some(y=>y.isIntersecting)){o.disconnect();f()}},{threshold:t}).observe(e);
+if(klein()){wenn(d1.querySelector('.hy'),eins,.45);wenn(d2.querySelector('.hy'),zwei,.45);wenn(d3.querySelector('.hy'),drei,.45)}else wenn($('#so'),async()=>{await eins();await warte(250);await zwei();await warte(300);drei()},.4);
+/* Betrieb wählen */
+const fen=$('#fen');let raus=false;
+function setze(k){wer=k;$$('#wahl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const i=new Image();i.alt='Beispiel: '+B[k][1];i.src=Z+k+(klein()?'-h':'-l')+'.webp';i.decode().catch(()=>{}).then(()=>{if(wer!==k)return;fen.insertBefore(i,fen.lastElementChild);void i.offsetWidth;i.classList.add('an');setTimeout(()=>fen.querySelectorAll('img').forEach(x=>{if(x!==i&&wer===k)x.remove()}),700)});$('.bz-ende .e-glas').style.setProperty('--foto',`url(${DEMO}${B[k][2]}.webp)`)}
+$('#wahl').onclick=e=>{const b=e.target.closest('button');if(!b)return;setze(b.dataset.k);if(klein())$('#wahl').scrollTo({left:b.offsetLeft-(innerWidth-b.offsetWidth)/2,behavior:'smooth'})};
+/* Großansicht */
+const G=$('#gross');let gf=null;
+function auf(von){if(offen)return;offen=true;const k=von?.closest('#betriebe')?wer:'ti',r=(k===wer&&von?.closest('#betriebe')?fen:$('#pro')).getBoundingClientRect(),s=G.style;s.setProperty('--o',Math.min(innerHeight-40,Math.max(0,r.top))+'px');s.setProperty('--l',Math.max(0,r.left)+'px');s.setProperty('--r',Math.max(0,innerWidth-r.right)+'px');s.setProperty('--u',Math.max(0,innerHeight-r.bottom)+'px');s.setProperty('--c',B[k][0]);s.setProperty('--ct','#fff');$('#gname').textContent=B[k][1];
  G.classList.remove('zu');void G.offsetWidth;G.classList.add('auf');G.inert=false;document.body.classList.add('offen');
- gf=document.createElement('iframe');gf.title='Betriebszentrale, Beispiel';gf.src=DEMO+'#'+wer+'-fenster';$('#gs').replaceChildren(gf);try{history.pushState({gross:1},'')}catch{}setTimeout(()=>$('#zu').focus({preventScroll:true}),700)}
+ gf=document.createElement('iframe');gf.title='Betriebszentrale, Beispiel';gf.src=DEMO+'#'+k+'-fenster';$('#gs').replaceChildren(gf);try{history.pushState({gross:1},'')}catch{}setTimeout(()=>$('#zu').focus({preventScroll:true}),700)}
 function zu(){if(!offen)return;offen=false;G.classList.remove('auf');G.classList.add('zu');G.inert=true;document.body.classList.remove('offen');setTimeout(()=>{if(!offen){$('#gs').replaceChildren();G.classList.remove('zu')}},600)}
 const zurueck=()=>{if(history.state?.gross)history.back();else zu()};
-$('#zu').onclick=zurueck;addEventListener('popstate',zu);addEventListener('keydown',e=>{if(e.key==='Escape'&&offen)zurueck()});
-$$('[data-auf]').forEach(b=>b.onclick=()=>auf(b));$('#satz').onsubmit=e=>{e.preventDefault();auf()};
+$('#zu').onclick=zurueck;addEventListener('popstate',zu);addEventListener('keydown',e=>{if(e.key==='Escape'&&offen)zurueck()});$$('[data-auf]').forEach(b=>b.onclick=()=>auf(b));
 const anfragen=()=>{zurueck();setTimeout(()=>{$('#anfrage').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#e-name').focus({preventScroll:true}),900)},120)};$('#will').onclick=anfragen;
-addEventListener('message',e=>{const d=e.data||{};if(fr&&e.source===fr.contentWindow){if(d.zentrale==='hoehe'){hoch=hw===wer?Math.max(hoch,d.h):d.h;hw=wer;tafel.style.setProperty('--h',hoch+'px')}if(d.zentrale==='da'&&post[wer])fr.contentWindow.postMessage(post[wer],'*')}
- if(gf&&e.source===gf.contentWindow){if(d.zentrale==='da'){for(const k in post)gf.contentWindow.postMessage(post[k],'*');gf.contentWindow.postMessage({zentrale:'zeig',wer},'*');setTimeout(()=>gf?.classList.add('da'),650)}if(d.zentrale==='anfrage')anfragen()}});
+addEventListener('message',e=>{const d=e.data||{};if(gf&&e.source===gf.contentWindow){if(d.zentrale==='da')setTimeout(()=>gf?.classList.add('da'),650);if(d.zentrale==='anfrage')anfragen()}});
 /* Ankommen mit Beruf oder gleich im Beispiel: /betriebszentrale#fleischerei, #ausprobieren */
-const H={tischlerei:'ti',baeckerei:'ba',fleischerei:'fl',friseur:'fr',autowerkstatt:'kf',ferienhaus:'fe'}[location.hash.slice(1)];
-if(H){sel.value=H;breit();waehle(H)}else{setze('ba');durch($('.lauf'),'ba',lauf)}
+const H={tischlerei:'ti',baeckerei:'ba',fleischerei:'fl',friseur:'fr',autowerkstatt:'kf',ferienhaus:'fe'}[location.hash.slice(1)];setze(H||'ti');if(H)addEventListener('load',()=>$('#betriebe').scrollIntoView());
 if(location.hash==='#ausprobieren')setTimeout(auf,500);
 }</script>
 </body>
