@@ -23,4 +23,8 @@ fr:{n:'Friseur',hinweis:'Zum Beispiel: Am Freitag ist noch etwas frei',farbe:'#8
 fe:{n:'Ferienhaus',hinweis:'Zum Beispiel: Im Mai sind zwei Wochen frei',farbe:'#7a5c1e',neu:'Neue Buchungsanfragen',ein:'Neue Buchungsanfrage',auf:'Gäste',st:['Bestätigt','Im Haus','Abgereist'],ja:'Zusagen',
  frage:'Wann möchten Sie kommen?',angabe:'Wie viele Personen?',nacht:1,
  zettel:'An- und Abreise',liste:{n:'Fürs Haus',k:'Haus',was:'Was ist zu tun?',menge:'Wo?',fuer:'Bis wann?',st:['Offen','Läuft','Erledigt']},
- zusage:'Ihr Aufenthalt ist fest gebucht: {wann}. Wir freuen uns auf Sie.',melden:{}}};
+ zusage:'Ihr Aufenthalt ist fest gebucht: {wann}. Wir freuen uns auf Sie.',melden:{}},
+we:{n:'Webdesign',hinweis:'Zum Beispiel: Im Februar sind noch zwei Plätze frei',farbe:'#8a5a2e',neu:'Neue Anfragen',ein:'Neue Anfrage',auf:'Websites',st:['Geplant','In Arbeit','Online'],ja:'Termin geben',
+ frage:'Was können wir für Sie tun?',bsp:'Zum Beispiel eine neue Website für meinen Betrieb',angabe:'Ihre jetzige Website, wenn es eine gibt',fotos:1,wunsch:'Bis wann?',
+ zettel:'Tagesplan',liste:{n:'Unterlagen',k:'Unterlagen',was:'Was fehlt noch?',menge:'Wie viel?',fuer:'Von wem?',st:['Fehlt','Angefragt','Da']},
+ zusage:'Unser Termin: {wann}.',melden:{2:'Ihre Website ist online.'}}};
